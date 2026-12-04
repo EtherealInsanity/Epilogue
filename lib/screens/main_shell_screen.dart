@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import '../config/reader_config.dart';
 import '../models/orv_state.dart';
 import '../services/storage_service.dart';
+import '../services/update_checker_service.dart';
+import '../services/url_launcher_service.dart';
 import '../theme/epilogue_theme.dart';
 import 'attribute_window_screen.dart';
 import 'library_screen.dart';
@@ -30,6 +32,52 @@ class _MainShellScreenState extends State<MainShellScreen> {
   void initState() {
     super.initState();
     _config = widget.storageService.loadConfig();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _checkForUpdates());
+  }
+
+  Future<void> _checkForUpdates() async {
+    final res = await UpdateCheckerService.maybeCheckForUpdates();
+    if (res == null || !mounted) return;
+
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: EpilogueTheme.surface,
+        title: Text('Update Available (v${res.latestVersion})'),
+        content: ConstrainedBox(
+          constraints: const BoxConstraints(maxHeight: 240),
+          child: SingleChildScrollView(
+            child: Text(
+              res.releaseNotes,
+              style: TextStyle(fontSize: 13, color: EpilogueTheme.textSecondary),
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              UpdateCheckerService.skipVersion(res.latestVersion);
+              Navigator.of(ctx).pop();
+            },
+            child: const Text('Skip'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('Later'),
+          ),
+          FilledButton(
+            onPressed: () {
+              Navigator.of(ctx).pop();
+              final url = res.downloadUrl ?? res.releasePageUrl;
+              if (url != null) {
+                UrlLauncherService.openUrl(url, context: context);
+              }
+            },
+            child: const Text('Download'),
+          ),
+        ],
+      ),
+    );
   }
 
   void _onConfigChanged(ReaderConfig newConfig) {

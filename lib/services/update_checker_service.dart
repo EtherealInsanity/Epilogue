@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:shared_preferences/shared_preferences.dart';
 
 enum UpdateStatus {
   upToDate,
@@ -28,10 +29,35 @@ class UpdateCheckResult {
 }
 
 class UpdateCheckerService {
-  static const String currentVersion = '2.0.4+204';
-  static const String currentSemantic = '2.0.4';
+  static const String currentVersion = '2.0.5+2205';
+  static const String currentSemantic = '2.0.5';
   static const String repoOwner = 'EtherealInsanity';
   static const String repoName = 'Epilogue';
+  static const String _lastCheckKey = 'last_update_check_ms';
+  static const String _skippedVersionKey = 'skipped_update_version';
+  static const Duration _checkCooldown = Duration(hours: 24);
+
+  /// Runs a silent update check at most once per 24h, returning a result only
+  /// when a newer, unskipped release is available.
+  static Future<UpdateCheckResult?> maybeCheckForUpdates() async {
+    final prefs = await SharedPreferences.getInstance();
+    final nowMs = DateTime.now().millisecondsSinceEpoch;
+    final lastMs = prefs.getInt(_lastCheckKey) ?? 0;
+    if (nowMs - lastMs < _checkCooldown.inMilliseconds) return null;
+
+    await prefs.setInt(_lastCheckKey, nowMs);
+    final res = await checkForUpdates();
+    if (res.status != UpdateStatus.updateAvailable) return null;
+
+    final skipped = prefs.getString(_skippedVersionKey);
+    if (skipped == res.latestVersion) return null;
+    return res;
+  }
+
+  static Future<void> skipVersion(String version) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_skippedVersionKey, version);
+  }
 
   static Future<UpdateCheckResult> checkForUpdates() async {
     final client = HttpClient();
