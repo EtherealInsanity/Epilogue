@@ -208,7 +208,6 @@ class _InAppFileExplorerScreenState extends State<InAppFileExplorerScreen> {
               decoration: BoxDecoration(
                 color: const Color(0xFFFEF2F2),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: const Color(0xFFFCA5A5)),
               ),
               child: Row(
                 children: [
@@ -258,7 +257,6 @@ class _InAppFileExplorerScreenState extends State<InAppFileExplorerScreen> {
                   label: const Text('Up'),
                   onPressed: _goUp,
                   backgroundColor: EpilogueTheme.surface,
-                  side: BorderSide(color: EpilogueTheme.border),
                 ),
                 const SizedBox(width: 8),
                 for (final entry in quickDirs.entries) ...[
@@ -378,7 +376,6 @@ class _InAppFileExplorerScreenState extends State<InAppFileExplorerScreen> {
                                     decoration: BoxDecoration(
                                       color: const Color(0xFFE0F2FE),
                                       borderRadius: BorderRadius.circular(6),
-                                      border: Border.all(color: EpilogueTheme.cyanAccent.withValues(alpha: 0.4)),
                                     ),
                                     child: Text(
                                       'IMPORT',

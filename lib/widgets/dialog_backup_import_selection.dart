@@ -65,7 +65,6 @@ class _DialogBackupImportSelectionState extends State<DialogBackupImportSelectio
       backgroundColor: EpilogueTheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: EpilogueTheme.border),
       ),
       title: Row(
         children: [
@@ -104,7 +103,7 @@ class _DialogBackupImportSelectionState extends State<DialogBackupImportSelectio
                   ),
                 ],
               ),
-              const Divider(height: 8),
+              const SizedBox(height: 8),
               _buildOptionTile(
                 title: 'Bookmarks',
                 subtitle: '${s.bookmarkCount} bookmark(s) found',

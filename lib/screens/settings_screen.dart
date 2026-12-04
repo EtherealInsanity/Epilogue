@@ -173,7 +173,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
           backgroundColor: EpilogueTheme.surface,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
-            side: BorderSide(color: EpilogueTheme.border),
           ),
           title: Row(
             children: [
@@ -326,7 +325,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
         backgroundColor: EpilogueTheme.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: EpilogueTheme.border),
         ),
         content: Row(
           children: [
@@ -348,7 +346,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
         backgroundColor: EpilogueTheme.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: EpilogueTheme.border),
         ),
         title: Row(
           children: [
@@ -453,7 +450,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
         backgroundColor: EpilogueTheme.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: EpilogueTheme.border),
         ),
         title: Row(
           children: [
@@ -505,7 +501,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
             color: EpilogueTheme.surface,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
-              side: BorderSide(color: EpilogueTheme.border),
             ),
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -527,7 +522,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       );
                     },
                   ),
-                  Divider(color: EpilogueTheme.border, height: 16),
+                  const SizedBox(height: 8),
                   Row(
                     children: [
                       Expanded(
@@ -586,7 +581,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
             color: EpilogueTheme.surface,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
-              side: BorderSide(color: EpilogueTheme.border),
             ),
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -615,7 +609,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
             color: EpilogueTheme.surface,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
-              side: BorderSide(color: EpilogueTheme.border),
             ),
             child: Padding(
               padding: const EdgeInsets.all(8),
@@ -635,7 +628,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     trailing: Icon(Icons.open_in_new, size: 18, color: EpilogueTheme.textMuted),
                     onTap: () => UrlLauncherService.openDiscord(context),
                   ),
-                  Divider(color: EpilogueTheme.border, height: 1),
+                  const SizedBox(height: 8),
                   ListTile(
                     leading: Container(
                       padding: const EdgeInsets.all(8),
@@ -650,7 +643,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     trailing: Icon(Icons.open_in_new, size: 18, color: EpilogueTheme.textMuted),
                     onTap: () => UrlLauncherService.openReportBug(context),
                   ),
-                  Divider(color: EpilogueTheme.border, height: 1),
+                  const SizedBox(height: 8),
                   ListTile(
                     leading: Container(
                       padding: const EdgeInsets.all(8),
@@ -665,7 +658,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     trailing: Icon(Icons.open_in_new, size: 18, color: EpilogueTheme.textMuted),
                     onTap: () => UrlLauncherService.openDeveloperProfile(context),
                   ),
-                  Divider(color: EpilogueTheme.border, height: 1),
+                  const SizedBox(height: 8),
                   ListTile(
                     leading: Container(
                       padding: const EdgeInsets.all(8),
@@ -680,7 +673,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     trailing: Icon(Icons.open_in_new, size: 18, color: EpilogueTheme.textMuted),
                     onTap: () => UrlLauncherService.openGithubRepo(context),
                   ),
-                  Divider(color: EpilogueTheme.border, height: 1),
+                  const SizedBox(height: 8),
                   ListTile(
                     leading: Container(
                       padding: const EdgeInsets.all(8),
@@ -718,7 +711,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
             color: EpilogueTheme.surface,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
-              side: BorderSide(color: EpilogueTheme.border),
             ),
             child: Padding(
               padding: const EdgeInsets.all(8),
@@ -738,7 +730,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     trailing: Icon(Icons.chevron_right, size: 20, color: EpilogueTheme.textMuted),
                     onTap: _handleCheckForUpdates,
                   ),
-                  Divider(color: EpilogueTheme.border, height: 1),
+                  const SizedBox(height: 8),
                   ListTile(
                     leading: Container(
                       padding: const EdgeInsets.all(8),
@@ -756,7 +748,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       MaterialPageRoute(builder: (_) => const ChangelogScreen()),
                     ),
                   ),
-                  Divider(color: EpilogueTheme.border, height: 1),
+                  const SizedBox(height: 8),
                   ListTile(
                     leading: Container(
                       padding: const EdgeInsets.all(8),
@@ -805,7 +797,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
       margin: const EdgeInsets.only(bottom: 12),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: EpilogueTheme.border),
       ),
       child: ListTile(
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -972,7 +963,6 @@ class _DisplaySettingsPageState extends State<_DisplaySettingsPage> {
         backgroundColor: EpilogueTheme.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: EpilogueTheme.border),
         ),
         title: const Text('Custom 4th Wall Hex Color'),
         content: Column(
@@ -1074,7 +1064,6 @@ class _DisplaySettingsPageState extends State<_DisplaySettingsPage> {
         decoration: BoxDecoration(
           color: hexColor,
           shape: BoxShape.circle,
-          border: Border.all(color: Colors.white38, width: 1),
         ),
       ),
       label: Text(label),
@@ -1107,7 +1096,6 @@ class _DisplaySettingsPageState extends State<_DisplaySettingsPage> {
             color: EpilogueTheme.surface,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
-              side: BorderSide(color: EpilogueTheme.border),
             ),
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -1146,8 +1134,7 @@ class _DisplaySettingsPageState extends State<_DisplaySettingsPage> {
                     activeColor: EpilogueTheme.accent,
                     onChanged: (val) => _update(_config.copyWith(uiScale: val)),
                   ),
-                  Divider(color: EpilogueTheme.border, height: 20),
-
+                  const SizedBox(height: 8),
                   Text('Reading Mode', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: EpilogueTheme.textPrimary)),
                   const SizedBox(height: 8),
                   Row(
@@ -1197,8 +1184,7 @@ class _DisplaySettingsPageState extends State<_DisplaySettingsPage> {
                       ),
                     ],
                   ),
-                  Divider(color: EpilogueTheme.border, height: 20),
-
+                  const SizedBox(height: 8),
                   Text('Reading Theme Preset', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: EpilogueTheme.textPrimary)),
                   const SizedBox(height: 8),
                   Row(
@@ -1212,8 +1198,7 @@ class _DisplaySettingsPageState extends State<_DisplaySettingsPage> {
                       _themePresetTile(ReaderThemePreset.oledDark, 'OLED Ink', Colors.black, const Color(0xFFE5E7EB)),
                     ],
                   ),
-                  Divider(color: EpilogueTheme.border, height: 20),
-
+                  const SizedBox(height: 8),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
                     title: Text('Keep Screen Awake', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: EpilogueTheme.textPrimary)),
@@ -1368,7 +1353,6 @@ class _ReadingControlsPageState extends State<_ReadingControlsPage> {
             color: EpilogueTheme.surface,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
-              side: BorderSide(color: EpilogueTheme.border),
             ),
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -1424,7 +1408,7 @@ class _ReadingControlsPageState extends State<_ReadingControlsPage> {
                       ),
                     ],
                   ),
-                  Divider(color: EpilogueTheme.border, height: 16),
+                  const SizedBox(height: 8),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
                     title: Text('Volume Keys Page Turn', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: EpilogueTheme.textPrimary)),
@@ -1433,7 +1417,7 @@ class _ReadingControlsPageState extends State<_ReadingControlsPage> {
                     activeThumbColor: EpilogueTheme.accent,
                     onChanged: (val) => _update(_config.copyWith(volumeKeysPaging: val)),
                   ),
-                  Divider(color: EpilogueTheme.border, height: 16),
+                  const SizedBox(height: 8),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
                     title: Text('Haptic Tap Feedback', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: EpilogueTheme.textPrimary)),
@@ -1442,7 +1426,7 @@ class _ReadingControlsPageState extends State<_ReadingControlsPage> {
                     activeThumbColor: EpilogueTheme.accent,
                     onChanged: (val) => _update(_config.copyWith(hapticFeedback: val)),
                   ),
-                  Divider(color: EpilogueTheme.border, height: 16),
+                  const SizedBox(height: 8),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
                     title: Text('Star Stream Constellation CSS', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: EpilogueTheme.textPrimary)),
@@ -1451,7 +1435,7 @@ class _ReadingControlsPageState extends State<_ReadingControlsPage> {
                     activeThumbColor: EpilogueTheme.cyanAccent,
                     onChanged: (val) => _update(_config.copyWith(customCssEnabled: val)),
                   ),
-                  Divider(color: EpilogueTheme.border, height: 16),
+                  const SizedBox(height: 8),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
                     title: Text('Original Book Formatting (EPUB CSS)', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: EpilogueTheme.textPrimary)),

@@ -77,7 +77,6 @@ class _DialogCreateHighlightState extends State<DialogCreateHighlight> {
       backgroundColor: EpilogueTheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
-        side: BorderSide(color: EpilogueTheme.border),
       ),
       title: Row(
         children: [
@@ -100,7 +99,6 @@ class _DialogCreateHighlightState extends State<DialogCreateHighlight> {
               decoration: BoxDecoration(
                 color: Color(int.parse(_selectedColor.replaceFirst('#', '0x33'))),
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: Color(int.parse(_selectedColor.replaceFirst('#', '0xFF')))),
               ),
               child: Text(
                 '“${widget.selectedText}”',

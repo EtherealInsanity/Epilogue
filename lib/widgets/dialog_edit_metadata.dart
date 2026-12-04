@@ -120,7 +120,6 @@ class _DialogEditMetadataState extends State<DialogEditMetadata> {
       backgroundColor: EpilogueTheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
-        side: BorderSide(color: EpilogueTheme.border),
       ),
       title: Row(
         children: [
@@ -151,7 +150,6 @@ class _DialogEditMetadataState extends State<DialogEditMetadata> {
                     decoration: BoxDecoration(
                       color: EpilogueTheme.surfaceElevated,
                       borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: EpilogueTheme.borderStrong),
                       image: hasValidCover
                           ? DecorationImage(
                               image: FileImage(File(_currentCoverPath!)),

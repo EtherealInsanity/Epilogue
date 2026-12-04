@@ -803,16 +803,9 @@ class _ModernReaderScreenState extends State<ModernReaderScreen> with WidgetsBin
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF0F172A).withValues(alpha: 0.95),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: EpilogueTheme.cyanAccent, width: 1.5),
-                          boxShadow: [
-                            BoxShadow(
-                              color: EpilogueTheme.cyanAccent.withValues(alpha: 0.35),
-                              blurRadius: 16,
-                              offset: const Offset(0, 4),
-                            ),
-                          ],
+                          color: EpilogueTheme.surface.withValues(alpha: 0.92),
+                          borderRadius: BorderRadius.circular(EpilogueTheme.radiusCard),
+                          boxShadow: EpilogueTheme.softFloatingShadow,
                         ),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
@@ -852,8 +845,8 @@ class _ModernReaderScreenState extends State<ModernReaderScreen> with WidgetsBin
                     right: 0,
                     child: Container(
                       decoration: BoxDecoration(
-                        color: EpilogueTheme.surface.withValues(alpha: 0.97),
-                        border: Border(bottom: BorderSide(color: EpilogueTheme.border)),
+                        color: EpilogueTheme.surface.withValues(alpha: 0.90),
+                        boxShadow: EpilogueTheme.softFloatingShadow,
                       ),
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                       child: Row(
@@ -950,8 +943,8 @@ class _ModernReaderScreenState extends State<ModernReaderScreen> with WidgetsBin
                     right: 0,
                     child: Container(
                       decoration: BoxDecoration(
-                        color: EpilogueTheme.surface.withValues(alpha: 0.97),
-                        border: Border(top: BorderSide(color: EpilogueTheme.border)),
+                        color: EpilogueTheme.surface.withValues(alpha: 0.90),
+                        boxShadow: EpilogueTheme.softFloatingShadow,
                       ),
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                       child: Column(

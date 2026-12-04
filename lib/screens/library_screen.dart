@@ -235,8 +235,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
       builder: (ctx) => AlertDialog(
         backgroundColor: EpilogueTheme.surface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: EpilogueTheme.border),
+          borderRadius: BorderRadius.circular(EpilogueTheme.radiusCard),
         ),
         title: const Text('Remove from Library', style: TextStyle(fontWeight: FontWeight.bold)),
         content: Text('Remove "${book.title}" from your library catalog?\n\n(The EPUB file on your device storage will NOT be deleted).'),
@@ -283,7 +282,6 @@ class _LibraryScreenState extends State<LibraryScreen> {
               backgroundColor: EpilogueTheme.surface,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
-                side: BorderSide(color: EpilogueTheme.border),
               ),
               title: const Text('Assign to Shelves'),
               content: SingleChildScrollView(
@@ -329,8 +327,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
       builder: (ctx) => AlertDialog(
         backgroundColor: EpilogueTheme.surface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: EpilogueTheme.border),
+          borderRadius: BorderRadius.circular(EpilogueTheme.radiusCard),
         ),
         title: const Text('Create New Shelf'),
         content: TextField(
@@ -420,7 +417,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   ],
                 ),
               ),
-              Divider(color: EpilogueTheme.border),
+              const SizedBox(height: 8),
               ListTile(
                 leading: Icon(Icons.play_circle_outline, color: EpilogueTheme.accent),
                 title: const Text('Read Novel', style: TextStyle(fontWeight: FontWeight.w600)),
@@ -509,7 +506,6 @@ class _LibraryScreenState extends State<LibraryScreen> {
         height: height,
         decoration: BoxDecoration(
           color: EpilogueTheme.surfaceElevated,
-          border: Border.all(color: EpilogueTheme.border),
           borderRadius: BorderRadius.circular(borderRadius),
         ),
         child: hasCover
@@ -673,7 +669,6 @@ class _LibraryScreenState extends State<LibraryScreen> {
                           avatar: Icon(Icons.add, size: 16, color: EpilogueTheme.accent),
                           label: const Text('Add Shelf', style: TextStyle(fontSize: 12)),
                           backgroundColor: EpilogueTheme.surface,
-                          side: BorderSide(color: EpilogueTheme.border),
                           onPressed: _showAddNewShelfDialog,
                         ),
                       ],
@@ -715,7 +710,6 @@ class _LibraryScreenState extends State<LibraryScreen> {
                       color: EpilogueTheme.surface,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16),
-                        side: BorderSide(color: EpilogueTheme.border),
                       ),
                       child: InkWell(
                         borderRadius: BorderRadius.circular(16),
@@ -872,7 +866,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
       backgroundColor: EpilogueTheme.surface,
       selectedColor: EpilogueTheme.accent,
       checkmarkColor: Colors.white,
-      side: BorderSide(color: isSelected ? EpilogueTheme.accent : EpilogueTheme.border),
+      side: BorderSide.none,
       onSelected: (_) {
         setState(() => _selectedShelfId = shelf.id);
       },
@@ -994,7 +988,6 @@ class _LibraryScreenState extends State<LibraryScreen> {
       color: EpilogueTheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: EpilogueTheme.border),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(16),

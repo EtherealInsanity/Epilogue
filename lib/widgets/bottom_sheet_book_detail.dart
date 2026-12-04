@@ -40,7 +40,6 @@ class BottomSheetBookDetail extends StatelessWidget {
         backgroundColor: EpilogueTheme.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: EpilogueTheme.border),
         ),
         title: const Text('Remove from Library', style: TextStyle(fontWeight: FontWeight.bold)),
         content: Text('Are you sure you want to remove "${book.title}" from your library? (The EPUB file on your device will remain safe).'),
@@ -78,7 +77,6 @@ class BottomSheetBookDetail extends StatelessWidget {
         backgroundColor: EpilogueTheme.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
-          side: BorderSide(color: EpilogueTheme.border),
         ),
         title: Text(
           'Mark Past Chapters as Read',
@@ -207,7 +205,6 @@ class BottomSheetBookDetail extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: EpilogueTheme.surfaceElevated,
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: EpilogueTheme.borderStrong),
                   image: hasValidCover
                       ? DecorationImage(
                           image: FileImage(File(book.coverImagePath!)),
@@ -310,7 +307,6 @@ class BottomSheetBookDetail extends StatelessWidget {
                   label: const Text('EDIT METADATA', style: TextStyle(fontSize: 11)),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: EpilogueTheme.textPrimary,
-                    side: BorderSide(color: EpilogueTheme.borderStrong),
                     padding: const EdgeInsets.symmetric(vertical: 10),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                   ),
@@ -324,7 +320,6 @@ class BottomSheetBookDetail extends StatelessWidget {
                   label: const Text('MARK CHAPTERS', style: TextStyle(fontSize: 11)),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: EpilogueTheme.accent,
-                    side: BorderSide(color: EpilogueTheme.borderStrong),
                     padding: const EdgeInsets.symmetric(vertical: 10),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                   ),

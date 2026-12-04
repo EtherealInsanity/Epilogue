@@ -248,8 +248,7 @@ class _FeatureManualScreenState extends State<FeatureManualScreen> {
               ),
             ),
 
-          Divider(color: EpilogueTheme.border, height: 1),
-
+          const SizedBox(height: 8),
           // Content List
           Expanded(
             child: ListView.separated(
@@ -262,7 +261,6 @@ class _FeatureManualScreenState extends State<FeatureManualScreen> {
                   color: EpilogueTheme.surface,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
-                    side: BorderSide(color: EpilogueTheme.border),
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(16),

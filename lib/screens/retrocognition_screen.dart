@@ -160,7 +160,6 @@ class _RetrocognitionScreenState extends State<RetrocognitionScreen> {
           backgroundColor: EpilogueTheme.surface,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
-            side: BorderSide(color: EpilogueTheme.border),
           ),
           title: Row(
             children: [
@@ -187,7 +186,6 @@ class _RetrocognitionScreenState extends State<RetrocognitionScreen> {
                   decoration: BoxDecoration(
                     color: const Color(0xFFFEF3C7),
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: EpilogueTheme.starGold.withValues(alpha: 0.6)),
                   ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -266,7 +264,6 @@ class _RetrocognitionScreenState extends State<RetrocognitionScreen> {
                   decoration: BoxDecoration(
                     color: const Color(0xFFE0F2FE),
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: EpilogueTheme.cyanAccent.withValues(alpha: 0.3)),
                   ),
                   child: Row(
                     children: [
@@ -334,7 +331,6 @@ class _RetrocognitionScreenState extends State<RetrocognitionScreen> {
       color: EpilogueTheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: EpilogueTheme.border),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -381,8 +377,7 @@ class _RetrocognitionScreenState extends State<RetrocognitionScreen> {
                 ),
               ],
             ),
-            Divider(color: EpilogueTheme.border, height: 24),
-
+            const SizedBox(height: 8),
             // Dual Input: Exact Chapter & Progress Slider
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,

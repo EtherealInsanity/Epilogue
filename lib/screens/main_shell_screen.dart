@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../config/reader_config.dart';
 import '../models/orv_state.dart';
@@ -44,10 +45,15 @@ class _MainShellScreenState extends State<MainShellScreen> {
         height: 26,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          border: Border.all(
-            color: isSelected ? EpilogueTheme.accent : EpilogueTheme.borderStrong,
-            width: isSelected ? 2.0 : 1.0,
-          ),
+          boxShadow: isSelected
+              ? [
+                  BoxShadow(
+                    color: EpilogueTheme.accent.withValues(alpha: 0.35),
+                    blurRadius: 8,
+                    spreadRadius: 1,
+                  ),
+                ]
+              : null,
           image: DecorationImage(
             image: FileImage(File(state.customAvatarPath!)),
             fit: BoxFit.cover,
@@ -62,10 +68,6 @@ class _MainShellScreenState extends State<MainShellScreen> {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: isSelected ? EpilogueTheme.accent : EpilogueTheme.surfaceElevated,
-        border: Border.all(
-          color: isSelected ? EpilogueTheme.accent : EpilogueTheme.border,
-          width: 1.0,
-        ),
       ),
       child: Center(
         child: Icon(
@@ -152,14 +154,25 @@ class _MainShellScreenState extends State<MainShellScreen> {
             index: safeIndex,
             children: screens,
           ),
-          bottomNavigationBar: NavigationBar(
-            selectedIndex: safeIndex,
-            onDestinationSelected: (idx) => setState(() => _currentIndex = idx),
-            backgroundColor: EpilogueTheme.surface,
-            elevation: 2,
-            surfaceTintColor: Colors.transparent,
-            indicatorColor: EpilogueTheme.surfaceElevated,
-            destinations: destinations,
+          bottomNavigationBar: Container(
+            decoration: BoxDecoration(
+              boxShadow: EpilogueTheme.softFloatingShadow,
+            ),
+            child: ClipRRect(
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+                child: NavigationBar(
+                  selectedIndex: safeIndex,
+                  onDestinationSelected: (idx) => setState(() => _currentIndex = idx),
+                  backgroundColor: EpilogueTheme.surface.withValues(alpha: 0.86),
+                  elevation: 0,
+                  surfaceTintColor: Colors.transparent,
+                  indicatorColor: EpilogueTheme.accent.withValues(alpha: 0.14),
+                  indicatorShape: const StadiumBorder(),
+                  destinations: destinations,
+                ),
+              ),
+            ),
           ),
         ),
       ),

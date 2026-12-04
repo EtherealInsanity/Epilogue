@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../theme/orv_material_theme.dart';
+import '../theme/epilogue_theme.dart';
 
 class StarStreamBadge extends StatelessWidget {
   final String label;
@@ -15,13 +15,12 @@ class StarStreamBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final effectiveColor = color ?? OrvMaterialTheme.celestialGold;
+    final effectiveColor = color ?? EpilogueTheme.starGold;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
         color: effectiveColor.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: effectiveColor.withValues(alpha: 0.4), width: 0.8),
+        borderRadius: BorderRadius.circular(EpilogueTheme.radiusPill),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -36,7 +35,7 @@ class StarStreamBadge extends StatelessWidget {
               fontSize: 11,
               fontWeight: FontWeight.w600,
               color: effectiveColor,
-              letterSpacing: 0.3,
+              letterSpacing: 0.2,
             ),
           ),
         ],

@@ -57,7 +57,6 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
         backgroundColor: EpilogueTheme.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: EpilogueTheme.border),
         ),
         title: Row(
           children: [
@@ -144,7 +143,6 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
         backgroundColor: EpilogueTheme.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: EpilogueTheme.border),
         ),
         title: const Row(
           children: [
@@ -264,7 +262,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                   _pickCustomAvatar();
                 },
               ),
-              Divider(color: EpilogueTheme.border),
+              const SizedBox(height: 8),
               const SizedBox(height: 8),
               Text(
                 'Preset Incarnations',
@@ -307,7 +305,6 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
         decoration: BoxDecoration(
           color: isSelected ? EpilogueTheme.surfaceElevated : Colors.transparent,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: isSelected ? EpilogueTheme.accent : Colors.transparent, width: 1.5),
         ),
         child: Column(
           children: [
@@ -351,7 +348,6 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(4),
-        border: Border.all(color: color.withValues(alpha: 0.4), width: 0.8),
       ),
       child: Text(
         grade.shortLabel,
@@ -436,7 +432,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                         ],
                       ),
                     ),
-                    Divider(height: 1, color: EpilogueTheme.border),
+                    const SizedBox(height: 8),
                     Expanded(
                       child: ListView.separated(
                         controller: scrollController,
@@ -506,7 +502,6 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                                         },
                                         style: OutlinedButton.styleFrom(
                                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                                          side: BorderSide(color: EpilogueTheme.accent),
                                         ),
                                         child: Text('EQUIP', style: TextStyle(color: EpilogueTheme.accent, fontSize: 11)),
                                       )
@@ -610,7 +605,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                         ],
                       ),
                     ),
-                    Divider(height: 1, color: EpilogueTheme.border),
+                    const SizedBox(height: 8),
                     Expanded(
                       child: ListView.separated(
                         controller: scrollController,
@@ -675,7 +670,6 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                                         },
                                         style: OutlinedButton.styleFrom(
                                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                                          side: BorderSide(color: EpilogueTheme.accent),
                                         ),
                                         child: Text('EQUIP', style: TextStyle(color: EpilogueTheme.accent, fontSize: 11)),
                                       )
@@ -779,7 +773,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                         ],
                       ),
                     ),
-                    Divider(height: 1, color: EpilogueTheme.border),
+                    const SizedBox(height: 8),
                     Expanded(
                       child: ListView.separated(
                         controller: scrollController,
@@ -844,7 +838,6 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                                         },
                                         style: OutlinedButton.styleFrom(
                                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                                          side: BorderSide(color: EpilogueTheme.accent),
                                         ),
                                         child: Text('EQUIP', style: TextStyle(color: EpilogueTheme.accent, fontSize: 11)),
                                       )
@@ -963,7 +956,6 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
             color: EpilogueTheme.surface,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
-              side: BorderSide(color: EpilogueTheme.border),
             ),
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -1100,7 +1092,6 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
             decoration: BoxDecoration(
               color: const Color(0xFFFEF3C7).withValues(alpha: 0.6),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: EpilogueTheme.starGold.withValues(alpha: 0.4)),
             ),
             child: Row(
               children: [
@@ -1131,7 +1122,6 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
             color: EpilogueTheme.surface,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
-              side: BorderSide(color: EpilogueTheme.border),
             ),
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -1201,7 +1191,6 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                                 decoration: BoxDecoration(
                                   color: EpilogueTheme.dangerAccent.withValues(alpha: 0.15),
                                   borderRadius: BorderRadius.circular(4),
-                                  border: Border.all(color: EpilogueTheme.dangerAccent.withValues(alpha: 0.5)),
                                 ),
                                 child: Text(
                                   'BROKEN (RESTORE)',
@@ -1218,19 +1207,19 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                       ),
                     ],
                   ),
-                  Divider(color: EpilogueTheme.border, height: 18),
+                  const SizedBox(height: 8),
                   _statRow('Longest Streak Record', '$longestStreak Days'),
-                  Divider(color: EpilogueTheme.border, height: 18),
+                  const SizedBox(height: 8),
                   _statRow('Read Today', '${todayStats.totalWords} Words (${(todayStats.totalSeconds / 60).toStringAsFixed(0)} mins)'),
-                  Divider(color: EpilogueTheme.border, height: 18),
+                  const SizedBox(height: 8),
                   _statRow('Total Reading Time', '$hours Hours'),
-                  Divider(color: EpilogueTheme.border, height: 18),
+                  const SizedBox(height: 8),
                   _statRow('Total Words Consumed', '$wordsFormatted Words'),
-                  Divider(color: EpilogueTheme.border, height: 18),
+                  const SizedBox(height: 8),
                   _statRow('Total Pages Read', '$totalPages Pages'),
-                  Divider(color: EpilogueTheme.border, height: 18),
+                  const SizedBox(height: 8),
                   _statRow('Average Reading Velocity', '$wpm WPM'),
-                  Divider(color: EpilogueTheme.border, height: 18),
+                  const SizedBox(height: 8),
                   _statRow('Completed Volumes', '$completedBooks Completed'),
                 ],
               ),
@@ -1333,7 +1322,6 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
       color: EpilogueTheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: EpilogueTheme.border),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16),

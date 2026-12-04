@@ -78,7 +78,6 @@ class _DialogManualReadingImportState extends State<DialogManualReadingImport> {
       backgroundColor: EpilogueTheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
-        side: BorderSide(color: EpilogueTheme.border),
       ),
       title: Row(
         children: [

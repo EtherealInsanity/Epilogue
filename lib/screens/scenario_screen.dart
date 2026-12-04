@@ -211,7 +211,6 @@ class _ScenarioScreenState extends State<ScenarioScreen> with SingleTickerProvid
                       decoration: BoxDecoration(
                         color: EpilogueTheme.surfaceElevated,
                         borderRadius: BorderRadius.circular(4),
-                        border: Border.all(color: EpilogueTheme.border),
                       ),
                       child: Text(
                         '🔒 Prerequisite: Clear ${s.requiredPrerequisiteScenarioId}',
@@ -295,8 +294,7 @@ class _ScenarioScreenState extends State<ScenarioScreen> with SingleTickerProvid
             ],
           ),
         ),
-        Divider(color: EpilogueTheme.border),
-
+        const SizedBox(height: 8),
         // List
         Expanded(
           child: Builder(
@@ -358,7 +356,6 @@ class _ScenarioScreenState extends State<ScenarioScreen> with SingleTickerProvid
       backgroundColor: EpilogueTheme.surface,
       selectedColor: EpilogueTheme.accent,
       checkmarkColor: Colors.white,
-      side: BorderSide(color: isSelected ? EpilogueTheme.accent : EpilogueTheme.border),
       onSelected: (_) {
         setState(() => _archiveFilterIndex = index);
       },
@@ -373,7 +370,6 @@ class _ScenarioScreenState extends State<ScenarioScreen> with SingleTickerProvid
       color: EpilogueTheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),
-        side: BorderSide(color: EpilogueTheme.border),
       ),
       child: Padding(
         padding: const EdgeInsets.all(14),
@@ -448,7 +444,6 @@ class _ScenarioScreenState extends State<ScenarioScreen> with SingleTickerProvid
       color: EpilogueTheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),
-        side: BorderSide(color: EpilogueTheme.border),
       ),
       child: Padding(
         padding: const EdgeInsets.all(14),

@@ -297,7 +297,6 @@ class _DialogGoogleDriveSyncState extends State<DialogGoogleDriveSync> {
         backgroundColor: EpilogueTheme.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: EpilogueTheme.border),
         ),
         title: Row(
           children: [
@@ -358,7 +357,6 @@ class _DialogGoogleDriveSyncState extends State<DialogGoogleDriveSync> {
       decoration: BoxDecoration(
         color: EpilogueTheme.background,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: EpilogueTheme.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -403,7 +401,6 @@ class _DialogGoogleDriveSyncState extends State<DialogGoogleDriveSync> {
       backgroundColor: EpilogueTheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: EpilogueTheme.border),
       ),
       title: Row(
         children: [
@@ -441,7 +438,6 @@ class _DialogGoogleDriveSyncState extends State<DialogGoogleDriveSync> {
                 decoration: BoxDecoration(
                   color: EpilogueTheme.background,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: EpilogueTheme.border),
                 ),
                 child: isConnected
                     ? Row(
@@ -518,7 +514,6 @@ class _DialogGoogleDriveSyncState extends State<DialogGoogleDriveSync> {
                   decoration: BoxDecoration(
                     color: EpilogueTheme.surface,
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: EpilogueTheme.border),
                   ),
                   child: Row(
                     children: [

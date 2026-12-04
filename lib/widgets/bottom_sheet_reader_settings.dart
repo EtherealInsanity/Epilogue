@@ -85,8 +85,7 @@ class _BottomSheetReaderSettingsState extends State<BottomSheetReaderSettings> {
                   ),
                 ],
               ),
-              Divider(color: EpilogueTheme.border),
-
+              const SizedBox(height: 8),
               // 1. Reading Mode: Continuous Scroll vs Page Flip
               const SizedBox(height: 6),
               Text(
@@ -305,7 +304,6 @@ class _BottomSheetReaderSettingsState extends State<BottomSheetReaderSettings> {
       selected: isSelected,
       selectedColor: const Color(0xFFE0F2FE),
       backgroundColor: EpilogueTheme.surfaceElevated,
-      side: BorderSide(color: isSelected ? EpilogueTheme.cyanAccent : EpilogueTheme.border),
       onSelected: (_) => _update(_currentConfig.copyWith(horizontalMargin: value)),
     );
   }
