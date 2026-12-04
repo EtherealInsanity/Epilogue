@@ -25,7 +25,7 @@ jobs:
       - name: Install Linux Build Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev zip
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev zip libarchive-tools zstd
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
@@ -59,6 +59,7 @@ jobs:
           mkdir -p dist
           tar -czf "dist/Epilogue-${TAG}-linux-x86_64.tar.gz" -C build/linux/x64/release/bundle .
           (cd build/linux/x64/release/bundle && zip -r -9 "../../../../../dist/Epilogue-${TAG}-linux-x86_64.zip" .)
+          bash scripts/package_arch.sh build/linux/x64/release/bundle "$TAG" dist
 
       - name: Upload Linux Artifacts
         uses: actions/upload-artifact@v4

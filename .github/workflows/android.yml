@@ -38,13 +38,38 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
-            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/app/upload-keystore.jks
-            echo "storePassword=$ANDROID_KEYSTORE_PASSWORD" > android/key.properties
-            echo "keyPassword=$ANDROID_KEY_PASSWORD" >> android/key.properties
-            echo "keyAlias=$ANDROID_KEY_ALIAS" >> android/key.properties
-            echo "storeFile=upload-keystore.jks" >> android/key.properties
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "::warning::ANDROID_KEYSTORE_BASE64 is not set; release APKs will use the debug keystore."
+            exit 0
           fi
+
+          # Strip whitespace/newlines from pasted secrets before decoding.
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > android/app/upload-keystore.jks
+          if [ ! -s android/app/upload-keystore.jks ]; then
+            echo "::error::Decoded android/app/upload-keystore.jks is empty. Re-encode with: base64 -w 0 android/app/upload-keystore.jks"
+            exit 1
+          fi
+
+          KEY_ALIAS="${ANDROID_KEY_ALIAS:-upload}"
+          STORE_PASS="${ANDROID_KEYSTORE_PASSWORD}"
+          KEY_PASS="${ANDROID_KEY_PASSWORD:-$STORE_PASS}"
+
+          if [ -z "$STORE_PASS" ]; then
+            echo "::error::ANDROID_KEYSTORE_PASSWORD secret is empty."
+            exit 1
+          fi
+
+          if ! keytool -list -keystore android/app/upload-keystore.jks -storepass "$STORE_PASS" -alias "$KEY_ALIAS" >/dev/null; then
+            echo "::error::Keystore validation failed (decoded $(wc -c < android/app/upload-keystore.jks) bytes). Re-upload full base64 of android/app/upload-keystore.jks and verify ANDROID_KEYSTORE_PASSWORD / ANDROID_KEY_ALIAS."
+            exit 1
+          fi
+
+          {
+            echo "storePassword=$STORE_PASS"
+            echo "keyPassword=$KEY_PASS"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "storeFile=upload-keystore.jks"
+          } > android/key.properties
 
       - name: Install Dependencies
         run: flutter pub get

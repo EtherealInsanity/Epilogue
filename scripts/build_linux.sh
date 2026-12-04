@@ -25,4 +25,8 @@ with zipfile.ZipFile(f'release_assets/Epilogue-v${VERSION}-linux-x86_64.zip', 'w
             z.write(path, arcname)
 "
 
+if command -v bsdtar >/dev/null 2>&1 && command -v zstd >/dev/null 2>&1; then
+  bash scripts/package_arch.sh build/linux/x64/release/bundle "v${VERSION}" release_assets
+fi
+
 echo "Linux release successfully packaged in release_assets/"
