@@ -103,7 +103,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   const SizedBox(width: 10),
                   Text(
                     'STAR STREAM SETUP',
-                    style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, letterSpacing: 1.2),
+                    style: TextStyle(color: EpilogueTheme.textPrimary, fontWeight: FontWeight.bold, letterSpacing: 1.2),
                   ),
                   const Spacer(),
                   Text(
@@ -163,7 +163,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('1. Grant Permissions', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
+          Text('1. Grant Permissions', style: TextStyle(color: EpilogueTheme.textPrimary, fontSize: 22, fontWeight: FontWeight.bold)),
           const SizedBox(height: 12),
           Text(
             'Epilogue needs storage access to scan your EPUB library, save reading progress, and import/export backups.',
@@ -190,13 +190,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('2. New or Existing User?', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
+          Text('2. New or Existing User?', style: TextStyle(color: EpilogueTheme.textPrimary, fontSize: 22, fontWeight: FontWeight.bold)),
           const SizedBox(height: 12),
           RadioListTile<bool>(
             value: false,
             groupValue: _isExistingUser,
             activeColor: EpilogueTheme.starGold,
-            title: Text('I am a New User', style: TextStyle(color: Colors.white)),
+            title: Text('I am a New User', style: TextStyle(color: EpilogueTheme.textPrimary)),
             subtitle: Text('Guide me through setting up my Incarnation and Library.', style: TextStyle(color: EpilogueTheme.textMuted, fontSize: 12)),
             onChanged: (v) => setState(() => _isExistingUser = v ?? false),
           ),
@@ -204,7 +204,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             value: true,
             groupValue: _isExistingUser,
             activeColor: EpilogueTheme.starGold,
-            title: Text('I am an Existing User (Migrate / Backup)', style: TextStyle(color: Colors.white)),
+            title: Text('I am an Existing User (Migrate / Backup)', style: TextStyle(color: EpilogueTheme.textPrimary)),
             subtitle: Text('Follow the steps below so all your books and progress are backed up.', style: TextStyle(color: EpilogueTheme.textMuted, fontSize: 12)),
             onChanged: (v) => setState(() => _isExistingUser = v ?? true),
           ),
@@ -222,9 +222,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 children: [
                   Text('Backup & Migration Steps:', style: TextStyle(color: EpilogueTheme.starGold, fontWeight: FontWeight.bold)),
                   SizedBox(height: 8),
-                  Text('1. Select a dedicated folder for your EPUBs.', style: TextStyle(color: Colors.white70, fontSize: 13)),
-                  Text('2. Move all your books into that folder.', style: TextStyle(color: Colors.white70, fontSize: 13)),
-                  Text('3. Re-open Epilogue and go to Settings → Import Backup to restore everything.', style: TextStyle(color: Colors.white70, fontSize: 13)),
+                  Text('1. Select a dedicated folder for your EPUBs.', style: TextStyle(color: EpilogueTheme.textSecondary, fontSize: 13)),
+                  Text('2. Move all your books into that folder.', style: TextStyle(color: EpilogueTheme.textSecondary, fontSize: 13)),
+                  Text('3. Re-open Epilogue and go to Settings → Import Backup to restore everything.', style: TextStyle(color: EpilogueTheme.textSecondary, fontSize: 13)),
                 ],
               ),
             ),
@@ -240,15 +240,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('3. Starting Incarnation Setup', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
+          Text('3. Starting Incarnation Setup', style: TextStyle(color: EpilogueTheme.textPrimary, fontSize: 22, fontWeight: FontWeight.bold)),
           const SizedBox(height: 12),
           TextField(
             controller: _nameController,
-            style: TextStyle(color: Colors.white),
+            style: TextStyle(color: EpilogueTheme.textPrimary),
             decoration: InputDecoration(
               labelText: 'Incarnation Name',
               labelStyle: TextStyle(color: EpilogueTheme.textMuted),
-              enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: Colors.white24)),
+              enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: EpilogueTheme.border)),
               focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: EpilogueTheme.starGold)),
             ),
           ),
@@ -257,7 +257,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           DropdownButtonFormField<String>(
             value: _selectedSponsor,
             dropdownColor: EpilogueTheme.surface,
-            style: TextStyle(color: Colors.white),
+            style: TextStyle(color: EpilogueTheme.textPrimary),
             items: [
               const DropdownMenuItem(value: '', child: Text('Independent (No Sponsor — allows Modifiers)')),
               ...OrvService.allSponsorsWithTiers.map((s) => DropdownMenuItem(value: s.name, child: Text(s.name))),
@@ -269,7 +269,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           DropdownButtonFormField<String>(
             value: _selectedAttribute,
             dropdownColor: EpilogueTheme.surface,
-            style: TextStyle(color: Colors.white),
+            style: TextStyle(color: EpilogueTheme.textPrimary),
             items: const [
               DropdownMenuItem(value: 'Reader', child: Text('Reader')),
               DropdownMenuItem(value: 'Writer', child: Text('Writer')),
@@ -283,7 +283,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           DropdownButtonFormField<String>(
             value: _selectedSkill,
             dropdownColor: EpilogueTheme.surface,
-            style: TextStyle(color: Colors.white),
+            style: TextStyle(color: EpilogueTheme.textPrimary),
             items: OrvService.allSkillsWithTiers
                 .take(5)
                 .map((s) => DropdownMenuItem(value: s.name, child: Text(s.name)))
@@ -301,26 +301,26 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('4. Quick App Tour', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
+          Text('4. Quick App Tour', style: TextStyle(color: EpilogueTheme.textPrimary, fontSize: 22, fontWeight: FontWeight.bold)),
           SizedBox(height: 16),
           ListTile(
             leading: Icon(Icons.menu_book, color: EpilogueTheme.starGold),
-            title: Text('Library', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+            title: Text('Library', style: TextStyle(color: EpilogueTheme.textPrimary, fontWeight: FontWeight.bold)),
             subtitle: Text('Import and read your EPUBs with customizable themes.', style: TextStyle(color: EpilogueTheme.textMuted)),
           ),
           ListTile(
             leading: Icon(Icons.auto_awesome, color: EpilogueTheme.starGold),
-            title: Text('Scenarios', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+            title: Text('Scenarios', style: TextStyle(color: EpilogueTheme.textPrimary, fontWeight: FontWeight.bold)),
             subtitle: Text('Clear Main, Sub, and Hidden Scenarios as you read to earn coins and Fables.', style: TextStyle(color: EpilogueTheme.textMuted)),
           ),
           ListTile(
             leading: Icon(Icons.collections_bookmark, color: EpilogueTheme.starGold),
-            title: Text('Archives & Notes', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+            title: Text('Archives & Notes', style: TextStyle(color: EpilogueTheme.textPrimary, fontWeight: FontWeight.bold)),
             subtitle: Text('Review your highlights and bookmarks in one dedicated tab.', style: TextStyle(color: EpilogueTheme.textMuted)),
           ),
           ListTile(
             leading: Icon(Icons.person_outline, color: EpilogueTheme.starGold),
-            title: Text('Attribute Window', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+            title: Text('Attribute Window', style: TextStyle(color: EpilogueTheme.textPrimary, fontWeight: FontWeight.bold)),
             subtitle: Text('View your Star Stream status, equip Skills/Stigmas/Fables, and read your Overall Evaluation.', style: TextStyle(color: EpilogueTheme.textMuted)),
           ),
         ],

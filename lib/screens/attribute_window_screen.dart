@@ -794,7 +794,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
-                                color: Colors.white,
+                                color: EpilogueTheme.textPrimary,
                               ),
                             ),
                           ),
@@ -816,7 +816,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                         style: TextStyle(color: EpilogueTheme.textMuted, fontSize: 12),
                       ),
                     ),
-                    const Divider(color: Colors.white12),
+                    const Divider(color: EpilogueTheme.border),
                     Expanded(
                       child: ListView.builder(
                         controller: scrollController,
@@ -860,7 +860,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                                   child: Text(
                                     item.name,
                                     style: TextStyle(
-                                      color: isAcquired ? Colors.white : Colors.white70,
+                                      color: isAcquired ? EpilogueTheme.textPrimary : EpilogueTheme.textSecondary,
                                       fontWeight: isEquipped ? FontWeight.bold : FontWeight.normal,
                                       fontSize: 14,
                                     ),
@@ -883,7 +883,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                               ],
                             ),
                             subtitle: item.description != null
-                                ? Text(item.description!, style: TextStyle(color: Colors.white54, fontSize: 11))
+                                ? Text(item.description!, style: TextStyle(color: EpilogueTheme.textMuted, fontSize: 11))
                                 : null,
                             trailing: isEquipped
                                 ? Text('EQUIPPED', style: TextStyle(color: EpilogueTheme.starGold, fontSize: 11, fontWeight: FontWeight.bold))
@@ -1202,7 +1202,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                               color: EpilogueTheme.accent,
                               shape: BoxShape.circle,
                             ),
-                            child: Icon(Icons.camera_alt, size: 12, color: Colors.white),
+                            child: Icon(Icons.camera_alt, size: 12, color: EpilogueTheme.textPrimary),
                           ),
                         ),
                       ],
@@ -1986,9 +1986,9 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                 final targetName = isIndependent ? '' : item.name;
                 final isSelected = state.sponsor == targetName;
                 return ListTile(
-                  leading: Icon(isSelected ? Icons.check_circle : Icons.auto_awesome, color: isSelected ? EpilogueTheme.starGold : Colors.white54),
-                  title: Text(item.name, style: TextStyle(color: Colors.white, fontSize: 14)),
-                  subtitle: item.description != null ? Text(item.description!, style: TextStyle(color: Colors.white54, fontSize: 11)) : null,
+                  leading: Icon(isSelected ? Icons.check_circle : Icons.auto_awesome, color: isSelected ? EpilogueTheme.starGold : EpilogueTheme.textMuted),
+                  title: Text(item.name, style: TextStyle(color: EpilogueTheme.textPrimary, fontSize: 14)),
+                  subtitle: item.description != null ? Text(item.description!, style: TextStyle(color: EpilogueTheme.textMuted, fontSize: 11)) : null,
                   onTap: () async {
                     await _orvService.setSponsor(targetName);
                     if (context.mounted) Navigator.pop(context);
