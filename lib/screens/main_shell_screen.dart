@@ -386,9 +386,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                             border: Border.all(color: EpilogueTheme.border.withValues(alpha: 0.7)),
                             boxShadow: EpilogueTheme.softFloatingShadow,
                           ),
-                          child: SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
-                            child: Row(
+                          child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
                               _buildNavItem(
@@ -423,7 +421,6 @@ class _MainShellScreenState extends State<MainShellScreen> {
                                 label: 'History',
                               ),
                             ],
-                          ),
                           ),
                         ),
                       ),
@@ -554,7 +551,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         curve: Curves.easeOutCubic,
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         decoration: BoxDecoration(
           color: isSelected ? EpilogueTheme.accent.withValues(alpha: 0.14) : Colors.transparent,
           borderRadius: BorderRadius.circular(EpilogueTheme.radiusPill),
@@ -594,7 +591,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         curve: Curves.easeOutCubic,
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         decoration: BoxDecoration(
           color: isSelected ? EpilogueTheme.accent.withValues(alpha: 0.14) : Colors.transparent,
           borderRadius: BorderRadius.circular(EpilogueTheme.radiusPill),
