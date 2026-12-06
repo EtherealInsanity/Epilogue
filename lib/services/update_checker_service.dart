@@ -31,8 +31,8 @@ class UpdateCheckResult {
 }
 
 class UpdateCheckerService {
-  static const String currentVersion = '2.0.5+2205';
-  static const String currentSemantic = '2.0.5';
+  static const String currentVersion = '0.0.7+7';
+  static const String currentSemantic = '0.0.7';
   static const String repoOwner = 'EtherealInsanity';
   static const String repoName = 'Epilogue';
   static const String _lastCheckKey = 'last_update_check_ms';
