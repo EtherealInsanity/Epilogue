@@ -577,6 +577,45 @@ class _SettingsScreenState extends State<SettingsScreen> {
       body: ListView(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         children: [
+          StatefulBuilder(
+            builder: (context, setLocalState) {
+              return Card(
+                color: EpilogueTheme.surface,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(Icons.sort, color: EpilogueTheme.accent),
+                    title: const Text('Archives Sort Order', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+                    subtitle: Text('Default sorting for novels in Archives', style: TextStyle(fontSize: 11, color: EpilogueTheme.textSecondary)),
+                    trailing: DropdownButtonHideUnderline(
+                      child: DropdownButton<BookSortOrder>(
+                        value: _config.bookSortOrder,
+                        dropdownColor: EpilogueTheme.surface,
+                        items: const [
+                          DropdownMenuItem(value: BookSortOrder.lastRead, child: Text('Last Read', style: TextStyle(fontSize: 12))),
+                          DropdownMenuItem(value: BookSortOrder.progress, child: Text('Progress %', style: TextStyle(fontSize: 12))),
+                          DropdownMenuItem(value: BookSortOrder.wordCount, child: Text('Words Read', style: TextStyle(fontSize: 12))),
+                          DropdownMenuItem(value: BookSortOrder.title, child: Text('Title', style: TextStyle(fontSize: 12))),
+                          DropdownMenuItem(value: BookSortOrder.fileSize, child: Text('File Size', style: TextStyle(fontSize: 12))),
+                        ],
+                        onChanged: (val) {
+                          if (val != null) {
+                            _updateConfig(_config.copyWith(bookSortOrder: val));
+                            setLocalState(() {});
+                          }
+                        },
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 12),
           Card(
             color: EpilogueTheme.surface,
             shape: RoundedRectangleBorder(
@@ -869,7 +908,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             icon: Icons.shield_outlined,
             iconColor: EpilogueTheme.dangerAccent,
             title: 'Library & Progression',
-            subtitle: 'Reset Star Stream progression to blank slate',
+            subtitle: 'Archives sort order & reset Star Stream progression',
             pageBuilder: _buildLibraryProgressionPage,
           ),
           _buildCategoryTile(

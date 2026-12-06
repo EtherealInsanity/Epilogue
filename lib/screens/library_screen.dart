@@ -13,13 +13,6 @@ import '../widgets/dialog_edit_metadata.dart';
 import 'in_app_file_explorer_screen.dart';
 import 'modern_reader_screen.dart';
 
-enum BookSortOrder {
-  lastRead,
-  progress,
-  wordCount,
-  title,
-  fileSize,
-}
 
 class LibraryScreen extends StatefulWidget {
   final StorageService storageService;
@@ -43,7 +36,6 @@ class _LibraryScreenState extends State<LibraryScreen> {
   List<BookInfo> _books = [];
   List<BookShelf> _shelves = [];
   String _selectedShelfId = 'all';
-  BookSortOrder _sortOrder = BookSortOrder.lastRead;
 
   bool _isLoading = false;
   bool _isBackfilling = false;
@@ -536,7 +528,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
     }
 
     // 3. Multi-Criteria Sort
-    switch (_sortOrder) {
+    switch (widget.config.bookSortOrder) {
       case BookSortOrder.lastRead:
         list.sort((a, b) {
           final aRead = a.lastReadTimestamp ?? 0;
@@ -571,7 +563,6 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final lastRead = widget.storageService.getLastReadBook();
     final filtered = _filterAndSortBooks();
 
     return Scaffold(
@@ -627,97 +618,6 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   ),
                   const SizedBox(height: 10),
 
-                  // Sort & Count Row
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        '${filtered.length} novel${filtered.length == 1 ? '' : 's'}',
-                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: EpilogueTheme.textSecondary),
-                      ),
-                      DropdownButtonHideUnderline(
-                        child: DropdownButton<BookSortOrder>(
-                          value: _sortOrder,
-                          icon: Icon(Icons.sort, size: 18, color: EpilogueTheme.textSecondary),
-                          items: const [
-                            DropdownMenuItem(value: BookSortOrder.lastRead, child: Text('Sort: Last Read', style: TextStyle(fontSize: 12))),
-                            DropdownMenuItem(value: BookSortOrder.progress, child: Text('Sort: Progress %', style: TextStyle(fontSize: 12))),
-                            DropdownMenuItem(value: BookSortOrder.wordCount, child: Text('Sort: Words Read', style: TextStyle(fontSize: 12))),
-                            DropdownMenuItem(value: BookSortOrder.title, child: Text('Sort: Title', style: TextStyle(fontSize: 12))),
-                            DropdownMenuItem(value: BookSortOrder.fileSize, child: Text('Sort: File Size', style: TextStyle(fontSize: 12))),
-                          ],
-                          onChanged: (val) {
-                            if (val != null) setState(() => _sortOrder = val);
-                          },
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-
-                  // Resume reading card
-                  if (lastRead != null && widget.searchQuery.isEmpty && _selectedShelfId == 'all') ...[
-                    Card(
-                      color: EpilogueTheme.surface,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: InkWell(
-                        borderRadius: BorderRadius.circular(16),
-                        onTap: () => _openBook(lastRead),
-                        onLongPress: () => _showQuickActions(lastRead),
-                        child: Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Row(
-                            children: [
-                              _buildCoverThumbnail(lastRead, width: 52, height: 72, borderRadius: 10),
-                              const SizedBox(width: 16),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                                      decoration: BoxDecoration(
-                                        color: const Color(0xFFE0F2FE),
-                                        borderRadius: BorderRadius.circular(4),
-                                      ),
-                                      child: Text(
-                                        'RESUME READING',
-                                        style: TextStyle(
-                                          fontSize: 10,
-                                          fontWeight: FontWeight.bold,
-                                          color: EpilogueTheme.cyanAccent,
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(height: 6),
-                                    Text(
-                                      lastRead.title,
-                                      style: TextStyle(
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.bold,
-                                        color: EpilogueTheme.textPrimary,
-                                      ),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                    const SizedBox(height: 4),
-                                    Text(
-                                      'Chapter ${lastRead.lastReadChapterIndex + 1} (${lastRead.lastReadProgressPercent.toStringAsFixed(0)}% Read)',
-                                      style: TextStyle(fontSize: 12, color: EpilogueTheme.textSecondary),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Icon(Icons.play_circle_fill, color: EpilogueTheme.accent, size: 32),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                  ],
 
                   // Library Books List or Grid
                   if (filtered.isEmpty)

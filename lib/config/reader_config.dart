@@ -18,6 +18,14 @@ enum ReaderThemePreset {
   oledDark,
 }
 
+enum BookSortOrder {
+  lastRead,
+  progress,
+  wordCount,
+  title,
+  fileSize,
+}
+
 class ReaderConfig {
   final ReaderThemePreset themePreset;
   final AppNavigationStyle navigationStyle;
@@ -42,6 +50,7 @@ class ReaderConfig {
   final bool fourthWallActive;
   final String fourthWallHexColor;
   final bool statusWindowAsSheet;
+  final BookSortOrder bookSortOrder;
 
   const ReaderConfig({
     this.themePreset = ReaderThemePreset.paperLight,
@@ -65,6 +74,7 @@ class ReaderConfig {
     this.fourthWallActive = false,
     this.fourthWallHexColor = '#0A192F',
     this.statusWindowAsSheet = false,
+    this.bookSortOrder = BookSortOrder.lastRead,
   });
 
   ReaderConfig copyWith({
@@ -89,6 +99,7 @@ class ReaderConfig {
     bool? fourthWallActive,
     String? fourthWallHexColor,
     bool? statusWindowAsSheet,
+    BookSortOrder? bookSortOrder,
   }) {
     return ReaderConfig(
       themePreset: themePreset ?? this.themePreset,
@@ -112,6 +123,7 @@ class ReaderConfig {
       fourthWallActive: fourthWallActive ?? this.fourthWallActive,
       fourthWallHexColor: fourthWallHexColor ?? this.fourthWallHexColor,
       statusWindowAsSheet: statusWindowAsSheet ?? this.statusWindowAsSheet,
+      bookSortOrder: bookSortOrder ?? this.bookSortOrder,
     );
   }
 
@@ -138,6 +150,7 @@ class ReaderConfig {
       'fourthWallActive': fourthWallActive,
       'fourthWallHexColor': fourthWallHexColor,
       'statusWindowAsSheet': statusWindowAsSheet,
+      'bookSortOrder': bookSortOrder.name,
     };
   }
 
@@ -173,6 +186,10 @@ class ReaderConfig {
       fourthWallActive: map['fourthWallActive'] as bool? ?? false,
       fourthWallHexColor: map['fourthWallHexColor'] as String? ?? '#0A192F',
       statusWindowAsSheet: map['statusWindowAsSheet'] as bool? ?? false,
+      bookSortOrder: BookSortOrder.values.firstWhere(
+        (e) => e.name == map['bookSortOrder'],
+        orElse: () => BookSortOrder.lastRead,
+      ),
     );
   }
 
