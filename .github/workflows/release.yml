@@ -288,3 +288,19 @@ jobs:
           prerelease: false
           generate_release_notes: true
           files: release-assets/*
+
+  cleanup-on-failure:
+    name: Delete Tag on Failure
+    needs: [bump-version, build-linux, build-windows, build-apk, publish-release]
+    if: ${{ failure() && needs.bump-version.outputs.tag != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Delete Failed Release Tag
+        run: |
+          TAG="${{ needs.bump-version.outputs.tag }}"
+          git push origin --delete "$TAG" || true

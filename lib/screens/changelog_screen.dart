@@ -24,9 +24,9 @@ class ChangelogScreen extends StatelessWidget {
 
   static const List<ChangelogItem> changelogs = [
     ChangelogItem(
-      version: '0.1.2',
+      version: '0.0.7',
       date: 'December 2026',
-      title: "The Plagiarist's Page - 0.1.2",
+      title: "The Plagiarist's Page - 0.0.7",
       isLatest: true,
       features: [
         '3-Tab Attribute Window: Status (Profile + Star Stream Attribute Window), Shop (buy all canon items), and Edit (equip/toggle Sponsor or Modifier, Attributes, Skills, Stigmas, Fables, and Great Fables).',
