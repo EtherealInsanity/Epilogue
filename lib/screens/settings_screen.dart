@@ -888,7 +888,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             iconColor: EpilogueTheme.cyanAccent,
             title: 'Display & Appearance',
             subtitle: 'Global UI scale, theme presets, The 4th Wall shield',
-            pageBuilder: () => _DisplaySettingsPage(initialConfig: _config, onConfigChanged: _updateConfig),
+            pageBuilder: () => _DisplaySettingsPage(initialConfig: _config, storageService: widget.storageService, onConfigChanged: _updateConfig),
           ),
           _buildCategoryTile(
             icon: Icons.menu_book_outlined,
@@ -933,10 +933,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
 class _DisplaySettingsPage extends StatefulWidget {
   final ReaderConfig initialConfig;
+  final StorageService storageService;
   final ValueChanged<ReaderConfig> onConfigChanged;
 
   const _DisplaySettingsPage({
     required this.initialConfig,
+    required this.storageService,
     required this.onConfigChanged,
   });
 
