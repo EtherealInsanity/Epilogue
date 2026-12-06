@@ -295,6 +295,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
 
   @override
   Widget build(BuildContext context) {
+    EpilogueTheme.applyConfig(_config);
     final orvState = widget.storageService.loadOrvState();
     if (!orvState.hasCompletedOnboarding) {
       return OnboardingScreen(
