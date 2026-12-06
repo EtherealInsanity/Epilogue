@@ -40,6 +40,9 @@ jobs:
         run: flutter pub get
 
       - name: Build Linux Release Bundle
+        env:
+          CFLAGS: -march=x86-64
+          CXXFLAGS: -march=x86-64
         run: flutter build linux --release
 
       - name: Determine Version
