@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
+import '../config/reader_config.dart';
 import '../models/orv_canon_item.dart';
 import '../models/orv_state.dart';
 import '../services/orv_service.dart';
@@ -9,13 +10,16 @@ import '../services/storage_service.dart';
 import '../theme/epilogue_theme.dart';
 import '../widgets/dialog_manual_reading_import.dart';
 import 'retrocognition_screen.dart';
+import 'settings_screen.dart';
 
 class AttributeWindowScreen extends StatefulWidget {
   final StorageService storageService;
+  final ValueChanged<ReaderConfig>? onConfigChanged;
 
   const AttributeWindowScreen({
     super.key,
     required this.storageService,
+    this.onConfigChanged,
   });
 
   @override
@@ -244,7 +248,42 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                 'Upload a custom image or select a preset avatar.',
                 style: TextStyle(fontSize: 13, color: EpilogueTheme.textSecondary),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 16),
+          Card(
+            color: EpilogueTheme.surface,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+              side: BorderSide(color: EpilogueTheme.border),
+            ),
+            child: ListTile(
+              leading: Icon(Icons.settings_suggest_outlined, color: EpilogueTheme.accent),
+              title: Text(
+                'Settings',
+                style: TextStyle(fontWeight: FontWeight.w600, color: EpilogueTheme.textPrimary),
+              ),
+              subtitle: Text(
+                'Theme, reader, Status Window layout & sync',
+                style: TextStyle(fontSize: 12, color: EpilogueTheme.textSecondary),
+              ),
+              trailing: Icon(Icons.chevron_right, color: EpilogueTheme.textSecondary),
+              onTap: () {
+                final config = widget.storageService.loadConfig();
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => SettingsScreen(
+                      initialConfig: config,
+                      storageService: widget.storageService,
+                      onConfigChanged: (updated) {
+                        widget.onConfigChanged?.call(updated);
+                        if (mounted) setState(() {});
+                      },
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 20),
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 leading: Container(
@@ -1119,20 +1158,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
     return Scaffold(
       backgroundColor: EpilogueTheme.background,
       appBar: AppBar(
-        title: const Text('Attributes'),
-        actions: [
-          IconButton(
-            tooltip: 'Retrocognition (Sync Past Progress)',
-            icon: Icon(Icons.history_edu, color: EpilogueTheme.starGold),
-            onPressed: _openRetrocognition,
-          ),
-          IconButton(
-            tooltip: 'Import past reading telemetry',
-            icon: Icon(Icons.add_chart, color: EpilogueTheme.textPrimary),
-            onPressed: _openManualImportDialog,
-          ),
-          const SizedBox(width: 8),
-        ],
+        title: const Text('Status Window'),
       ),
       body: ListView(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -1509,6 +1535,41 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
             chipIcon: Icons.workspace_premium,
             emptyMessage: 'No Great Fables acquired yet. Clear high-rank Scenarios or unlock them in the Star Stream.',
             searchHint: 'Search acquired great fables...',
+          ),
+          const SizedBox(height: 16),
+          Card(
+            color: EpilogueTheme.surface,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+              side: BorderSide(color: EpilogueTheme.border),
+            ),
+            child: ListTile(
+              leading: Icon(Icons.settings_suggest_outlined, color: EpilogueTheme.accent),
+              title: Text(
+                'Settings',
+                style: TextStyle(fontWeight: FontWeight.w600, color: EpilogueTheme.textPrimary),
+              ),
+              subtitle: Text(
+                'Theme, reader, Status Window layout & sync',
+                style: TextStyle(fontSize: 12, color: EpilogueTheme.textSecondary),
+              ),
+              trailing: Icon(Icons.chevron_right, color: EpilogueTheme.textSecondary),
+              onTap: () {
+                final config = widget.storageService.loadConfig();
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => SettingsScreen(
+                      initialConfig: config,
+                      storageService: widget.storageService,
+                      onConfigChanged: (updated) {
+                        widget.onConfigChanged?.call(updated);
+                        if (mounted) setState(() {});
+                      },
+                    ),
+                  ),
+                );
+              },
+            ),
           ),
           const SizedBox(height: 20),
         ],

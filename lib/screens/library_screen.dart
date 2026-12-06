@@ -892,6 +892,16 @@ class _LibraryScreenState extends State<LibraryScreen> {
                     offset: const Offset(0, 4),
                   ),
                 ],
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(
+                  color: Color.lerp(
+                    Colors.white,
+                    Colors.black,
+                    (book.lastReadProgressPercent / 100).clamp(0.0, 1.0),
+                  )!,
+                  width: 2.0,
+                ),
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(12),
@@ -962,21 +972,6 @@ class _LibraryScreenState extends State<LibraryScreen> {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
-          const SizedBox(height: 6),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(2),
-            child: LinearProgressIndicator(
-              value: (book.lastReadProgressPercent / 100).clamp(0.0, 1.0),
-              backgroundColor: EpilogueTheme.border,
-              valueColor: AlwaysStoppedAnimation<Color>(EpilogueTheme.accent),
-              minHeight: 3,
-            ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            '${book.lastReadProgressPercent.toStringAsFixed(0)}% Read',
-            style: TextStyle(fontSize: 10, color: EpilogueTheme.textMuted),
-          ),
         ],
       ),
     );
@@ -1015,27 +1010,6 @@ class _LibraryScreenState extends State<LibraryScreen> {
                       style: TextStyle(fontSize: 12, color: EpilogueTheme.textSecondary),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 8),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(2),
-                            child: LinearProgressIndicator(
-                              value: (book.lastReadProgressPercent / 100).clamp(0.0, 1.0),
-                              backgroundColor: EpilogueTheme.border,
-                              valueColor: AlwaysStoppedAnimation<Color>(EpilogueTheme.accent),
-                              minHeight: 4,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Text(
-                          '${book.lastReadProgressPercent.toStringAsFixed(0)}%',
-                          style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: EpilogueTheme.accent),
-                        ),
-                      ],
                     ),
                   ],
                 ),

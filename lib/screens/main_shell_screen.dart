@@ -9,8 +9,8 @@ import '../services/url_launcher_service.dart';
 import '../theme/epilogue_theme.dart';
 import 'attribute_window_screen.dart';
 import 'library_screen.dart';
+import 'modern_reader_screen.dart';
 import 'scenario_screen.dart';
-import 'settings_screen.dart';
 
 class MainShellScreen extends StatefulWidget {
   final StorageService storageService;
@@ -211,9 +211,80 @@ class _MainShellScreenState extends State<MainShellScreen> {
     );
   }
 
+  void _openStatusWindow() {
+    final screen = AttributeWindowScreen(
+      storageService: widget.storageService,
+      onConfigChanged: _onConfigChanged,
+    );
+
+    if (_config.statusWindowAsSheet) {
+      showGeneralDialog<void>(
+        context: context,
+        barrierDismissible: true,
+        barrierLabel: 'Status Window',
+        barrierColor: Colors.black.withValues(alpha: 0.45),
+        transitionDuration: const Duration(milliseconds: 260),
+        pageBuilder: (ctx, anim, secAnim) {
+          return Align(
+            alignment: Alignment.centerRight,
+            child: FractionallySizedBox(
+              widthFactor: 0.9,
+              child: Material(
+                color: Colors.transparent,
+                child: ClipRRect(
+                  borderRadius: const BorderRadius.horizontal(left: Radius.circular(24)),
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: EpilogueTheme.background.withValues(alpha: 0.9),
+                        border: Border(left: BorderSide(color: EpilogueTheme.border)),
+                      ),
+                      child: screen,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+        },
+        transitionBuilder: (ctx, anim, secAnim, child) {
+          final curved = CurvedAnimation(parent: anim, curve: Curves.easeOutCubic);
+          return SlideTransition(
+            position: Tween<Offset>(begin: const Offset(1, 0), end: Offset.zero).animate(curved),
+            child: FadeTransition(opacity: curved, child: child),
+          );
+        },
+      );
+    } else {
+      Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => screen),
+      );
+    }
+  }
+
+  void _openContinueReading() {
+    final books = widget.storageService.loadBooks();
+    if (books.isEmpty) return;
+    books.sort((a, b) => (b.lastReadAt ?? DateTime(1970)).compareTo(a.lastReadAt ?? DateTime(1970)));
+    final recent = books.firstWhere((b) => b.lastReadAt != null, orElse: () => books.first);
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => ModernReaderScreen(
+          book: recent,
+          storageService: widget.storageService,
+        ),
+      ),
+    ).then((_) {
+      if (mounted) setState(() {});
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final orvState = widget.storageService.loadOrvState();
+    final books = widget.storageService.loadBooks();
+    final hasRecentBook = books.any((b) => b.lastReadAt != null) || books.isNotEmpty;
 
     final screens = <Widget>[
       LibraryScreen(
@@ -222,38 +293,9 @@ class _MainShellScreenState extends State<MainShellScreen> {
         onSettingsChanged: () => setState(() => _config = widget.storageService.loadConfig()),
       ),
       ScenarioScreen(storageService: widget.storageService),
-      AttributeWindowScreen(storageService: widget.storageService),
-      SettingsScreen(
-        initialConfig: _config,
-        storageService: widget.storageService,
-        onConfigChanged: _onConfigChanged,
-      ),
     ];
 
     final safeIndex = _currentIndex.clamp(0, screens.length - 1);
-
-    final destinations = <NavigationDestination>[
-      NavigationDestination(
-        icon: const Icon(Icons.auto_awesome_outlined, size: 24),
-        selectedIcon: Icon(Icons.auto_awesome, size: 24, color: EpilogueTheme.accent),
-        label: 'Archive',
-      ),
-      NavigationDestination(
-        icon: _buildRuneIcon(false),
-        selectedIcon: _buildRuneIcon(true),
-        label: 'Scenarios',
-      ),
-      NavigationDestination(
-        icon: _buildAvatarIcon(orvState, false),
-        selectedIcon: _buildAvatarIcon(orvState, true),
-        label: 'Attributes',
-      ),
-      NavigationDestination(
-        icon: const Icon(Icons.settings_suggest_outlined, size: 24),
-        selectedIcon: Icon(Icons.settings_suggest, size: 24, color: EpilogueTheme.accent),
-        label: 'Settings',
-      ),
-    ];
 
     EpilogueTheme.applyConfig(_config);
 
@@ -265,32 +307,214 @@ class _MainShellScreenState extends State<MainShellScreen> {
         data: EpilogueTheme.buildThemeData(_config),
         child: Scaffold(
           backgroundColor: EpilogueTheme.background,
-          body: IndexedStack(
-            index: safeIndex,
-            children: screens,
-          ),
-          bottomNavigationBar: Container(
-            decoration: BoxDecoration(
-              boxShadow: EpilogueTheme.softFloatingShadow,
-            ),
-            child: ClipRRect(
-              child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
-                child: NavigationBar(
-                  selectedIndex: safeIndex,
-                  onDestinationSelected: (idx) => setState(() => _currentIndex = idx),
-                  backgroundColor: EpilogueTheme.surface.withValues(alpha: 0.86),
-                  elevation: 0,
-                  surfaceTintColor: Colors.transparent,
-                  indicatorColor: EpilogueTheme.accent.withValues(alpha: 0.14),
-                  indicatorShape: const StadiumBorder(),
-                  destinations: destinations,
+          body: Stack(
+            children: [
+              IndexedStack(
+                index: safeIndex,
+                children: screens,
+              ),
+              Positioned(
+                top: MediaQuery.of(context).padding.top + 8,
+                right: 16,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(EpilogueTheme.radiusPill),
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+                    child: Material(
+                      color: EpilogueTheme.surface.withValues(alpha: 0.78),
+                      shape: StadiumBorder(
+                        side: BorderSide(color: EpilogueTheme.border.withValues(alpha: 0.7)),
+                      ),
+                      child: InkWell(
+                        onTap: _openStatusWindow,
+                        customBorder: const StadiumBorder(),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              _buildAvatarIcon(orvState, true),
+                              const SizedBox(width: 8),
+                              Text(
+                                'Status Window',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: EpilogueTheme.textPrimary,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
               ),
-            ),
+              Positioned(
+                bottom: MediaQuery.of(context).padding.bottom + 14,
+                left: 16,
+                right: 16,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(EpilogueTheme.radiusPill),
+                      child: BackdropFilter(
+                        filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+                        child: Container(
+                          height: 54,
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          decoration: BoxDecoration(
+                            color: EpilogueTheme.surface.withValues(alpha: 0.84),
+                            borderRadius: BorderRadius.circular(EpilogueTheme.radiusPill),
+                            border: Border.all(color: EpilogueTheme.border.withValues(alpha: 0.7)),
+                            boxShadow: EpilogueTheme.softFloatingShadow,
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              _buildNavItem(
+                                index: 0,
+                                currentIndex: safeIndex,
+                                icon: Icons.auto_awesome_outlined,
+                                selectedIcon: Icons.auto_awesome,
+                                label: 'Archive',
+                              ),
+                              const SizedBox(width: 4),
+                              _buildRuneNavItem(
+                                index: 1,
+                                currentIndex: safeIndex,
+                                label: 'Scenarios',
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    if (hasRecentBook) ...[
+                      const SizedBox(width: 10),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(EpilogueTheme.radiusPill),
+                        child: BackdropFilter(
+                          filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+                          child: Material(
+                            color: EpilogueTheme.accent.withValues(alpha: 0.92),
+                            shape: const StadiumBorder(),
+                            elevation: 0,
+                            child: InkWell(
+                              onTap: _openContinueReading,
+                              customBorder: const StadiumBorder(),
+                              child: Container(
+                                height: 54,
+                                padding: const EdgeInsets.symmetric(horizontal: 16),
+                                alignment: Alignment.center,
+                                child: const Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(Icons.play_arrow_rounded, size: 20, color: Colors.white),
+                                    SizedBox(width: 4),
+                                    Text(
+                                      'Continue',
+                                      style: TextStyle(
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w600,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
       ),
     );
-}
+  }
+
+  Widget _buildNavItem({
+    required int index,
+    required int currentIndex,
+    required IconData icon,
+    required IconData selectedIcon,
+    required String label,
+  }) {
+    final isSelected = index == currentIndex;
+    return GestureDetector(
+      onTap: () => setState(() => _currentIndex = index),
+      behavior: HitTestBehavior.opaque,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeOutCubic,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        decoration: BoxDecoration(
+          color: isSelected ? EpilogueTheme.accent.withValues(alpha: 0.14) : Colors.transparent,
+          borderRadius: BorderRadius.circular(EpilogueTheme.radiusPill),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              isSelected ? selectedIcon : icon,
+              size: 20,
+              color: isSelected ? EpilogueTheme.accent : EpilogueTheme.textSecondary,
+            ),
+            const SizedBox(width: 6),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                color: isSelected ? EpilogueTheme.accent : EpilogueTheme.textSecondary,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildRuneNavItem({
+    required int index,
+    required int currentIndex,
+    required String label,
+  }) {
+    final isSelected = index == currentIndex;
+    return GestureDetector(
+      onTap: () => setState(() => _currentIndex = index),
+      behavior: HitTestBehavior.opaque,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeOutCubic,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        decoration: BoxDecoration(
+          color: isSelected ? EpilogueTheme.accent.withValues(alpha: 0.14) : Colors.transparent,
+          borderRadius: BorderRadius.circular(EpilogueTheme.radiusPill),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _buildRuneIcon(isSelected),
+            const SizedBox(width: 6),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                color: isSelected ? EpilogueTheme.accent : EpilogueTheme.textSecondary,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
