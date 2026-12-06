@@ -1368,6 +1368,10 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                 builder: (_) => SettingsScreen(
                   storageService: widget.storageService,
                   initialConfig: widget.storageService.loadConfig(),
+                  onConfigChanged: (updated) {
+                    widget.onConfigChanged?.call(updated);
+                    if (mounted) setState(() {});
+                  },
                 ),
               ),
             ),
