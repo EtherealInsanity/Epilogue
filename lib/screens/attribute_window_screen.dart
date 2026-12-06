@@ -1158,7 +1158,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
     return Scaffold(
       backgroundColor: EpilogueTheme.background,
       appBar: AppBar(
-        title: const Text('Status Window'),
+        title: const Text('Attribute Window'),
       ),
       body: ListView(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),

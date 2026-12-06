@@ -336,7 +336,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                               _buildAvatarIcon(orvState, true),
                               const SizedBox(width: 8),
                               Text(
-                                'Status Window',
+                                'Attribute Window',
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w600,

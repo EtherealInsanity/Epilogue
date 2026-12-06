@@ -1136,8 +1136,8 @@ class _DisplaySettingsPageState extends State<_DisplaySettingsPage> {
                   ),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: Text('Status Window as Glassmorphic Sheet', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: EpilogueTheme.textPrimary)),
-                    subtitle: Text('Open Status Window as a blurred slide-over sheet instead of a full page', style: TextStyle(fontSize: 11, color: EpilogueTheme.textSecondary)),
+                    title: Text('Attribute Window as Glassmorphic Sheet', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: EpilogueTheme.textPrimary)),
+                    subtitle: Text('Open Attribute Window as a blurred slide-over sheet instead of a full page', style: TextStyle(fontSize: 11, color: EpilogueTheme.textSecondary)),
                     value: _config.statusWindowAsSheet,
                     activeColor: EpilogueTheme.accent,
                     onChanged: (val) => _update(_config.copyWith(statusWindowAsSheet: val)),
