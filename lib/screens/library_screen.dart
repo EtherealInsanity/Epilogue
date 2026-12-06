@@ -25,12 +25,14 @@ enum BookSortOrder {
 class LibraryScreen extends StatefulWidget {
   final StorageService storageService;
   final ReaderConfig config;
+  final String searchQuery;
   final VoidCallback? onSettingsChanged;
 
   const LibraryScreen({
     super.key,
     required this.storageService,
     required this.config,
+    this.searchQuery = '',
     this.onSettingsChanged,
   });
 
@@ -529,8 +531,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
     List<BookInfo> list = List.from(_books);
 
     // 1. Search Query Filter
-    if (_searchQuery.isNotEmpty) {
-      final q = _searchQuery.toLowerCase();
+    if (widget.searchQuery.isNotEmpty) {
+      final q = widget.searchQuery.toLowerCase();
       list = list.where((b) => b.title.toLowerCase().contains(q) || b.author.toLowerCase().contains(q)).toList();
     }
 
@@ -631,28 +633,6 @@ class _LibraryScreenState extends State<LibraryScreen> {
               child: ListView(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 children: [
-                  // Quick Search Bar
-                  TextField(
-                    controller: _searchController,
-                    onChanged: (val) => setState(() => _searchQuery = val.trim()),
-                    style: TextStyle(color: EpilogueTheme.textPrimary),
-                    decoration: InputDecoration(
-                      hintText: 'Search archive...',
-                      hintStyle: TextStyle(color: EpilogueTheme.textMuted),
-                      prefixIcon: Icon(Icons.search, color: EpilogueTheme.textSecondary),
-                      filled: true,
-                      fillColor: EpilogueTheme.surface,
-                      contentPadding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(14),
-                        borderSide: BorderSide(color: EpilogueTheme.border),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(14),
-                        borderSide: BorderSide(color: EpilogueTheme.accent, width: 1.5),
-                      ),
-                    ),
-                  ),
                   const SizedBox(height: 12),
 
                   // Horizontal Shelf Chips Bar
@@ -705,7 +685,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   const SizedBox(height: 8),
 
                   // Resume reading card
-                  if (lastRead != null && _searchQuery.isEmpty && _selectedShelfId == 'all') ...[
+                  if (lastRead != null && widget.searchQuery.isEmpty && _selectedShelfId == 'all') ...[
                     Card(
                       color: EpilogueTheme.surface,
                       shape: RoundedRectangleBorder(

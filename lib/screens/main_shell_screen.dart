@@ -14,6 +14,7 @@ import 'modern_reader_screen.dart';
 import 'archives_screen.dart';
 import 'onboarding_screen.dart';
 import 'scenario_screen.dart';
+import 'telemetry_screen.dart';
 import '../services/orv_service.dart';
 
 class MainShellScreen extends StatefulWidget {
@@ -30,6 +31,7 @@ class MainShellScreen extends StatefulWidget {
 
 class _MainShellScreenState extends State<MainShellScreen> {
   int _currentIndex = 0;
+  String _librarySearchQuery = '';
   String _archiveSearchQuery = '';
   late ReaderConfig _config;
 
@@ -311,6 +313,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
       LibraryScreen(
         storageService: widget.storageService,
         config: _config,
+        searchQuery: _librarySearchQuery,
         onSettingsChanged: () => setState(() => _config = widget.storageService.loadConfig()),
       ),
       ScenarioScreen(storageService: widget.storageService),
@@ -319,6 +322,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
         searchQuery: _archiveSearchQuery,
         onClearSearch: () => setState(() => _archiveSearchQuery = ''),
       ),
+      TelemetryScreen(storageService: widget.storageService),
     ];
 
     final safeIndex = _currentIndex.clamp(0, screens.length - 1);
@@ -342,35 +346,20 @@ class _MainShellScreenState extends State<MainShellScreen> {
               Positioned(
                 top: MediaQuery.of(context).padding.top + 8,
                 right: 16,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(EpilogueTheme.radiusPill),
+                child: ClipOval(
                   child: BackdropFilter(
                     filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
                     child: Material(
                       color: EpilogueTheme.surface.withValues(alpha: 0.78),
-                      shape: StadiumBorder(
+                      shape: CircleBorder(
                         side: BorderSide(color: EpilogueTheme.border.withValues(alpha: 0.7)),
                       ),
                       child: InkWell(
                         onTap: _openStatusWindow,
-                        customBorder: const StadiumBorder(),
+                        customBorder: const CircleBorder(),
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              _buildAvatarIcon(orvState, true),
-                              const SizedBox(width: 8),
-                              Text(
-                                'Attribute Window',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600,
-                                  color: EpilogueTheme.textPrimary,
-                                ),
-                              ),
-                            ],
-                          ),
+                          padding: const EdgeInsets.all(6),
+                          child: _buildAvatarIcon(orvState, true),
                         ),
                       ),
                     ),
@@ -406,6 +395,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                                 icon: Icons.auto_awesome_outlined,
                                 selectedIcon: Icons.auto_awesome,
                                 label: 'Archive',
+                                onLongPress: _openLibrarySearchDialog,
                               ),
                               const SizedBox(width: 4),
                               _buildRuneNavItem(
@@ -421,6 +411,14 @@ class _MainShellScreenState extends State<MainShellScreen> {
                                 selectedIcon: Icons.collections_bookmark,
                                 label: 'Notes',
                                 onLongPress: _openArchiveSearchDialog,
+                              ),
+                              const SizedBox(width: 4),
+                              _buildNavItem(
+                                index: 3,
+                                currentIndex: safeIndex,
+                                icon: Icons.bar_chart_outlined,
+                                selectedIcon: Icons.bar_chart,
+                                label: 'Stats',
                               ),
                             ],
                           ),
@@ -461,6 +459,43 @@ class _MainShellScreenState extends State<MainShellScreen> {
         ),
       ),
     );
+  }
+
+  Future<void> _openLibrarySearchDialog() async {
+    final ctrl = TextEditingController(text: _librarySearchQuery);
+    final result = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: EpilogueTheme.surface,
+        title: Text('Search Library', style: TextStyle(color: EpilogueTheme.textPrimary)),
+        content: TextField(
+          controller: ctrl,
+          autofocus: true,
+          style: TextStyle(color: EpilogueTheme.textPrimary),
+          decoration: InputDecoration(
+            hintText: 'Search by title or author...',
+            hintStyle: TextStyle(color: EpilogueTheme.textMuted),
+          ),
+          onSubmitted: (v) => Navigator.pop(ctx, v),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, ''),
+            child: Text('Clear', style: TextStyle(color: EpilogueTheme.textMuted)),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(ctx, ctrl.text),
+            child: const Text('Search'),
+          ),
+        ],
+      ),
+    );
+    if (result != null && mounted) {
+      setState(() {
+        _librarySearchQuery = result.trim();
+        _currentIndex = 0;
+      });
+    }
   }
 
   Future<void> _openArchiveSearchDialog() async {
