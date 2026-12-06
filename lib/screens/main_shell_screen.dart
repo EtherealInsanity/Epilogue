@@ -41,42 +41,109 @@ class _MainShellScreenState extends State<MainShellScreen> {
 
     showDialog<void>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: EpilogueTheme.surface,
-        title: Text('Update Available (v${res.latestVersion})'),
-        content: ConstrainedBox(
-          constraints: const BoxConstraints(maxHeight: 240),
-          child: SingleChildScrollView(
-            child: Text(
-              res.releaseNotes,
-              style: TextStyle(fontSize: 13, color: EpilogueTheme.textSecondary),
-            ),
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () {
-              UpdateCheckerService.skipVersion(res.latestVersion);
-              Navigator.of(ctx).pop();
-            },
-            child: const Text('Skip'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Later'),
-          ),
-          FilledButton(
-            onPressed: () {
-              Navigator.of(ctx).pop();
-              final url = res.downloadUrl ?? res.releasePageUrl;
-              if (url != null) {
-                UrlLauncherService.openUrl(url, context: context);
-              }
-            },
-            child: const Text('Download'),
-          ),
-        ],
-      ),
+      barrierDismissible: true,
+      builder: (ctx) {
+        bool isDownloading = false;
+        double? progress;
+        String? errorText;
+
+        return StatefulBuilder(
+          builder: (ctx, setDialogState) {
+            final canInAppInstall = Platform.isAndroid &&
+                res.downloadUrl != null &&
+                res.downloadUrl!.toLowerCase().endsWith('.apk');
+
+            return AlertDialog(
+              backgroundColor: EpilogueTheme.surface,
+              title: Text('Update Available (v${res.latestVersion})'),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxHeight: 220),
+                    child: SingleChildScrollView(
+                      child: Text(
+                        res.releaseNotes,
+                        style: TextStyle(fontSize: 13, color: EpilogueTheme.textSecondary),
+                      ),
+                    ),
+                  ),
+                  if (isDownloading) ...[
+                    const SizedBox(height: 16),
+                    LinearProgressIndicator(value: progress),
+                    const SizedBox(height: 6),
+                    Text(
+                      progress != null
+                          ? 'Downloading... ${(progress! * 100).toStringAsFixed(0)}%'
+                          : 'Downloading...',
+                      style: TextStyle(fontSize: 12, color: EpilogueTheme.textSecondary),
+                    ),
+                  ],
+                  if (errorText != null) ...[
+                    const SizedBox(height: 12),
+                    Text(
+                      errorText!,
+                      style: const TextStyle(fontSize: 12, color: Colors.redAccent),
+                    ),
+                  ],
+                ],
+              ),
+              actions: [
+                if (!isDownloading)
+                  TextButton(
+                    onPressed: () {
+                      UpdateCheckerService.skipVersion(res.latestVersion);
+                      Navigator.of(ctx).pop();
+                    },
+                    child: const Text('Skip'),
+                  ),
+                TextButton(
+                  onPressed: () => Navigator.of(ctx).pop(),
+                  child: Text(isDownloading ? 'Hide' : 'Later'),
+                ),
+                if (!isDownloading)
+                  FilledButton(
+                    onPressed: () async {
+                      if (canInAppInstall) {
+                        setDialogState(() {
+                          isDownloading = true;
+                          progress = null;
+                          errorText = null;
+                        });
+                        try {
+                          await UpdateCheckerService.downloadAndInstallAndroidApk(
+                            res.downloadUrl!,
+                            (p) {
+                              if (ctx.mounted) {
+                                setDialogState(() => progress = p);
+                              }
+                            },
+                          );
+                          if (ctx.mounted) Navigator.of(ctx).pop();
+                        } catch (e) {
+                          if (ctx.mounted) {
+                            setDialogState(() {
+                              isDownloading = false;
+                              errorText = 'Download failed: $e';
+                            });
+                          }
+                        }
+                      } else {
+                        Navigator.of(ctx).pop();
+                        final url = res.downloadUrl ?? res.releasePageUrl;
+                        if (url != null) {
+                          UrlLauncherService.openUrl(url, context: context);
+                        }
+                      }
+                    },
+                    child: Text(canInAppInstall ? 'Download & Install' : 'Download'),
+                  ),
+              ],
+            );
+          },
+        );
+      },
     );
   }
 

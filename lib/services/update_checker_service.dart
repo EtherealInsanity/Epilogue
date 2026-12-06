@@ -1,5 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:flutter/services.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 enum UpdateStatus {
@@ -57,6 +59,39 @@ class UpdateCheckerService {
   static Future<void> skipVersion(String version) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_skippedVersionKey, version);
+  }
+
+  static const MethodChannel _updaterChannel = MethodChannel('com.epilogue.read/app_updater');
+
+  /// Downloads an APK to the temp cache directory and launches the Android installer.
+  static Future<void> downloadAndInstallAndroidApk(
+    String url,
+    void Function(double? progress) onProgress,
+  ) async {
+    final dir = await getTemporaryDirectory();
+    final file = File('${dir.path}/epilogue_update.apk');
+    final client = HttpClient();
+    client.connectionTimeout = const Duration(seconds: 15);
+    try {
+      final request = await client.getUrl(Uri.parse(url));
+      request.headers.set('User-Agent', 'Epilogue-App/$currentVersion');
+      final response = await request.close();
+      if (response.statusCode != 200) {
+        throw HttpException('HTTP ${response.statusCode}');
+      }
+      final total = response.contentLength;
+      int received = 0;
+      final sink = file.openWrite();
+      await for (final chunk in response) {
+        sink.add(chunk);
+        received += chunk.length;
+        onProgress(total > 0 ? received / total : null);
+      }
+      await sink.close();
+      await _updaterChannel.invokeMethod('installApk', {'path': file.path});
+    } finally {
+      client.close();
+    }
   }
 
   static Future<UpdateCheckResult> checkForUpdates() async {

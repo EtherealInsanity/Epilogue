@@ -24,10 +24,22 @@ class ChangelogScreen extends StatelessWidget {
 
   static const List<ChangelogItem> changelogs = [
     ChangelogItem(
+      version: '0.0.6',
+      date: 'December 2026',
+      title: "The Plagiarist's Page - 6",
+      isLatest: true,
+      features: [
+        'Automatic Update Notifier: Checks for new releases on startup with a 24-hour cooldown and version-skip support.',
+        'In-App Android APK Updater: Download and install new Android releases directly from the update dialog.',
+      ],
+      fixes: [
+        'Synced UpdateCheckerService version metadata with pubspec.yaml.',
+      ],
+    ),
+    ChangelogItem(
       version: '0.0.5',
       date: 'December 2026',
       title: "The Plagiarist's Page - 5",
-      isLatest: true,
       features: [
         'Google Drive Cloud Sync: Full EPUB library backup and two-way cloud synchronization.',
         'Selective Data Restoration: Choose specific data categories when importing backups or pulling from cloud sync.',
