@@ -394,14 +394,12 @@ class _MainShellScreenState extends State<MainShellScreen> {
                                 currentIndex: safeIndex,
                                 icon: Icons.auto_awesome_outlined,
                                 selectedIcon: Icons.auto_awesome,
-                                label: 'Archive',
                                 onLongPress: _openLibrarySearchDialog,
                               ),
                               const SizedBox(width: 4),
                               _buildRuneNavItem(
                                 index: 1,
                                 currentIndex: safeIndex,
-                                label: 'Scenarios',
                               ),
                               const SizedBox(width: 4),
                               _buildNavItem(
@@ -409,7 +407,6 @@ class _MainShellScreenState extends State<MainShellScreen> {
                                 currentIndex: safeIndex,
                                 icon: Icons.collections_bookmark_outlined,
                                 selectedIcon: Icons.collections_bookmark,
-                                label: 'Notes',
                                 onLongPress: _openArchiveSearchDialog,
                               ),
                               const SizedBox(width: 4),
@@ -418,7 +415,6 @@ class _MainShellScreenState extends State<MainShellScreen> {
                                 currentIndex: safeIndex,
                                 icon: Icons.bar_chart_outlined,
                                 selectedIcon: Icons.bar_chart,
-                                label: 'History',
                               ),
                             ],
                           ),
@@ -540,7 +536,6 @@ class _MainShellScreenState extends State<MainShellScreen> {
     required int currentIndex,
     required IconData icon,
     required IconData selectedIcon,
-    required String label,
     VoidCallback? onLongPress,
   }) {
     final isSelected = index == currentIndex;
@@ -556,24 +551,10 @@ class _MainShellScreenState extends State<MainShellScreen> {
           color: isSelected ? EpilogueTheme.accent.withValues(alpha: 0.14) : Colors.transparent,
           borderRadius: BorderRadius.circular(EpilogueTheme.radiusPill),
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              isSelected ? selectedIcon : icon,
-              size: 20,
-              color: isSelected ? EpilogueTheme.accent : EpilogueTheme.textSecondary,
-            ),
-            const SizedBox(width: 6),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-                color: isSelected ? EpilogueTheme.accent : EpilogueTheme.textSecondary,
-              ),
-            ),
-          ],
+        child: Icon(
+          isSelected ? selectedIcon : icon,
+          size: 20,
+          color: isSelected ? EpilogueTheme.accent : EpilogueTheme.textSecondary,
         ),
       ),
     );
@@ -582,7 +563,6 @@ class _MainShellScreenState extends State<MainShellScreen> {
   Widget _buildRuneNavItem({
     required int index,
     required int currentIndex,
-    required String label,
   }) {
     final isSelected = index == currentIndex;
     return GestureDetector(
@@ -596,21 +576,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
           color: isSelected ? EpilogueTheme.accent.withValues(alpha: 0.14) : Colors.transparent,
           borderRadius: BorderRadius.circular(EpilogueTheme.radiusPill),
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _buildRuneIcon(isSelected),
-            const SizedBox(width: 6),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-                color: isSelected ? EpilogueTheme.accent : EpilogueTheme.textSecondary,
-              ),
-            ),
-          ],
-        ),
+        child: _buildRuneIcon(isSelected),
       ),
     );
   }
