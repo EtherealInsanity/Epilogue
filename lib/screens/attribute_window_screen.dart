@@ -9,6 +9,7 @@ import '../services/orv_service.dart';
 import '../services/storage_service.dart';
 import '../theme/epilogue_theme.dart';
 import '../widgets/dialog_manual_reading_import.dart';
+import 'in_app_file_explorer_screen.dart';
 import 'retrocognition_screen.dart';
 import 'settings_screen.dart';
 
@@ -1190,6 +1191,16 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                 children: [
                   GestureDetector(
                     onTap: () => _showAvatarPickerSheet(state),
+                    onLongPress: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => InAppFileExplorerScreen(
+                            storageService: widget.storageService,
+                          ),
+                        ),
+                      );
+                    },
                     child: Stack(
                       children: [
                         _buildAvatarWidget(state),
@@ -1323,6 +1334,10 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
           ),
           const SizedBox(height: 14),
 
+          // Star Stream Attribute Window
+          _buildAsciiStarStreamWindow(state),
+          const SizedBox(height: 14),
+
           // Retrocognition Banner
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -1352,10 +1367,6 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
               ],
             ),
           ),
-          const SizedBox(height: 14),
-
-          // Star Stream Attribute Window
-          _buildAsciiStarStreamWindow(state),
           const SizedBox(height: 14),
           ListTile(
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
