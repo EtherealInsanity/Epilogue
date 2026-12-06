@@ -2,25 +2,69 @@ name: Build and Release Multi-Platform Binaries
 
 on:
   push:
-    tags:
-      - 'v*'
+    branches:
+      - main
   workflow_dispatch:
     inputs:
       tag_name:
-        description: 'Release Tag Name (e.g. v2.0.4)'
+        description: 'Optional override Release Tag Name (e.g. v0.0.8)'
         required: false
-        default: 'v2.0.4'
+        default: ''
 
 permissions:
   contents: write
 
 jobs:
+  bump-version:
+    name: Bump Version & Tag
+    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.ver.outputs.tag }}
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Bump Version (0.0.7 -> 0.0.8 -> 0.0.9 -> 0.1.1)
+        id: ver
+        run: |
+          OVERRIDE="${{ github.event.inputs.tag_name }}"
+          if [ -n "$OVERRIDE" ]; then
+            echo "tag=$OVERRIDE" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+          RAW_LINE=$(grep '^version:' pubspec.yaml | head -n 1 | awk '{print $2}')
+          VER_PART=$(echo "$RAW_LINE" | cut -d'+' -f1)
+          BUILD_PART=$(echo "$RAW_LINE" | cut -d'+' -f2)
+          IFS='.' read -r MAJOR MINOR PATCH <<< "$VER_PART"
+          if [ "$PATCH" -ge 9 ]; then
+            MINOR=$((MINOR + 1))
+            PATCH=1
+          else
+            PATCH=$((PATCH + 1))
+          fi
+          NEW_VER="${MAJOR}.${MINOR}.${PATCH}"
+          NEW_BUILD=$((BUILD_PART + 1))
+          sed -i "s/^version: .*/version: ${NEW_VER}+${NEW_BUILD}/" pubspec.yaml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add pubspec.yaml
+          git commit -m "chore: bump version to v${NEW_VER} [skip ci]"
+          git tag "v${NEW_VER}"
+          git push origin main --tags
+          echo "tag=v${NEW_VER}" >> $GITHUB_OUTPUT
+
   build-linux:
     name: Build Linux Desktop
+    needs: bump-version
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.bump-version.outputs.tag }}
 
       - name: Install Linux Build Dependencies
         run: |
@@ -73,10 +117,13 @@ jobs:
 
   build-windows:
     name: Build Windows Desktop
+    needs: bump-version
     runs-on: windows-latest
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.bump-version.outputs.tag }}
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
@@ -160,14 +207,20 @@ jobs:
           name: windows-release-binaries
           path: release-assets
 
+      - name: Download Android Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: android-apks
+          path: release-assets
+
       - name: List Gathered Release Assets
         run: ls -la release-assets/
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ steps.version.outputs.tag }}
-          name: Epilogue ${{ steps.version.outputs.tag }}
+          tag_name: ${{ needs.bump-version.outputs.tag }}
+          name: Epilogue ${{ needs.bump-version.outputs.tag }}
           draft: false
           prerelease: false
           body_path: RELEASE_NOTES.md
