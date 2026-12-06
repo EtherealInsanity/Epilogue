@@ -386,9 +386,11 @@ class _MainShellScreenState extends State<MainShellScreen> {
                             border: Border.all(color: EpilogueTheme.border.withValues(alpha: 0.7)),
                             boxShadow: EpilogueTheme.softFloatingShadow,
                           ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
                               _buildNavItem(
                                 index: 0,
                                 currentIndex: safeIndex,
@@ -421,6 +423,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                                 label: 'History',
                               ),
                             ],
+                          ),
                           ),
                         ),
                       ),

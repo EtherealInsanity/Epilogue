@@ -913,22 +913,6 @@ class _LibraryScreenState extends State<LibraryScreen> {
                         ),
                       ),
                     ),
-                    if (book.lastReadProgressPercent >= 98.0)
-                      Positioned(
-                        bottom: 0,
-                        left: 0,
-                        right: 0,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(vertical: 4),
-                          color: EpilogueTheme.starGold.withValues(alpha: 0.9),
-                          child: const Center(
-                            child: Text(
-                              'COMPLETED',
-                              style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 0.5),
-                            ),
-                          ),
-                        ),
-                      ),
                   ],
                 ),
               ),

@@ -204,6 +204,36 @@ class _ScenarioScreenState extends State<ScenarioScreen> with SingleTickerProvid
                       style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: EpilogueTheme.cyanAccent),
                     ),
                   ],
+                  const SizedBox(height: 10),
+                  Builder(
+                    builder: (context) {
+                      final prog = _getScenarioProgress(s);
+                      final pct = s.targetValue > 0 ? (prog / s.targetValue).clamp(0.0, 1.0) : 0.0;
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(4),
+                            child: LinearProgressIndicator(
+                              value: isCompleted ? 1.0 : pct,
+                              minHeight: 5,
+                              backgroundColor: EpilogueTheme.border,
+                              valueColor: AlwaysStoppedAnimation<Color>(
+                                isCompleted ? EpilogueTheme.starGold : EpilogueTheme.accent,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            isCompleted
+                                ? 'Completed (${s.targetValue.toInt()} ${s.unit})'
+                                : '${prog.toInt()} / ${s.targetValue.toInt()} ${s.unit}',
+                            style: TextStyle(fontSize: 11, color: EpilogueTheme.textMuted),
+                          ),
+                        ],
+                      );
+                    },
+                  ),
                   if (isLockedPrereq) ...[
                     const SizedBox(height: 8),
                     Container(

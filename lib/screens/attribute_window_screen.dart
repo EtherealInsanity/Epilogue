@@ -1356,6 +1356,22 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
 
           // Star Stream Attribute Window
           _buildAsciiStarStreamWindow(state),
+          const SizedBox(height: 14),
+          ListTile(
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+            tileColor: EpilogueTheme.surface,
+            leading: Icon(Icons.settings_outlined, color: EpilogueTheme.accent),
+            title: Text('Settings', style: TextStyle(color: EpilogueTheme.textPrimary, fontWeight: FontWeight.w600)),
+            trailing: Icon(Icons.chevron_right, color: EpilogueTheme.textMuted),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => SettingsScreen(
+                  storageService: widget.storageService,
+                  onSettingsChanged: widget.onSettingsChanged,
+                ),
+              ),
+            ),
+          ),
           const SizedBox(height: 20),
         ],
       ),
