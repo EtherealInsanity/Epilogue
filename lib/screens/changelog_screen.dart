@@ -29,14 +29,16 @@ class ChangelogScreen extends StatelessWidget {
       title: "The Plagiarist's Page - 7",
       isLatest: true,
       features: [
-        'Star Stream Attribute Window: 1-to-1 ASCII-framed Attribute Window with Exclusive Attributes, Exclusive Skills, Skills, Stigmas, Sponsors, Fables, Great Fables, and dynamic Overall Evaluation.',
-        'ORV Canon Expansion & Sponsors: Added canon Modifiers, Attributes, Skills, Stigmas, Fables, and Great Fables; Modifiers are equippable only when Independent (no Sponsor).',
-        '80% Price Reduction & Coin Refund: Reduced all shop prices by 80% and automatically refunded past purchases into coins.',
-        'Archives & Notes Tab: Separated Archives & Notes into its own navbar tab without book status tags or search bar.',
+        '3-Tab Attribute Window: Status (Profile + Star Stream Attribute Window), Shop (buy all canon items), and Edit (equip/toggle Sponsor or Modifier, Attributes, Skills, Stigmas, Fables, and Great Fables).',
+        'Dedicated History Tab: Moved reading telemetry into its own History navbar tab with a 7-day reading bar chart and per-book reading time & progress.',
+        'ORV Canon Expansion & Sponsors: Added canon Modifiers, Attributes, Exclusive Attributes, Skills, Exclusive Skills, Stigmas, Sponsors, Fables, and Great Fables; Modifiers are equippable only when Independent (no Sponsor).',
+        '80% Price Reduction, 3x Scenario Coins & Coin Refund: Reduced all shop prices by 80%, tripled scenario coin rewards, and refunded past purchases into coins.',
+        'Cleaner Navigation & Archives: Separated Notes into the bottom navbar, replaced Continue with a small circle button, made the top-right button avatar-only, and added long-press search on Archive & Notes.',
         'First-Time Onboarding: Added 4-step setup for permissions, new/existing user backup migration, starting kit selection, and app tour.',
       ],
       fixes: [
-        'Renamed "Fables & Giant Stories" to "Fables" and added a dedicated "Great Fables" manager.',
+        'Removed inline search bar and book status tags from Archive & Library, and made book cover progress borders clearly visible.',
+        'Synced Onboarding, Archives, History, and Attribute Window with EpilogueTheme, and ensured progression reset clears completed scenarios.',
       ],
     ),
     ChangelogItem(
