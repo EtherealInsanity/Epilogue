@@ -30,6 +30,7 @@ class MainShellScreen extends StatefulWidget {
 
 class _MainShellScreenState extends State<MainShellScreen> {
   int _currentIndex = 0;
+  String _archiveSearchQuery = '';
   late ReaderConfig _config;
 
   @override
@@ -313,7 +314,11 @@ class _MainShellScreenState extends State<MainShellScreen> {
         onSettingsChanged: () => setState(() => _config = widget.storageService.loadConfig()),
       ),
       ScenarioScreen(storageService: widget.storageService),
-      ArchivesScreen(storageService: widget.storageService),
+      ArchivesScreen(
+        storageService: widget.storageService,
+        searchQuery: _archiveSearchQuery,
+        onClearSearch: () => setState(() => _archiveSearchQuery = ''),
+      ),
     ];
 
     final safeIndex = _currentIndex.clamp(0, screens.length - 1);
@@ -408,6 +413,15 @@ class _MainShellScreenState extends State<MainShellScreen> {
                                 currentIndex: safeIndex,
                                 label: 'Scenarios',
                               ),
+                              const SizedBox(width: 4),
+                              _buildNavItem(
+                                index: 2,
+                                currentIndex: safeIndex,
+                                icon: Icons.collections_bookmark_outlined,
+                                selectedIcon: Icons.collections_bookmark,
+                                label: 'Notes',
+                                onLongPress: _openArchiveSearchDialog,
+                              ),
                             ],
                           ),
                         ),
@@ -415,35 +429,30 @@ class _MainShellScreenState extends State<MainShellScreen> {
                     ),
                     if (hasRecentBook) ...[
                       const SizedBox(width: 10),
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(EpilogueTheme.radiusPill),
+                      ClipOval(
                         child: BackdropFilter(
                           filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
                           child: Material(
                             color: EpilogueTheme.accent.withValues(alpha: 0.92),
-                            shape: const StadiumBorder(),
+                            shape: const CircleBorder(),
                             elevation: 0,
                             child: InkWell(
                               onTap: _openContinueReading,
-                              customBorder: const StadiumBorder(),
-                              child: Container(
-                                height: 54,
-                                padding: const EdgeInsets.symmetric(horizontal: 16),
-                                alignment: Alignment.center,
-                                child: const Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(Icons.play_arrow_rounded, size: 20, color: Colors.white),
-                                    SizedBox(width: 4),
-                                    Text(
-                                      'Continue',
-                                      style: TextStyle(
-                                        fontSize: 13,
-                                        fontWeight: FontWeight.w600,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                  ],
+                              customBorder: const CircleBorder(),
+                              child: const SizedBox(
+                                width: 42,
+                                height: 42,
+                                child: Icon(
+                                  Icons.play_arrow_rounded,
+                                  color: Colors.white,
+                                  size: 22,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                                 ),
                               ),
                             ),
@@ -461,16 +470,55 @@ class _MainShellScreenState extends State<MainShellScreen> {
     );
   }
 
+  Future<void> _openArchiveSearchDialog() async {
+    final ctrl = TextEditingController(text: _archiveSearchQuery);
+    final result = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: EpilogueTheme.surface,
+        title: Text('Search Archives & Notes', style: TextStyle(color: EpilogueTheme.textPrimary)),
+        content: TextField(
+          controller: ctrl,
+          autofocus: true,
+          style: TextStyle(color: EpilogueTheme.textPrimary),
+          decoration: InputDecoration(
+            hintText: 'Search highlights or bookmarks...',
+            hintStyle: TextStyle(color: EpilogueTheme.textMuted),
+          ),
+          onSubmitted: (v) => Navigator.pop(ctx, v),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, ''),
+            child: Text('Clear', style: TextStyle(color: EpilogueTheme.textMuted)),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(ctx, ctrl.text),
+            child: const Text('Search'),
+          ),
+        ],
+      ),
+    );
+    if (result != null && mounted) {
+      setState(() {
+        _archiveSearchQuery = result.trim();
+        _currentIndex = 2;
+      });
+    }
+  }
+
   Widget _buildNavItem({
     required int index,
     required int currentIndex,
     required IconData icon,
     required IconData selectedIcon,
     required String label,
+    VoidCallback? onLongPress,
   }) {
     final isSelected = index == currentIndex;
     return GestureDetector(
       onTap: () => setState(() => _currentIndex = index),
+      onLongPress: onLongPress,
       behavior: HitTestBehavior.opaque,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),

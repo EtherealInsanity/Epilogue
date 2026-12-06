@@ -6,8 +6,15 @@ import '../theme/epilogue_theme.dart';
 
 class ArchivesScreen extends StatefulWidget {
   final StorageService storageService;
+  final String searchQuery;
+  final VoidCallback? onClearSearch;
 
-  const ArchivesScreen({super.key, required this.storageService});
+  const ArchivesScreen({
+    super.key,
+    required this.storageService,
+    this.searchQuery = '',
+    this.onClearSearch,
+  });
 
   @override
   State<ArchivesScreen> createState() => _ArchivesScreenState();
@@ -19,10 +26,19 @@ class _ArchivesScreenState extends State<ArchivesScreen> {
   @override
   Widget build(BuildContext context) {
     final books = widget.storageService.loadBooks();
-    final List<BookHighlight> highlights = widget.storageService.loadAllHighlights();
+    final q = widget.searchQuery.trim().toLowerCase();
+
+    final List<BookHighlight> highlights = widget.storageService.loadAllHighlights().where((h) {
+      if (q.isEmpty) return true;
+      return h.selectedText.toLowerCase().contains(q) || h.note.toLowerCase().contains(q);
+    }).toList();
+
     final List<Bookmark> bookmarks = [];
     for (final b in books) {
-      bookmarks.addAll(widget.storageService.loadBookmarks(b.id));
+      bookmarks.addAll(widget.storageService.loadBookmarks(b.id).where((bm) {
+        if (q.isEmpty) return true;
+        return bm.chapterTitle.toLowerCase().contains(q) || bm.snippet.toLowerCase().contains(q);
+      }));
     }
 
     final showHighlights = _filterIndex == 0 || _filterIndex == 1;
@@ -33,10 +49,18 @@ class _ArchivesScreenState extends State<ArchivesScreen> {
       appBar: AppBar(
         backgroundColor: EpilogueTheme.surface,
         elevation: 0,
-        title: const Text(
-          'Archives & Notes',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        title: Text(
+          q.isEmpty ? 'Archives & Notes' : 'Archives: "${widget.searchQuery}"',
+          style: TextStyle(color: EpilogueTheme.textPrimary, fontWeight: FontWeight.bold),
         ),
+        actions: [
+          if (q.isNotEmpty && widget.onClearSearch != null)
+            IconButton(
+              icon: Icon(Icons.close, color: EpilogueTheme.textSecondary),
+              onPressed: widget.onClearSearch,
+              tooltip: 'Clear Search',
+            ),
+        ],
       ),
       body: Column(
         children: [
@@ -56,7 +80,7 @@ class _ArchivesScreenState extends State<ArchivesScreen> {
             child: (highlights.isEmpty && bookmarks.isEmpty)
                 ? Center(
                     child: Text(
-                      'No Archives or Highlights Yet',
+                      q.isEmpty ? 'No Archives or Highlights Yet' : 'No matching archives found',
                       style: TextStyle(color: EpilogueTheme.textMuted),
                     ),
                   )
@@ -72,7 +96,7 @@ class _ArchivesScreenState extends State<ArchivesScreen> {
                               leading: Icon(Icons.format_quote, color: EpilogueTheme.starGold),
                               title: Text(
                                 h.selectedText,
-                                style: const TextStyle(color: Colors.white, fontSize: 13),
+                                style: TextStyle(color: EpilogueTheme.textPrimary, fontSize: 13),
                                 maxLines: 3,
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -94,7 +118,7 @@ class _ArchivesScreenState extends State<ArchivesScreen> {
                               leading: Icon(Icons.bookmark, color: EpilogueTheme.accent),
                               title: Text(
                                 bm.chapterTitle.isNotEmpty ? bm.chapterTitle : 'Bookmark',
-                                style: const TextStyle(color: Colors.white, fontSize: 13),
+                                style: TextStyle(color: EpilogueTheme.textPrimary, fontSize: 13),
                               ),
                               subtitle: Text(
                                 bm.snippet,
@@ -116,7 +140,14 @@ class _ArchivesScreenState extends State<ArchivesScreen> {
   Widget _buildFilterChip(String label, int index) {
     final isSelected = _filterIndex == index;
     return ChoiceChip(
-      label: Text(label, style: TextStyle(color: isSelected ? Colors.black : Colors.white70, fontSize: 12)),
+      label: Text(
+        label,
+        style: TextStyle(
+          color: isSelected ? Colors.black : EpilogueTheme.textSecondary,
+          fontSize: 12,
+          fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+        ),
+      ),
       selected: isSelected,
       selectedColor: EpilogueTheme.starGold,
       backgroundColor: EpilogueTheme.surface,

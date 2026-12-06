@@ -893,12 +893,10 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   ),
                 ],
                 border: Border.all(
-                  color: Color.lerp(
-                    Colors.white,
-                    Colors.black,
-                    (book.lastReadProgressPercent / 100).clamp(0.0, 1.0),
-                  )!,
-                  width: 2.0,
+                  color: book.lastReadProgressPercent > 0
+                      ? EpilogueTheme.accent
+                      : EpilogueTheme.border,
+                  width: book.lastReadProgressPercent > 0 ? 2.5 : 1.0,
                 ),
               ),
               child: ClipRRect(

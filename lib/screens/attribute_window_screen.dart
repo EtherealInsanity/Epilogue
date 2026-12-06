@@ -1155,14 +1155,28 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
         ? '${(totalWords / 1000000).toStringAsFixed(1)}M'
         : (totalWords >= 1000 ? '${(totalWords / 1000).toStringAsFixed(1)}K' : '$totalWords');
 
-    return Scaffold(
-      backgroundColor: EpilogueTheme.background,
-      appBar: AppBar(
-        title: Text('Attribute Window'),
-      ),
-      body: ListView(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        children: [
+    return DefaultTabController(
+      length: 3,
+      child: Scaffold(
+        backgroundColor: EpilogueTheme.background,
+        appBar: AppBar(
+          title: Text('Attribute Window'),
+          bottom: TabBar(
+            labelColor: EpilogueTheme.starGold,
+            unselectedLabelColor: EpilogueTheme.textMuted,
+            indicatorColor: EpilogueTheme.starGold,
+            tabs: const [
+              Tab(text: 'Status'),
+              Tab(text: 'Shop'),
+              Tab(text: 'Edit'),
+            ],
+          ),
+        ),
+        body: TabBarView(
+          children: [
+            ListView(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              children: [
           // Profile & Avatar Card
           Card(
             color: EpilogueTheme.surface,
@@ -1578,6 +1592,11 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
           const SizedBox(height: 20),
         ],
       ),
+            _buildShopTab(state),
+            _buildEditTab(state),
+          ],
+        ),
+      ),
     );
   }
 
@@ -1767,85 +1786,166 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
   Widget _buildAsciiStarStreamWindow(OrvState state) {
     final lv = _orvService.getSkillOrStigmaLevel();
     final sponsorOrMod = state.sponsor.isNotEmpty
-        ? 'Sponsor: ${state.sponsor}'
-        : (state.constellationModifier.isNotEmpty ? 'Modifier: ${state.constellationModifier}' : 'Sponsor: None (Independent)');
+        ? state.sponsor
+        : (state.constellationModifier.isNotEmpty ? state.constellationModifier : 'Independent (None)');
 
-    final exAttrs = state.equippedExclusiveAttribute.isNotEmpty ? state.equippedExclusiveAttribute : 'None';
-    final attrs = state.equippedAttribute.isNotEmpty ? state.equippedAttribute : 'None';
-    final exSkills = state.equippedExclusiveSkills.isNotEmpty
-        ? state.equippedExclusiveSkills.map((s) => '$s (Lv.$lv)').join(', ')
-        : 'None';
-    final skills = state.equippedSkills.isNotEmpty
-        ? state.equippedSkills.map((s) => '$s (Lv.$lv)').join(', ')
-        : 'None';
-    final stigmas = state.equippedStigmas.isNotEmpty
-        ? state.equippedStigmas.map((s) => '$s (Lv.$lv)').join(', ')
-        : 'None';
-    final fable = state.equippedFable.isNotEmpty ? state.equippedFable : 'None';
-    final greatFable = state.equippedGreatFable.isNotEmpty ? state.equippedGreatFable : 'None';
-    final evalText = _orvService.generateOverallEvaluation(state);
-
-    final asciiText = '''
-╔══════════════════════════════════════╗
-║      [ STAR STREAM ATTRIBUTE WINDOW ]║
-╠══════════════════════════════════════╣
-║ <Personal Information>               ║
-║ Name: ${state.incarnationName}
-║ $sponsorOrMod
-║ Coins: ${state.coins}
-╠══════════════════════════════════════╣
-║ <Exclusive Attributes>               ║
-║ [$exAttrs]
-║ <Attributes>                         ║
-║ [$attrs]
-║ <Exclusive Skills>                   ║
-║ [$exSkills]
-║ <Skills>                             ║
-║ [$skills]
-║ <Stigmas>                            ║
-║ [$stigmas]
-║ <Fables>                             ║
-║ [$fable]
-║ <Great Fables>                       ║
-║ [$greatFable]
-╠══════════════════════════════════════╣
-║ <Overall Evaluation>                 ║
-║ $evalText
-╚══════════════════════════════════════╝''';
-
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: const Color(0xFF0A0F1A),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: EpilogueTheme.cyanAccent.withValues(alpha: 0.6)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            asciiText,
-            style: TextStyle(
-              fontFamily: 'monospace',
-              fontSize: 11.5,
-              color: Color(0xFFB8E2FF),
-              height: 1.35,
-            ),
-          ),
-          const SizedBox(height: 10),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
+    Widget row(String label, String value) => Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ActionChip(
-                label: Text(state.sponsor.isNotEmpty ? 'Sponsor: ${state.sponsor}' : 'Choose Sponsor', style: TextStyle(fontSize: 11)),
-                onPressed: () => _showSponsorSelectorSheet(state),
+              SizedBox(
+                width: 120,
+                child: Text(label, style: TextStyle(color: EpilogueTheme.textMuted, fontSize: 12, fontWeight: FontWeight.w600)),
+              ),
+              Expanded(
+                child: Text(value, style: TextStyle(color: EpilogueTheme.textPrimary, fontSize: 12.5)),
               ),
             ],
           ),
-        ],
+        );
+
+    return Card(
+      color: EpilogueTheme.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: EpilogueTheme.accent.withValues(alpha: 0.4)),
       ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.auto_awesome, color: EpilogueTheme.starGold, size: 18),
+                const SizedBox(width: 8),
+                Text('STAR STREAM ATTRIBUTE WINDOW', style: TextStyle(color: EpilogueTheme.starGold, fontWeight: FontWeight.bold, fontSize: 13, letterSpacing: 0.8)),
+              ],
+            ),
+            Divider(color: EpilogueTheme.border, height: 18),
+            row(state.sponsor.isNotEmpty ? 'Sponsor' : 'Modifier', sponsorOrMod),
+            row('Exclusive Attr', state.equippedExclusiveAttribute.isNotEmpty ? state.equippedExclusiveAttribute : 'None'),
+            row('Attribute', state.equippedAttribute.isNotEmpty ? state.equippedAttribute : 'None'),
+            row('Exclusive Skills', state.equippedExclusiveSkills.isNotEmpty ? state.equippedExclusiveSkills.map((e) => '$e (Lv.$lv)').join(', ') : 'None'),
+            row('Skills', state.equippedSkills.isNotEmpty ? state.equippedSkills.map((e) => '$e (Lv.$lv)').join(', ') : 'None'),
+            row('Stigmas', state.equippedStigmas.isNotEmpty ? state.equippedStigmas.map((e) => '$e (Lv.$lv)').join(', ') : 'None'),
+            row('Fable', state.equippedFable.isNotEmpty ? state.equippedFable : 'None'),
+            row('Great Fable', state.equippedGreatFable.isNotEmpty ? state.equippedGreatFable : 'None'),
+            Divider(color: EpilogueTheme.border, height: 18),
+            Text('Overall Evaluation', style: TextStyle(color: EpilogueTheme.starGold, fontSize: 12, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 4),
+            Text(_orvService.generateOverallEvaluation(state), style: TextStyle(color: EpilogueTheme.textSecondary, fontSize: 12, height: 1.4)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildShopTab(OrvState state) {
+    Widget section(String title, List<OrvCanonItem> items, List<String> owned, Future<bool> Function(String) onBuy) {
+      return ExpansionTile(
+        title: Text(title, style: TextStyle(color: EpilogueTheme.textPrimary, fontWeight: FontWeight.bold, fontSize: 14)),
+        children: items.map((item) {
+          final isOwned = owned.contains(item.name);
+          final locked = !item.isPurchasable || item.grade == CanonGrade.transcendent;
+          return ListTile(
+            title: Text(item.name, style: TextStyle(color: EpilogueTheme.textPrimary, fontSize: 13)),
+            subtitle: item.description != null ? Text(item.description!, style: TextStyle(color: EpilogueTheme.textMuted, fontSize: 11)) : null,
+            trailing: isOwned
+                ? Text('OWNED', style: TextStyle(color: EpilogueTheme.starGold, fontSize: 11, fontWeight: FontWeight.bold))
+                : locked
+                    ? Text('SCENARIO', style: TextStyle(color: EpilogueTheme.accent, fontSize: 11, fontWeight: FontWeight.bold))
+                    : ElevatedButton(
+                        onPressed: state.coins >= item.coinCost
+                            ? () async {
+                                if (await onBuy(item.name)) setState(() {});
+                              }
+                            : null,
+                        child: Text('${item.coinCost} 🪙', style: const TextStyle(fontSize: 11)),
+                      ),
+          );
+        }).toList(),
+      );
+    }
+
+    return ListView(
+      padding: const EdgeInsets.all(12),
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+          child: Text('Available Coins: ${state.coins} 🪙', style: TextStyle(color: EpilogueTheme.starGold, fontWeight: FontWeight.bold, fontSize: 15)),
+        ),
+        section('Constellation Modifiers', OrvService.allModifiersWithTiers, state.unlockedModifiers, _orvService.unlockModifierWithCoins),
+        section('Exclusive Attributes', OrvService.allExclusiveAttributesWithTiers, state.unlockedExclusiveAttributes, _orvService.unlockExclusiveAttributeWithCoins),
+        section('Attributes', OrvService.allAttributesWithTiers, state.unlockedAttributes, _orvService.unlockAttributeWithCoins),
+        section('Exclusive Skills', OrvService.allExclusiveSkillsWithTiers, state.unlockedExclusiveSkills, _orvService.unlockExclusiveSkillWithCoins),
+        section('Skills', OrvService.allSkillsWithTiers, state.unlockedSkills, _orvService.unlockSkillWithCoins),
+        section('Stigmas', OrvService.allStigmasWithTiers, state.unlockedStigmas, _orvService.unlockStigmaWithCoins),
+        section('Fables', OrvService.allFablesWithTiers, state.acquiredFables, _orvService.unlockFableWithCoins),
+        section('Great Fables', OrvService.allGreatFablesWithTiers, state.acquiredGreatFables, _orvService.unlockGreatFableWithCoins),
+      ],
+    );
+  }
+
+  Widget _buildEditTab(OrvState state) {
+    Widget singleSection(String title, List<String> owned, String equipped, Future<bool> Function(String) onEquip) {
+      return ExpansionTile(
+        title: Text('$title (${owned.length})', style: TextStyle(color: EpilogueTheme.textPrimary, fontWeight: FontWeight.bold, fontSize: 14)),
+        children: owned.isEmpty
+            ? [ListTile(title: Text('None unlocked yet.', style: TextStyle(color: EpilogueTheme.textMuted, fontSize: 12)))]
+            : owned.map((name) {
+                final active = name == equipped;
+                return ListTile(
+                  title: Text(name, style: TextStyle(color: EpilogueTheme.textPrimary, fontSize: 13)),
+                  trailing: active
+                      ? Text('EQUIPPED', style: TextStyle(color: EpilogueTheme.starGold, fontWeight: FontWeight.bold, fontSize: 11))
+                      : TextButton(onPressed: () async { await onEquip(name); setState(() {}); }, child: const Text('EQUIP')),
+                );
+              }).toList(),
+      );
+    }
+
+    Widget multiSection(String title, List<String> owned, List<String> equipped, Future<bool> Function(String) onToggle) {
+      return ExpansionTile(
+        title: Text('$title (${equipped.length}/${owned.length})', style: TextStyle(color: EpilogueTheme.textPrimary, fontWeight: FontWeight.bold, fontSize: 14)),
+        children: owned.isEmpty
+            ? [ListTile(title: Text('None unlocked yet.', style: TextStyle(color: EpilogueTheme.textMuted, fontSize: 12)))]
+            : owned.map((name) {
+                final active = equipped.contains(name);
+                return SwitchListTile(
+                  title: Text(name, style: TextStyle(color: EpilogueTheme.textPrimary, fontSize: 13)),
+                  value: active,
+                  activeColor: EpilogueTheme.starGold,
+                  onChanged: (_) async { await onToggle(name); setState(() {}); },
+                );
+              }).toList(),
+      );
+    }
+
+    return ListView(
+      padding: const EdgeInsets.all(12),
+      children: [
+        ListTile(
+          title: Text('Sponsor', style: TextStyle(color: EpilogueTheme.textPrimary, fontWeight: FontWeight.bold)),
+          subtitle: Text(state.sponsor.isNotEmpty ? state.sponsor : 'Independent (No Sponsor)', style: TextStyle(color: EpilogueTheme.starGold)),
+          trailing: TextButton(onPressed: () => _showSponsorSelectorSheet(state), child: const Text('CHANGE')),
+        ),
+        if (state.sponsor.isEmpty)
+          singleSection('Constellation Modifiers', state.unlockedModifiers, state.constellationModifier, _orvService.equipModifier)
+        else
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: Text('Leave your Sponsor to equip Constellation Modifiers.', style: TextStyle(color: EpilogueTheme.textMuted, fontSize: 12)),
+          ),
+        singleSection('Exclusive Attributes', state.unlockedExclusiveAttributes, state.equippedExclusiveAttribute, _orvService.equipExclusiveAttribute),
+        singleSection('Attributes', state.unlockedAttributes, state.equippedAttribute, _orvService.equipAttribute),
+        multiSection('Exclusive Skills', state.unlockedExclusiveSkills, state.equippedExclusiveSkills, _orvService.toggleEquipExclusiveSkill),
+        multiSection('Skills', state.unlockedSkills, state.equippedSkills, _orvService.toggleEquipSkill),
+        multiSection('Stigmas', state.unlockedStigmas, state.equippedStigmas, _orvService.toggleEquipStigma),
+        singleSection('Fables', state.acquiredFables, state.equippedFable, _orvService.equipFable),
+        singleSection('Great Fables', state.acquiredGreatFables, state.equippedGreatFable, _orvService.equipGreatFable),
+      ],
     );
   }
 
