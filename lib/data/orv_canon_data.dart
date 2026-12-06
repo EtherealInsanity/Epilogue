@@ -11,7 +11,7 @@ class OrvCanonData {
       name: 'Demon King of Salvation',
       type: CanonItemType.modifier,
       grade: CanonGrade.myth,
-      coinCost: 120000,
+      coinCost: 24000,
       unlockScenarioId: 'main_10',
       description: 'The 73rd Demon King who sacrificed himself for his companions.',
     ),
@@ -40,7 +40,7 @@ class OrvCanonData {
       name: 'Prisoner of the Golden Headband',
       type: CanonItemType.modifier,
       grade: CanonGrade.myth,
-      coinCost: 100000,
+      coinCost: 20000,
       description: 'The Great Sage, Heaven\'s Equal (Sun Wukong).',
     ),
     OrvCanonItem(
@@ -48,7 +48,7 @@ class OrvCanonData {
       name: 'Demon-like Judge of Fire',
       type: CanonItemType.modifier,
       grade: CanonGrade.narrative,
-      coinCost: 35000,
+      coinCost: 7000,
       description: 'Archangel Uriel of Eden.',
     ),
     OrvCanonItem(
@@ -56,7 +56,7 @@ class OrvCanonData {
       name: 'Abyssal Black Flame Dragon',
       type: CanonItemType.modifier,
       grade: CanonGrade.narrative,
-      coinCost: 30000,
+      coinCost: 6000,
       description: 'The Dark Dragon of the Apocalypse.',
     ),
     OrvCanonItem(
@@ -74,7 +74,7 @@ class OrvCanonData {
       name: 'Queen of the Darkest Spring',
       type: CanonItemType.modifier,
       grade: CanonGrade.myth,
-      coinCost: 95000,
+      coinCost: 19000,
       description: 'Persephone, Queen of the Underworld.',
     ),
     OrvCanonItem(
@@ -82,7 +82,7 @@ class OrvCanonData {
       name: 'Father of the Rich Night',
       type: CanonItemType.modifier,
       grade: CanonGrade.myth,
-      coinCost: 95000,
+      coinCost: 19000,
       description: 'Hades, King of the Underworld.',
     ),
     OrvCanonItem(
@@ -90,7 +90,7 @@ class OrvCanonData {
       name: 'Maritime War God',
       type: CanonItemType.modifier,
       grade: CanonGrade.narrative,
-      coinCost: 25000,
+      coinCost: 5000,
       description: 'Admiral Yi Sun-sin, Defender of the Seas.',
     ),
     OrvCanonItem(
@@ -98,7 +98,7 @@ class OrvCanonData {
       name: 'Bald General of Justice',
       type: CanonItemType.modifier,
       grade: CanonGrade.general,
-      coinCost: 5000,
+      coinCost: 1000,
       description: 'Master Samyeong, the righteous monk.',
     ),
     OrvCanonItem(
@@ -106,7 +106,7 @@ class OrvCanonData {
       name: 'One-eyed Maitreya',
       type: CanonItemType.modifier,
       grade: CanonGrade.general,
-      coinCost: 6000,
+      coinCost: 1200,
       description: 'Gung Ye, the fallen king.',
     ),
     OrvCanonItem(
@@ -114,7 +114,7 @@ class OrvCanonData {
       name: 'Goryeo\'s First Sword',
       type: CanonItemType.modifier,
       grade: CanonGrade.narrative,
-      coinCost: 22000,
+      coinCost: 4400,
       description: 'Cheok Jun-gyeong, the legendary swordsman.',
     ),
     OrvCanonItem(
@@ -122,7 +122,7 @@ class OrvCanonData {
       name: 'King Heungmu the Great',
       type: CanonItemType.modifier,
       grade: CanonGrade.general,
-      coinCost: 8000,
+      coinCost: 1600,
       description: 'Kim Yu-sin, unifier of the Three Kingdoms.',
     ),
     OrvCanonItem(
@@ -130,7 +130,7 @@ class OrvCanonData {
       name: 'Lady of the Brocade Sleep',
       type: CanonItemType.modifier,
       grade: CanonGrade.general,
-      coinCost: 5500,
+      coinCost: 1100,
       description: 'A historical-grade constellation of the Korean Peninsula.',
     ),
     OrvCanonItem(
@@ -138,7 +138,7 @@ class OrvCanonData {
       name: 'Seo Ae',
       type: CanonItemType.modifier,
       grade: CanonGrade.general,
-      coinCost: 4500,
+      coinCost: 900,
       description: 'Ryu Seong-ryong, scholar-official of Joseon.',
     ),
     OrvCanonItem(
@@ -146,7 +146,7 @@ class OrvCanonData {
       name: 'God of Wine and Ecstasy',
       type: CanonItemType.modifier,
       grade: CanonGrade.narrative,
-      coinCost: 28000,
+      coinCost: 5600,
       description: 'Dionysus of Olympus.',
     ),
     OrvCanonItem(
@@ -154,7 +154,7 @@ class OrvCanonData {
       name: 'Mass Production Maker',
       type: CanonItemType.modifier,
       grade: CanonGrade.narrative,
-      coinCost: 32000,
+      coinCost: 6400,
       description: 'The wealthy constellation of the Gourmet Association.',
     ),
     OrvCanonItem(
@@ -162,7 +162,7 @@ class OrvCanonData {
       name: 'Nail-eating Rat',
       type: CanonItemType.modifier,
       grade: CanonGrade.general,
-      coinCost: 1500,
+      coinCost: 300,
       description: 'A minor historical-grade constellation.',
     ),
     OrvCanonItem(
@@ -170,7 +170,7 @@ class OrvCanonData {
       name: 'Piggy Bank',
       type: CanonItemType.modifier,
       grade: CanonGrade.general,
-      coinCost: 2000,
+      coinCost: 400,
       description: 'A minor constellation obsessed with coins.',
     ),
     OrvCanonItem(
@@ -178,7 +178,7 @@ class OrvCanonData {
       name: 'Architect of the False Last Act',
       type: CanonItemType.modifier,
       grade: CanonGrade.narrative,
-      coinCost: 35000,
+      coinCost: 7000,
       description: 'Han Sooyoung\'s 1863rd turn incarnation.',
     ),
     OrvCanonItem(
@@ -186,7 +186,7 @@ class OrvCanonData {
       name: 'Director of the False Last Act',
       type: CanonItemType.modifier,
       grade: CanonGrade.myth,
-      coinCost: 110000,
+      coinCost: 22000,
       description: 'Han Sooyoung, author of Ways of Survival.',
     ),
     OrvCanonItem(
@@ -194,7 +194,7 @@ class OrvCanonData {
       name: 'Black Heavenly Demon Empress',
       type: CanonItemType.modifier,
       grade: CanonGrade.narrative,
-      coinCost: 30000,
+      coinCost: 6000,
       description: 'Yoo Sangah\'s constellation modifier.',
     ),
     OrvCanonItem(
@@ -202,7 +202,7 @@ class OrvCanonData {
       name: 'Master of Steel',
       type: CanonItemType.modifier,
       grade: CanonGrade.narrative,
-      coinCost: 26000,
+      coinCost: 5200,
       description: 'Lee Hyunsung\'s constellation sponsor.',
     ),
     OrvCanonItem(
@@ -210,7 +210,7 @@ class OrvCanonData {
       name: 'Monarch of the Small Fries',
       type: CanonItemType.modifier,
       grade: CanonGrade.narrative,
-      coinCost: 24000,
+      coinCost: 4800,
       description: 'Lee Gilyoung\'s Outer God / Insect King.',
     ),
     OrvCanonItem(
@@ -218,7 +218,7 @@ class OrvCanonData {
       name: 'Beast Lord',
       type: CanonItemType.modifier,
       grade: CanonGrade.narrative,
-      coinCost: 24000,
+      coinCost: 4800,
       description: 'Shin Yoosung\'s title among beasts.',
     ),
     OrvCanonItem(
@@ -249,7 +249,7 @@ class OrvCanonData {
       name: 'Thunder-eating Bird',
       type: CanonItemType.modifier,
       grade: CanonGrade.myth,
-      coinCost: 115000,
+      coinCost: 23000,
       description: 'Zeus, King of Olympus.',
     ),
     OrvCanonItem(
@@ -257,7 +257,7 @@ class OrvCanonData {
       name: 'Spear that Draws the Sea',
       type: CanonItemType.modifier,
       grade: CanonGrade.myth,
-      coinCost: 110000,
+      coinCost: 22000,
       description: 'Poseidon, God of the Sea.',
     ),
     OrvCanonItem(
@@ -265,7 +265,7 @@ class OrvCanonData {
       name: 'Goddess of Wisdom and War',
       type: CanonItemType.modifier,
       grade: CanonGrade.narrative,
-      coinCost: 34000,
+      coinCost: 6800,
       description: 'Athena of Olympus.',
     ),
     OrvCanonItem(
@@ -273,7 +273,7 @@ class OrvCanonData {
       name: 'God of War',
       type: CanonItemType.modifier,
       grade: CanonGrade.narrative,
-      coinCost: 32000,
+      coinCost: 6400,
       description: 'Ares of Olympus.',
     ),
     OrvCanonItem(
@@ -281,7 +281,7 @@ class OrvCanonData {
       name: 'Messenger of the Gods',
       type: CanonItemType.modifier,
       grade: CanonGrade.narrative,
-      coinCost: 26000,
+      coinCost: 5200,
       description: 'Hermes of Olympus.',
     ),
     OrvCanonItem(
@@ -289,7 +289,7 @@ class OrvCanonData {
       name: 'God of Sun and Music',
       type: CanonItemType.modifier,
       grade: CanonGrade.narrative,
-      coinCost: 28000,
+      coinCost: 5600,
       description: 'Apollo of Olympus.',
     ),
     OrvCanonItem(
@@ -297,7 +297,7 @@ class OrvCanonData {
       name: 'Goddess of the Hunt',
       type: CanonItemType.modifier,
       grade: CanonGrade.narrative,
-      coinCost: 27000,
+      coinCost: 5400,
       description: 'Artemis of Olympus.',
     ),
     OrvCanonItem(
@@ -305,7 +305,7 @@ class OrvCanonData {
       name: 'God of Forge and Fire',
       type: CanonItemType.modifier,
       grade: CanonGrade.narrative,
-      coinCost: 25000,
+      coinCost: 5000,
       description: 'Hephaestus of Olympus.',
     ),
     OrvCanonItem(
@@ -313,7 +313,7 @@ class OrvCanonData {
       name: 'Goddess of Love and Beauty',
       type: CanonItemType.modifier,
       grade: CanonGrade.narrative,
-      coinCost: 25000,
+      coinCost: 5000,
       description: 'Aphrodite of Olympus.',
     ),
     // ==========================================
@@ -324,7 +324,7 @@ class OrvCanonData {
       name: 'Scribe of Heaven',
       type: CanonItemType.modifier,
       grade: CanonGrade.myth,
-      coinCost: 105000,
+      coinCost: 21000,
       description: 'Metatron, leader of Eden.',
     ),
     OrvCanonItem(
@@ -332,7 +332,7 @@ class OrvCanonData {
       name: 'Savior of Corruption',
       type: CanonItemType.modifier,
       grade: CanonGrade.narrative,
-      coinCost: 36000,
+      coinCost: 7200,
       description: 'Archangel Michael of Eden.',
     ),
     OrvCanonItem(
@@ -340,7 +340,7 @@ class OrvCanonData {
       name: 'Lily Blooming in Aquarius',
       type: CanonItemType.modifier,
       grade: CanonGrade.narrative,
-      coinCost: 34000,
+      coinCost: 6800,
       description: 'Archangel Gabriel of Eden.',
     ),
     OrvCanonItem(
@@ -348,7 +348,7 @@ class OrvCanonData {
       name: 'Healer of Heaven',
       type: CanonItemType.modifier,
       grade: CanonGrade.narrative,
-      coinCost: 30000,
+      coinCost: 6000,
       description: 'Archangel Raphael of Eden.',
     ),
     OrvCanonItem(
@@ -356,7 +356,7 @@ class OrvCanonData {
       name: 'Angel of Justice',
       type: CanonItemType.modifier,
       grade: CanonGrade.narrative,
-      coinCost: 28000,
+      coinCost: 5600,
       description: 'Archangel Raguel of Eden.',
     ),
     // ==========================================
@@ -367,7 +367,7 @@ class OrvCanonData {
       name: 'King of Thunder',
       type: CanonItemType.modifier,
       grade: CanonGrade.myth,
-      coinCost: 105000,
+      coinCost: 21000,
       description: 'Indra of Vedas.',
     ),
     OrvCanonItem(
@@ -375,7 +375,7 @@ class OrvCanonData {
       name: 'Sun Chariot',
       type: CanonItemType.modifier,
       grade: CanonGrade.myth,
-      coinCost: 100000,
+      coinCost: 20000,
       description: 'Surya of Vedas.',
     ),
     OrvCanonItem(
@@ -383,7 +383,7 @@ class OrvCanonData {
       name: 'Preserver of the Universe',
       type: CanonItemType.modifier,
       grade: CanonGrade.myth,
-      coinCost: 115000,
+      coinCost: 23000,
       description: 'Vishnu of Vedas.',
     ),
     OrvCanonItem(
@@ -391,7 +391,7 @@ class OrvCanonData {
       name: 'Destroyer of the Universe',
       type: CanonItemType.modifier,
       grade: CanonGrade.myth,
-      coinCost: 115000,
+      coinCost: 23000,
       description: 'Shiva of Vedas.',
     ),
     OrvCanonItem(
@@ -399,7 +399,7 @@ class OrvCanonData {
       name: 'Creator of the Universe',
       type: CanonItemType.modifier,
       grade: CanonGrade.myth,
-      coinCost: 115000,
+      coinCost: 23000,
       description: 'Brahma of Vedas.',
     ),
     // ==========================================
@@ -410,7 +410,7 @@ class OrvCanonData {
       name: 'One-eyed Father',
       type: CanonItemType.modifier,
       grade: CanonGrade.myth,
-      coinCost: 110000,
+      coinCost: 22000,
       description: 'Odin, Allfather of Asgard.',
     ),
     OrvCanonItem(
@@ -418,7 +418,7 @@ class OrvCanonData {
       name: 'Thunder-wielding Warrior',
       type: CanonItemType.modifier,
       grade: CanonGrade.narrative,
-      coinCost: 35000,
+      coinCost: 7000,
       description: 'Thor of Asgard.',
     ),
     OrvCanonItem(
@@ -426,7 +426,7 @@ class OrvCanonData {
       name: 'Master of Deceit',
       type: CanonItemType.modifier,
       grade: CanonGrade.narrative,
-      coinCost: 32000,
+      coinCost: 6400,
       description: 'Loki of Asgard.',
     ),
     // ==========================================
@@ -437,7 +437,7 @@ class OrvCanonData {
       name: 'Jade Emperor',
       type: CanonItemType.modifier,
       grade: CanonGrade.myth,
-      coinCost: 110000,
+      coinCost: 22000,
       description: 'Supreme ruler of Emperor.',
     ),
     OrvCanonItem(
@@ -445,7 +445,7 @@ class OrvCanonData {
       name: 'Lotus Prince',
       type: CanonItemType.modifier,
       grade: CanonGrade.narrative,
-      coinCost: 30000,
+      coinCost: 6000,
       description: 'Nezha of Emperor.',
     ),
     OrvCanonItem(
@@ -453,7 +453,7 @@ class OrvCanonData {
       name: 'Sun God of Papyrus',
       type: CanonItemType.modifier,
       grade: CanonGrade.myth,
-      coinCost: 105000,
+      coinCost: 21000,
       description: 'Ra of Papyrus.',
     ),
     OrvCanonItem(
@@ -461,7 +461,7 @@ class OrvCanonData {
       name: 'Judge of the Dead',
       type: CanonItemType.modifier,
       grade: CanonGrade.narrative,
-      coinCost: 32000,
+      coinCost: 6400,
       description: 'Anubis of Papyrus.',
     ),
     // ==========================================
@@ -472,7 +472,7 @@ class OrvCanonData {
       name: 'Demon King of Lust and Wrath',
       type: CanonItemType.modifier,
       grade: CanonGrade.myth,
-      coinCost: 100000,
+      coinCost: 20000,
       description: 'Asmodeus, 32nd Demon King.',
     ),
     OrvCanonItem(
@@ -480,7 +480,7 @@ class OrvCanonData {
       name: 'Ruler of East Hell',
       type: CanonItemType.modifier,
       grade: CanonGrade.myth,
-      coinCost: 100000,
+      coinCost: 20000,
       description: 'Agares, 2nd Demon King.',
     ),
     OrvCanonItem(
@@ -488,7 +488,7 @@ class OrvCanonData {
       name: 'King of Flies',
       type: CanonItemType.modifier,
       grade: CanonGrade.myth,
-      coinCost: 95000,
+      coinCost: 19000,
       description: 'Baal, 1st Demon King.',
     ),
     OrvCanonItem(
@@ -549,7 +549,7 @@ class OrvCanonData {
       name: 'Supreme King',
       type: CanonItemType.attribute,
       grade: CanonGrade.myth,
-      coinCost: 90000,
+      coinCost: 18000,
       description: 'Yoo Joonghyuk\'s transcendent regressor attribute.',
     ),
     OrvCanonItem(
@@ -557,7 +557,7 @@ class OrvCanonData {
       name: 'Regressor',
       type: CanonItemType.attribute,
       grade: CanonGrade.myth,
-      coinCost: 85000,
+      coinCost: 17000,
       description: 'One who turns back time upon death.',
     ),
     OrvCanonItem(
@@ -565,7 +565,7 @@ class OrvCanonData {
       name: 'Returnee',
       type: CanonItemType.attribute,
       grade: CanonGrade.narrative,
-      coinCost: 28000,
+      coinCost: 5600,
       description: 'One who returned from another world\'s scenarios.',
     ),
     OrvCanonItem(
@@ -573,7 +573,7 @@ class OrvCanonData {
       name: 'Reincarnator',
       type: CanonItemType.attribute,
       grade: CanonGrade.narrative,
-      coinCost: 30000,
+      coinCost: 6000,
       description: 'One who retains memories across lives.',
     ),
     OrvCanonItem(
@@ -581,7 +581,7 @@ class OrvCanonData {
       name: 'Prophet',
       type: CanonItemType.attribute,
       grade: CanonGrade.narrative,
-      coinCost: 25000,
+      coinCost: 5000,
       description: 'One who knows the future of the scenarios.',
     ),
     OrvCanonItem(
@@ -589,7 +589,7 @@ class OrvCanonData {
       name: 'Apostle',
       type: CanonItemType.attribute,
       grade: CanonGrade.general,
-      coinCost: 6000,
+      coinCost: 1200,
       description: 'A follower of the First Apostle.',
     ),
     OrvCanonItem(
@@ -597,7 +597,7 @@ class OrvCanonData {
       name: 'Scenario Breaker',
       type: CanonItemType.attribute,
       grade: CanonGrade.myth,
-      coinCost: 75000,
+      coinCost: 15000,
       description: 'One who shatters the intended flow of scenarios.',
     ),
     OrvCanonItem(
@@ -605,7 +605,7 @@ class OrvCanonData {
       name: 'Sword Demon',
       type: CanonItemType.attribute,
       grade: CanonGrade.narrative,
-      coinCost: 22000,
+      coinCost: 4400,
       description: 'Lee Jihye\'s naval and swordsmanship attribute.',
     ),
     OrvCanonItem(
@@ -613,7 +613,7 @@ class OrvCanonData {
       name: 'Judge of Evil',
       type: CanonItemType.attribute,
       grade: CanonGrade.narrative,
-      coinCost: 24000,
+      coinCost: 4800,
       description: 'Jung Heewon\'s righteous judgment attribute.',
     ),
     OrvCanonItem(
@@ -621,7 +621,7 @@ class OrvCanonData {
       name: 'Iron-Blooded Monarch',
       type: CanonItemType.attribute,
       grade: CanonGrade.narrative,
-      coinCost: 20000,
+      coinCost: 4000,
       description: 'Lee Hyunsung\'s stalwart defense attribute.',
     ),
     OrvCanonItem(
@@ -629,7 +629,7 @@ class OrvCanonData {
       name: 'King of No Killing',
       type: CanonItemType.attribute,
       grade: CanonGrade.narrative,
-      coinCost: 26000,
+      coinCost: 5200,
       description: 'Kim Dokja\'s attribute earned by sparing lives.',
     ),
     OrvCanonItem(
@@ -637,7 +637,7 @@ class OrvCanonData {
       name: 'Eight Lives',
       type: CanonItemType.attribute,
       grade: CanonGrade.myth,
-      coinCost: 80000,
+      coinCost: 16000,
       description: 'Yoo Sangah\'s mythic survival attribute.',
     ),
     OrvCanonItem(
@@ -645,7 +645,7 @@ class OrvCanonData {
       name: 'Pro Gamer',
       type: CanonItemType.attribute,
       grade: CanonGrade.general,
-      coinCost: 4000,
+      coinCost: 800,
       description: 'Yoo Joonghyuk\'s pre-scenario profession.',
     ),
     OrvCanonItem(
@@ -653,7 +653,7 @@ class OrvCanonData {
       name: 'Writer',
       type: CanonItemType.attribute,
       grade: CanonGrade.general,
-      coinCost: 3500,
+      coinCost: 700,
       description: 'Han Sooyoung\'s attribute as an author.',
     ),
     OrvCanonItem(
@@ -661,7 +661,7 @@ class OrvCanonData {
       name: 'Reader',
       type: CanonItemType.attribute,
       grade: CanonGrade.general,
-      coinCost: 3000,
+      coinCost: 600,
       description: 'One who reads the story until the very end.',
     ),
     OrvCanonItem(
@@ -669,7 +669,7 @@ class OrvCanonData {
       name: 'Beast Lord',
       type: CanonItemType.attribute,
       grade: CanonGrade.narrative,
-      coinCost: 22000,
+      coinCost: 4400,
       description: 'Shin Yoosung\'s taming attribute.',
     ),
     OrvCanonItem(
@@ -677,7 +677,7 @@ class OrvCanonData {
       name: 'Bug Slaughter',
       type: CanonItemType.attribute,
       grade: CanonGrade.general,
-      coinCost: 5000,
+      coinCost: 1000,
       description: 'Lee Gilyoung\'s insect-commanding attribute.',
     ),
     OrvCanonItem(
@@ -685,7 +685,7 @@ class OrvCanonData {
       name: 'Poisoner',
       type: CanonItemType.attribute,
       grade: CanonGrade.general,
-      coinCost: 4500,
+      coinCost: 900,
       description: 'Lee Seolhwa\'s medical and poison attribute.',
     ),
     OrvCanonItem(
@@ -693,7 +693,7 @@ class OrvCanonData {
       name: 'Tyrant',
       type: CanonItemType.attribute,
       grade: CanonGrade.general,
-      coinCost: 5500,
+      coinCost: 1100,
       description: 'Gong Pildu\'s Armed Fortress attribute.',
     ),
     OrvCanonItem(
@@ -701,7 +701,7 @@ class OrvCanonData {
       name: 'Lone Wolf',
       type: CanonItemType.attribute,
       grade: CanonGrade.general,
-      coinCost: 3000,
+      coinCost: 600,
       description: 'A survivor who fights alone.',
     ),
     OrvCanonItem(
@@ -709,7 +709,7 @@ class OrvCanonData {
       name: 'Strategist',
       type: CanonItemType.attribute,
       grade: CanonGrade.general,
-      coinCost: 4500,
+      coinCost: 900,
       description: 'A tactician of the scenarios.',
     ),
   ];
@@ -723,7 +723,7 @@ class OrvCanonData {
       name: 'One Who Showed Contempt for a Streamer',
       type: CanonItemType.fable,
       grade: CanonGrade.general,
-      coinCost: 500,
+      coinCost: 100,
       unlockScenarioId: 'main_01',
       description: 'Earned by defying a Dokkaebi in the first scenario.',
     ),
@@ -732,7 +732,7 @@ class OrvCanonData {
       name: 'Survivor of the Broken Bridge',
       type: CanonItemType.fable,
       grade: CanonGrade.general,
-      coinCost: 1000,
+      coinCost: 200,
       unlockScenarioId: 'main_02',
       description: 'Crossed the Dongho Bridge alive.',
     ),
@@ -741,7 +741,7 @@ class OrvCanonData {
       name: 'Defender of Chungmuro',
       type: CanonItemType.fable,
       grade: CanonGrade.general,
-      coinCost: 1500,
+      coinCost: 300,
       unlockScenarioId: 'main_03',
       description: 'Protected Chungmuro Station during Emergency Defense.',
     ),
@@ -750,7 +750,7 @@ class OrvCanonData {
       name: 'King of a Kingless World',
       type: CanonItemType.fable,
       grade: CanonGrade.narrative,
-      coinCost: 4000,
+      coinCost: 800,
       unlockScenarioId: 'main_04',
       description: 'Destroyed the Absolute Throne instead of claiming it.',
     ),
@@ -759,7 +759,7 @@ class OrvCanonData {
       name: 'Killer of the Disaster',
       type: CanonItemType.fable,
       grade: CanonGrade.narrative,
-      coinCost: 5000,
+      coinCost: 1000,
       unlockScenarioId: 'main_05',
       description: 'Slayed the Disaster of Floods.',
     ),
@@ -768,7 +768,7 @@ class OrvCanonData {
       name: 'Savior of Peace Land',
       type: CanonItemType.fable,
       grade: CanonGrade.narrative,
-      coinCost: 6000,
+      coinCost: 1200,
       unlockScenarioId: 'main_06',
       description: 'Liberated Peace Land from the Japanese constellations.',
     ),
@@ -777,7 +777,7 @@ class OrvCanonData {
       name: 'Breaker of the Returnees',
       type: CanonItemType.fable,
       grade: CanonGrade.narrative,
-      coinCost: 7000,
+      coinCost: 1400,
       unlockScenarioId: 'main_07',
       description: 'Defeated the Returnees\' alliance.',
     ),
@@ -786,7 +786,7 @@ class OrvCanonData {
       name: 'Strongest Incarnation of Seoul',
       type: CanonItemType.fable,
       grade: CanonGrade.narrative,
-      coinCost: 8000,
+      coinCost: 1600,
       unlockScenarioId: 'main_08',
       description: 'Sacrificed oneself to clear the 8th Scenario.',
     ),
@@ -795,7 +795,7 @@ class OrvCanonData {
       name: 'Conqueror of the Dark Castle',
       type: CanonItemType.fable,
       grade: CanonGrade.myth,
-      coinCost: 18000,
+      coinCost: 3600,
       unlockScenarioId: 'main_09',
       description: 'Ascended the Dark Castle and became the 73rd Demon King.',
     ),
@@ -804,7 +804,7 @@ class OrvCanonData {
       name: 'One Who Hunted the King of Calamities',
       type: CanonItemType.fable,
       grade: CanonGrade.myth,
-      coinCost: 22000,
+      coinCost: 4400,
       description: 'Defeated a Myth-grade calamity.',
     ),
     OrvCanonItem(
@@ -812,7 +812,7 @@ class OrvCanonData {
       name: 'One Who Opposes the Miracle',
       type: CanonItemType.fable,
       grade: CanonGrade.narrative,
-      coinCost: 6500,
+      coinCost: 1300,
       description: 'Refused an unfair miracle of the Star Stream.',
     ),
     OrvCanonItem(
@@ -820,7 +820,7 @@ class OrvCanonData {
       name: 'Pebble and I',
       type: CanonItemType.fable,
       grade: CanonGrade.general,
-      coinCost: 1200,
+      coinCost: 240,
       description: 'A quiet fable of endurance.',
     ),
     OrvCanonItem(
@@ -828,7 +828,7 @@ class OrvCanonData {
       name: 'Sword Demon of the Sea',
       type: CanonItemType.fable,
       grade: CanonGrade.narrative,
-      coinCost: 5500,
+      coinCost: 1100,
       description: 'Lee Jihye\'s naval fable.',
     ),
   ];
@@ -842,7 +842,7 @@ class OrvCanonData {
       name: 'Demon Realm\'s Spring',
       type: CanonItemType.greatFable,
       grade: CanonGrade.myth,
-      coinCost: 80000,
+      coinCost: 16000,
       unlockScenarioId: 'main_10',
       description: 'The first Great Fable of Kim Dokja\'s Company.',
     ),
@@ -851,7 +851,7 @@ class OrvCanonData {
       name: 'Torch That Swallowed the Myth',
       type: CanonItemType.greatFable,
       grade: CanonGrade.myth,
-      coinCost: 110000,
+      coinCost: 22000,
       unlockScenarioId: 'main_20',
       description: 'Born from the Gigantomachia against Olympus.',
     ),
@@ -860,7 +860,7 @@ class OrvCanonData {
       name: 'Season of Light and Darkness',
       type: CanonItemType.greatFable,
       grade: CanonGrade.myth,
-      coinCost: 125000,
+      coinCost: 25000,
       unlockScenarioId: 'main_30',
       description: 'The Great War of Saints and Demons.',
     ),
@@ -869,7 +869,7 @@ class OrvCanonData {
       name: 'Liberator of the Forgotten Ones',
       type: CanonItemType.greatFable,
       grade: CanonGrade.myth,
-      coinCost: 135000,
+      coinCost: 27000,
       unlockScenarioId: 'main_40',
       description: 'Freed the Outer Gods from their endless nightmare.',
     ),
@@ -878,7 +878,7 @@ class OrvCanonData {
       name: 'Journey to the West',
       type: CanonItemType.greatFable,
       grade: CanonGrade.myth,
-      coinCost: 100000,
+      coinCost: 20000,
       description: 'The Great Fable of Sun Wukong and Emperor.',
     ),
     OrvCanonItem(
@@ -886,7 +886,7 @@ class OrvCanonData {
       name: 'Gigantomachia',
       type: CanonItemType.greatFable,
       grade: CanonGrade.myth,
-      coinCost: 105000,
+      coinCost: 21000,
       description: 'The ancient war between Giants and Olympians.',
     ),
     OrvCanonItem(
@@ -894,7 +894,7 @@ class OrvCanonData {
       name: 'Hell of Eternity',
       type: CanonItemType.greatFable,
       grade: CanonGrade.narrative,
-      coinCost: 35000,
+      coinCost: 7000,
       description: 'A Great Fable forged in the depths of the Demon Realm.',
     ),
     OrvCanonItem(
@@ -902,7 +902,7 @@ class OrvCanonData {
       name: 'Kaizenix Archipelago',
       type: CanonItemType.greatFable,
       grade: CanonGrade.narrative,
-      coinCost: 30000,
+      coinCost: 6000,
       description: 'The Great Fable of the 50-year regression.',
     ),
     OrvCanonItem(
@@ -914,6 +914,393 @@ class OrvCanonData {
       isPurchasable: false,
       unlockScenarioId: 'main_50',
       description: 'The final Great Fable of the ■■.',
+    ),
+  ];
+
+  // ==========================================
+  // EXCLUSIVE ATTRIBUTES
+  // ==========================================
+  static const List<OrvCanonItem> exclusiveAttributes = [
+    OrvCanonItem(
+      id: 'exattr_scenario_interpreter',
+      name: 'Scenario Interpreter',
+      type: CanonItemType.exclusiveAttribute,
+      grade: CanonGrade.narrative,
+      coinCost: 3000,
+      description: 'Comprehends the hidden intent and structure of Star Stream scenarios.',
+    ),
+    OrvCanonItem(
+      id: 'exattr_pro_gamer_regressor',
+      name: 'Pro Gamer (Regressor)',
+      type: CanonItemType.exclusiveAttribute,
+      grade: CanonGrade.myth,
+      coinCost: 15000,
+      description: 'Yoo Joonghyuk\'s exclusive attribute combining regression and peak gaming instincts.',
+    ),
+    OrvCanonItem(
+      id: 'exattr_first_apostle',
+      name: 'First Apostle',
+      type: CanonItemType.exclusiveAttribute,
+      grade: CanonGrade.myth,
+      coinCost: 14000,
+      description: 'Han Sooyoung\'s exclusive attribute as the author of SSSS-grade plagiarism.',
+    ),
+    OrvCanonItem(
+      id: 'exattr_judge_of_destruction',
+      name: 'Judge of Destruction',
+      type: CanonItemType.exclusiveAttribute,
+      grade: CanonGrade.myth,
+      coinCost: 13000,
+      description: 'Jung Heewon\'s exclusive attribute awakened by Eden\'s Uriel.',
+    ),
+    OrvCanonItem(
+      id: 'exattr_master_of_steel_attr',
+      name: 'Master of Steel',
+      type: CanonItemType.exclusiveAttribute,
+      grade: CanonGrade.narrative,
+      coinCost: 4500,
+      description: 'Lee Hyunsung\'s exclusive attribute of unbreakable defense.',
+    ),
+    OrvCanonItem(
+      id: 'exattr_naval_commander',
+      name: 'Naval Commander',
+      type: CanonItemType.exclusiveAttribute,
+      grade: CanonGrade.narrative,
+      coinCost: 4000,
+      description: 'Lee Jihye\'s exclusive attribute inherited from the Maritime War God.',
+    ),
+    OrvCanonItem(
+      id: 'exattr_insect_king',
+      name: 'Insect King',
+      type: CanonItemType.exclusiveAttribute,
+      grade: CanonGrade.narrative,
+      coinCost: 3500,
+      description: 'Lee Gilyoung\'s exclusive attribute commanding all insects.',
+    ),
+    OrvCanonItem(
+      id: 'exattr_beast_tamer_disaster',
+      name: 'Beast Lord (Disaster)',
+      type: CanonItemType.exclusiveAttribute,
+      grade: CanonGrade.narrative,
+      coinCost: 3800,
+      description: 'Shin Yoosung\'s exclusive attribute governing monsters and beasts.',
+    ),
+  ];
+
+  // ==========================================
+  // GENERAL SKILLS
+  // ==========================================
+  static const List<OrvCanonItem> skills = [
+    OrvCanonItem(
+      id: 'skill_weapons_training',
+      name: 'Weapons Training',
+      type: CanonItemType.skill,
+      grade: CanonGrade.general,
+      coinCost: 300,
+      description: 'Basic proficiency with blades, spears, and firearms.',
+    ),
+    OrvCanonItem(
+      id: 'skill_mental_barrier',
+      name: 'Mental Barrier',
+      type: CanonItemType.skill,
+      grade: CanonGrade.general,
+      coinCost: 500,
+      description: 'Protects the mind from psychological attacks and reading.',
+    ),
+    OrvCanonItem(
+      id: 'skill_magic_power_recovery',
+      name: 'Magic Power Recovery',
+      type: CanonItemType.skill,
+      grade: CanonGrade.general,
+      coinCost: 450,
+      description: 'Accelerates natural mana regeneration.',
+    ),
+    OrvCanonItem(
+      id: 'skill_sprint',
+      name: 'Sprint',
+      type: CanonItemType.skill,
+      grade: CanonGrade.general,
+      coinCost: 250,
+      description: 'Increases movement speed in short bursts.',
+    ),
+    OrvCanonItem(
+      id: 'skill_stealth',
+      name: 'Stealth',
+      type: CanonItemType.skill,
+      grade: CanonGrade.general,
+      coinCost: 400,
+      description: 'Conceals presence from nearby incarnations and monsters.',
+    ),
+    OrvCanonItem(
+      id: 'skill_diverse_communication',
+      name: 'Diverse Communication',
+      type: CanonItemType.skill,
+      grade: CanonGrade.general,
+      coinCost: 350,
+      description: 'Allows communication with beasts, insects, and non-human species.',
+    ),
+    OrvCanonItem(
+      id: 'skill_advanced_weapons_training',
+      name: 'Advanced Weapons Training',
+      type: CanonItemType.skill,
+      grade: CanonGrade.narrative,
+      coinCost: 1500,
+      description: 'Mastery of martial arts and weapon aura.',
+    ),
+  ];
+
+  // ==========================================
+  // EXCLUSIVE SKILLS
+  // ==========================================
+  static const List<OrvCanonItem> exclusiveSkills = [
+    OrvCanonItem(
+      id: 'exskill_omniscient_readers_viewpoint',
+      name: 'Omniscient Reader\'s Viewpoint',
+      type: CanonItemType.exclusiveSkill,
+      grade: CanonGrade.transcendent,
+      coinCost: 0,
+      isPurchasable: false,
+      unlockScenarioId: 'main_01',
+      description: 'Reads the thoughts and actions of characters in Ways of Survival.',
+    ),
+    OrvCanonItem(
+      id: 'exskill_fourth_wall',
+      name: 'Fourth Wall',
+      type: CanonItemType.exclusiveSkill,
+      grade: CanonGrade.transcendent,
+      coinCost: 0,
+      isPurchasable: false,
+      unlockScenarioId: 'main_02',
+      description: 'Separates reality from fiction, blocking all mental intrusion.',
+    ),
+    OrvCanonItem(
+      id: 'exskill_bookmark',
+      name: 'Bookmark',
+      type: CanonItemType.exclusiveSkill,
+      grade: CanonGrade.myth,
+      coinCost: 12000,
+      description: 'Saves and activates the skills of deeply understood characters.',
+    ),
+    OrvCanonItem(
+      id: 'exskill_way_of_the_wind',
+      name: 'Way of the Wind',
+      type: CanonItemType.exclusiveSkill,
+      grade: CanonGrade.narrative,
+      coinCost: 3000,
+      description: 'Lycaon\'s signature wind-stepping movement skill.',
+    ),
+    OrvCanonItem(
+      id: 'exskill_electrification',
+      name: 'Electrification',
+      type: CanonItemType.exclusiveSkill,
+      grade: CanonGrade.myth,
+      coinCost: 10000,
+      description: 'Kyrgios\'s transcendent lightning transformation.',
+    ),
+    OrvCanonItem(
+      id: 'exskill_red_phoenix_shunpo',
+      name: 'Red Phoenix Shunpo',
+      type: CanonItemType.exclusiveSkill,
+      grade: CanonGrade.narrative,
+      coinCost: 2800,
+      description: 'High-speed footwork of the Murim.',
+    ),
+    OrvCanonItem(
+      id: 'exskill_lie_detection',
+      name: 'Lie Detection',
+      type: CanonItemType.exclusiveSkill,
+      grade: CanonGrade.narrative,
+      coinCost: 2200,
+      description: 'Discerns truth from falsehood in any spoken statement.',
+    ),
+    OrvCanonItem(
+      id: 'exskill_miniaturization',
+      name: 'Miniaturization',
+      type: CanonItemType.exclusiveSkill,
+      grade: CanonGrade.narrative,
+      coinCost: 2600,
+      description: 'Shrinks the user\'s body to the size of a Peace Land inhabitant.',
+    ),
+    OrvCanonItem(
+      id: 'exskill_white_pure_star_energy',
+      name: 'White Pure Star Energy',
+      type: CanonItemType.exclusiveSkill,
+      grade: CanonGrade.myth,
+      coinCost: 11000,
+      description: 'Purest martial energy of Breaking the Sky Swordsmanship.',
+    ),
+    OrvCanonItem(
+      id: 'exskill_predictive_plagiarism',
+      name: 'Predictive Plagiarism',
+      type: CanonItemType.exclusiveSkill,
+      grade: CanonGrade.myth,
+      coinCost: 11500,
+      description: 'Han Sooyoung\'s skill that predicts future events by writing them.',
+    ),
+    OrvCanonItem(
+      id: 'exskill_avatar',
+      name: 'Avatar',
+      type: CanonItemType.exclusiveSkill,
+      grade: CanonGrade.myth,
+      coinCost: 10500,
+      description: 'Creates autonomous clones by splitting memories.',
+    ),
+  ];
+
+  // ==========================================
+  // STIGMAS (Linked to Sponsors or General)
+  // ==========================================
+  static const List<OrvCanonItem> stigmas = [
+    OrvCanonItem(
+      id: 'stigma_hellfire',
+      name: 'Hellfire',
+      type: CanonItemType.stigma,
+      grade: CanonGrade.myth,
+      coinCost: 8000,
+      sponsorId: 'Demon-like Judge of Fire',
+      description: 'Uriel\'s purifying flames of judgment.',
+    ),
+    OrvCanonItem(
+      id: 'stigma_hour_of_judgment',
+      name: 'Hour of Judgment',
+      type: CanonItemType.stigma,
+      grade: CanonGrade.narrative,
+      coinCost: 3500,
+      sponsorId: 'Demon-like Judge of Fire',
+      description: 'Summons Eden\'s absolute judgment upon evil.',
+    ),
+    OrvCanonItem(
+      id: 'stigma_black_flame',
+      name: 'Black Flame',
+      type: CanonItemType.stigma,
+      grade: CanonGrade.myth,
+      coinCost: 7500,
+      sponsorId: 'Abyssal Black Flame Dragon',
+      description: 'Abyssal flames of destruction.',
+    ),
+    OrvCanonItem(
+      id: 'stigma_song_of_the_sword',
+      name: 'Song of the Sword',
+      type: CanonItemType.stigma,
+      grade: CanonGrade.narrative,
+      coinCost: 3000,
+      sponsorId: 'Maritime War God',
+      description: 'Admiral Yi Sun-sin\'s buffing battle hymn.',
+    ),
+    OrvCanonItem(
+      id: 'stigma_ghost_fleet',
+      name: 'Ghost Fleet',
+      type: CanonItemType.stigma,
+      grade: CanonGrade.myth,
+      coinCost: 7000,
+      sponsorId: 'Maritime War God',
+      description: 'Summons spectral warships of the Joseon navy.',
+    ),
+    OrvCanonItem(
+      id: 'stigma_great_mountain_smash',
+      name: 'Great Mountain Smash',
+      type: CanonItemType.stigma,
+      grade: CanonGrade.narrative,
+      coinCost: 2800,
+      sponsorId: 'Master of Steel',
+      description: 'Crushing physical strike of steel.',
+    ),
+    OrvCanonItem(
+      id: 'stigma_sacrifices_will',
+      name: 'Sacrifice\'s Will',
+      type: CanonItemType.stigma,
+      grade: CanonGrade.myth,
+      coinCost: 9000,
+      sponsorId: 'Demon King of Salvation',
+      description: 'Transforms self-sacrifice into overwhelming probability.',
+    ),
+    OrvCanonItem(
+      id: 'stigma_eye_of_the_great_demon',
+      name: 'Eye of the Great Demon',
+      type: CanonItemType.stigma,
+      grade: CanonGrade.myth,
+      coinCost: 8500,
+      sponsorId: 'Secretive Plotter',
+      description: 'Peers through schemes and hidden scenarios.',
+    ),
+    OrvCanonItem(
+      id: 'stigma_golden_headband_wrath',
+      name: 'Wrath of the Great Sage',
+      type: CanonItemType.stigma,
+      grade: CanonGrade.myth,
+      coinCost: 9500,
+      sponsorId: 'Prisoner of the Golden Headband',
+      description: 'Unleashes the Ruyi Jingu Bang\'s crushing might.',
+    ),
+    OrvCanonItem(
+      id: 'stigma_demon_slaying',
+      name: 'Demon Slaying',
+      type: CanonItemType.stigma,
+      grade: CanonGrade.narrative,
+      coinCost: 3200,
+      description: 'Deals decisive damage against demonic entities.',
+    ),
+  ];
+
+  // ==========================================
+  // ICONIC SPONSORS (Any Modifier can also act as Sponsor)
+  // ==========================================
+  static const List<OrvCanonItem> sponsors = [
+    OrvCanonItem(
+      id: 'sponsor_uriel',
+      name: 'Demon-like Judge of Fire',
+      type: CanonItemType.sponsor,
+      grade: CanonGrade.narrative,
+      coinCost: 0,
+      description: 'Archangel Uriel of Eden. Grants Hellfire & Hour of Judgment.',
+    ),
+    OrvCanonItem(
+      id: 'sponsor_sun_wukong',
+      name: 'Prisoner of the Golden Headband',
+      type: CanonItemType.sponsor,
+      grade: CanonGrade.myth,
+      coinCost: 0,
+      description: 'The Great Sage, Heaven\'s Equal. Grants Wrath of the Great Sage.',
+    ),
+    OrvCanonItem(
+      id: 'sponsor_abfd',
+      name: 'Abyssal Black Flame Dragon',
+      type: CanonItemType.sponsor,
+      grade: CanonGrade.narrative,
+      coinCost: 0,
+      description: 'Dark Dragon of the Apocalypse. Grants Black Flame.',
+    ),
+    OrvCanonItem(
+      id: 'sponsor_secretive_plotter',
+      name: 'Secretive Plotter',
+      type: CanonItemType.sponsor,
+      grade: CanonGrade.transcendent,
+      coinCost: 0,
+      description: 'Outer God King. Grants Eye of the Great Demon.',
+    ),
+    OrvCanonItem(
+      id: 'sponsor_maritime_war_god',
+      name: 'Maritime War God',
+      type: CanonItemType.sponsor,
+      grade: CanonGrade.narrative,
+      coinCost: 0,
+      description: 'Admiral Yi Sun-sin. Grants Song of the Sword & Ghost Fleet.',
+    ),
+    OrvCanonItem(
+      id: 'sponsor_master_of_steel',
+      name: 'Master of Steel',
+      type: CanonItemType.sponsor,
+      grade: CanonGrade.narrative,
+      coinCost: 0,
+      description: 'Guardian of Steel. Grants Great Mountain Smash.',
+    ),
+    OrvCanonItem(
+      id: 'sponsor_persephone',
+      name: 'Queen of the Darkest Spring',
+      type: CanonItemType.sponsor,
+      grade: CanonGrade.myth,
+      coinCost: 0,
+      description: 'Queen of the Underworld.',
     ),
   ];
 }

@@ -29,9 +29,11 @@ class ChangelogScreen extends StatelessWidget {
       title: "The Plagiarist's Page - 7",
       isLatest: true,
       features: [
-        'ORV Canon Expansion: Added canon Constellation Modifiers, Incarnation Attributes, Fables, and Great Fables.',
-        'Separate Great Fables: Split Fables and Great Fables into independent categories with separate equipping and rank-scaled pricing.',
-        'Scenario Reward Alignment: Updated Main, Sub, and Hidden Scenario rewards and unlock links to match canon items.',
+        'Star Stream Attribute Window: 1-to-1 ASCII-framed Attribute Window with Exclusive Attributes, Exclusive Skills, Skills, Stigmas, Sponsors, Fables, Great Fables, and dynamic Overall Evaluation.',
+        'ORV Canon Expansion & Sponsors: Added canon Modifiers, Attributes, Skills, Stigmas, Fables, and Great Fables; Modifiers are equippable only when Independent (no Sponsor).',
+        '80% Price Reduction & Coin Refund: Reduced all shop prices by 80% and automatically refunded past purchases into coins.',
+        'Archives & Notes Tab: Separated Archives & Notes into its own navbar tab without book status tags or search bar.',
+        'First-Time Onboarding: Added 4-step setup for permissions, new/existing user backup migration, starting kit selection, and app tour.',
       ],
       fixes: [
         'Renamed "Fables & Giant Stories" to "Fables" and added a dedicated "Great Fables" manager.',

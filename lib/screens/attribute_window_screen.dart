@@ -1494,6 +1494,10 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
           ),
           const SizedBox(height: 14),
 
+          // ASCII Star Stream Attribute Window
+          _buildAsciiStarStreamWindow(state),
+          const SizedBox(height: 14),
+
           // Acquired Fables Collapsible Card
           _buildCollapsibleOwnedSection(
             title: 'ACQUIRED FABLES',
@@ -1757,6 +1761,145 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
           style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: EpilogueTheme.textPrimary),
         ),
       ],
+    );
+  }
+
+  Widget _buildAsciiStarStreamWindow(OrvState state) {
+    final lv = _orvService.getSkillOrStigmaLevel();
+    final sponsorOrMod = state.sponsor.isNotEmpty
+        ? 'Sponsor: ${state.sponsor}'
+        : (state.constellationModifier.isNotEmpty ? 'Modifier: ${state.constellationModifier}' : 'Sponsor: None (Independent)');
+
+    final exAttrs = state.equippedExclusiveAttribute.isNotEmpty ? state.equippedExclusiveAttribute : 'None';
+    final attrs = state.equippedAttribute.isNotEmpty ? state.equippedAttribute : 'None';
+    final exSkills = state.equippedExclusiveSkills.isNotEmpty
+        ? state.equippedExclusiveSkills.map((s) => '$s (Lv.$lv)').join(', ')
+        : 'None';
+    final skills = state.equippedSkills.isNotEmpty
+        ? state.equippedSkills.map((s) => '$s (Lv.$lv)').join(', ')
+        : 'None';
+    final stigmas = state.equippedStigmas.isNotEmpty
+        ? state.equippedStigmas.map((s) => '$s (Lv.$lv)').join(', ')
+        : 'None';
+    final fable = state.equippedFable.isNotEmpty ? state.equippedFable : 'None';
+    final greatFable = state.equippedGreatFable.isNotEmpty ? state.equippedGreatFable : 'None';
+    final evalText = _orvService.generateOverallEvaluation(state);
+
+    final asciiText = '''
+╔══════════════════════════════════════╗
+║      [ STAR STREAM ATTRIBUTE WINDOW ]║
+╠══════════════════════════════════════╣
+║ <Personal Information>               ║
+║ Name: ${state.incarnationName}
+║ $sponsorOrMod
+║ Coins: ${state.coins}
+╠══════════════════════════════════════╣
+║ <Exclusive Attributes>               ║
+║ [$exAttrs]
+║ <Attributes>                         ║
+║ [$attrs]
+║ <Exclusive Skills>                   ║
+║ [$exSkills]
+║ <Skills>                             ║
+║ [$skills]
+║ <Stigmas>                            ║
+║ [$stigmas]
+║ <Fables>                             ║
+║ [$fable]
+║ <Great Fables>                       ║
+║ [$greatFable]
+╠══════════════════════════════════════╣
+║ <Overall Evaluation>                 ║
+║ $evalText
+╚══════════════════════════════════════╝''';
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: const Color(0xFF0A0F1A),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: EpilogueTheme.scenarioBlue.withValues(alpha: 0.6)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            asciiText,
+            style: const TextStyle(
+              fontFamily: 'monospace',
+              fontSize: 11.5,
+              color: Color(0xFFB8E2FF),
+              height: 1.35,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              ActionChip(
+                label: Text(state.sponsor.isNotEmpty ? 'Sponsor: ${state.sponsor}' : 'Choose Sponsor', style: const TextStyle(fontSize: 11)),
+                onPressed: () => _showSponsorSelectorSheet(state),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showSponsorSelectorSheet(OrvState state) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: EpilogueTheme.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (context) {
+        final sponsors = [
+          const OrvCanonItem(
+            id: 'independent',
+            name: 'Independent (No Sponsor)',
+            type: CanonItemType.sponsor,
+            grade: CanonGrade.general,
+            coinCost: 0,
+            description: 'Leave your Sponsor to equip Constellation Modifiers freely.',
+          ),
+          ...OrvService.allSponsorsWithTiers,
+          ...OrvService.allModifiersWithTiers,
+        ];
+        return DraggableScrollableSheet(
+          initialChildSize: 0.7,
+          maxChildSize: 0.9,
+          minChildSize: 0.45,
+          expand: false,
+          builder: (context, scrollController) {
+            return ListView.builder(
+              controller: scrollController,
+              padding: const EdgeInsets.all(16),
+              itemCount: sponsors.length,
+              itemBuilder: (context, index) {
+                final item = sponsors[index];
+                final isIndependent = item.id == 'independent';
+                final targetName = isIndependent ? '' : item.name;
+                final isSelected = state.sponsor == targetName;
+                return ListTile(
+                  leading: Icon(isSelected ? Icons.check_circle : Icons.auto_awesome, color: isSelected ? EpilogueTheme.starGold : Colors.white54),
+                  title: Text(item.name, style: const TextStyle(color: Colors.white, fontSize: 14)),
+                  subtitle: item.description != null ? Text(item.description!, style: const TextStyle(color: Colors.white54, fontSize: 11)) : null,
+                  onTap: () async {
+                    await _orvService.setSponsor(targetName);
+                    if (context.mounted) Navigator.pop(context);
+                    setState(() {});
+                  },
+                );
+              },
+            );
+          },
+        );
+      },
     );
   }
 }

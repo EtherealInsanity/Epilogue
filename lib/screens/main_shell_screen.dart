@@ -10,7 +10,10 @@ import '../theme/epilogue_theme.dart';
 import 'attribute_window_screen.dart';
 import 'library_screen.dart';
 import 'modern_reader_screen.dart';
+import 'archives_screen.dart';
+import 'onboarding_screen.dart';
 import 'scenario_screen.dart';
+import '../services/orv_service.dart';
 
 class MainShellScreen extends StatefulWidget {
   final StorageService storageService;
@@ -32,6 +35,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
   void initState() {
     super.initState();
     _config = widget.storageService.loadConfig();
+    OrvService(widget.storageService).runV008CoinRefundMigration();
     WidgetsBinding.instance.addPostFrameCallback((_) => _checkForUpdates());
   }
 
@@ -283,6 +287,12 @@ class _MainShellScreenState extends State<MainShellScreen> {
   @override
   Widget build(BuildContext context) {
     final orvState = widget.storageService.loadOrvState();
+    if (!orvState.hasCompletedOnboarding) {
+      return OnboardingScreen(
+        storageService: widget.storageService,
+        onCompleted: () => setState(() {}),
+      );
+    }
     final books = widget.storageService.loadBooks();
     final hasRecentBook = books.any((b) => b.lastReadAt != null) || books.isNotEmpty;
 
@@ -293,6 +303,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
         onSettingsChanged: () => setState(() => _config = widget.storageService.loadConfig()),
       ),
       ScenarioScreen(storageService: widget.storageService),
+      ArchivesScreen(storageService: widget.storageService),
     ];
 
     final safeIndex = _currentIndex.clamp(0, screens.length - 1);

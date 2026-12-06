@@ -45,6 +45,12 @@ class OrvService {
   static List<String> get allCanonAttributes =>
       allAttributesWithTiers.map((a) => a.name).toList();
 
+  static const List<OrvCanonItem> allExclusiveAttributesWithTiers = OrvCanonData.exclusiveAttributes;
+  static const List<OrvCanonItem> allSkillsWithTiers = OrvCanonData.skills;
+  static const List<OrvCanonItem> allExclusiveSkillsWithTiers = OrvCanonData.exclusiveSkills;
+  static const List<OrvCanonItem> allStigmasWithTiers = OrvCanonData.stigmas;
+  static const List<OrvCanonItem> allSponsorsWithTiers = OrvCanonData.sponsors;
+
   // ==========================================
   // SCENARIO EVALUATION & CLAIMING
   // ==========================================
@@ -162,10 +168,21 @@ class OrvService {
 
   Future<bool> equipModifier(String modifier) async {
     final state = storageService.loadOrvState();
+    // Can only equip a Constellation Modifier if the user has NO Sponsor
+    if (state.sponsor.isNotEmpty) return false;
     if (!state.unlockedModifiers.contains(modifier)) return false;
     final updated = state.copyWith(constellationModifier: modifier);
     await storageService.saveOrvState(updated);
     return true;
+  }
+
+  Future<void> setSponsor(String sponsor) async {
+    final state = storageService.loadOrvState();
+    final updated = state.copyWith(
+      sponsor: sponsor,
+      constellationModifier: sponsor.isNotEmpty ? '' : state.constellationModifier,
+    );
+    await storageService.saveOrvState(updated);
   }
 
   Future<void> setIncarnationName(String name) async {
@@ -368,5 +385,195 @@ class OrvService {
     final updated = state.copyWith(coins: state.coins - amount);
     await storageService.saveOrvState(updated);
     return true;
+  }
+
+  // ==========================================
+  // EXCLUSIVE ATTRIBUTES, SKILLS, STIGMAS
+  // ==========================================
+
+  Future<bool> equipExclusiveAttribute(String attr) async {
+    final state = storageService.loadOrvState();
+    if (!state.unlockedExclusiveAttributes.contains(attr)) return false;
+    await storageService.saveOrvState(state.copyWith(equippedExclusiveAttribute: attr));
+    return true;
+  }
+
+  Future<bool> unlockExclusiveAttributeWithCoins(String attr) async {
+    final item = allExclusiveAttributesWithTiers.firstWhere(
+      (a) => a.name == attr,
+      orElse: () => OrvCanonItem(id: attr, name: attr, type: CanonItemType.exclusiveAttribute, grade: CanonGrade.narrative, coinCost: 3000),
+    );
+    if (!item.isPurchasable || item.grade == CanonGrade.transcendent) return false;
+    final state = storageService.loadOrvState();
+    if (state.coins < item.coinCost || state.unlockedExclusiveAttributes.contains(attr)) return false;
+    final updated = List<String>.from(state.unlockedExclusiveAttributes)..add(attr);
+    await storageService.saveOrvState(state.copyWith(coins: state.coins - item.coinCost, unlockedExclusiveAttributes: updated));
+    return true;
+  }
+
+  Future<bool> toggleEquipSkill(String skill) async {
+    final state = storageService.loadOrvState();
+    if (!state.unlockedSkills.contains(skill)) return false;
+    final equipped = List<String>.from(state.equippedSkills);
+    if (equipped.contains(skill)) {
+      equipped.remove(skill);
+    } else {
+      equipped.add(skill);
+    }
+    await storageService.saveOrvState(state.copyWith(equippedSkills: equipped));
+    return true;
+  }
+
+  Future<bool> unlockSkillWithCoins(String skill) async {
+    final item = allSkillsWithTiers.firstWhere(
+      (s) => s.name == skill,
+      orElse: () => OrvCanonItem(id: skill, name: skill, type: CanonItemType.skill, grade: CanonGrade.general, coinCost: 400),
+    );
+    if (!item.isPurchasable || item.grade == CanonGrade.transcendent) return false;
+    final state = storageService.loadOrvState();
+    if (state.coins < item.coinCost || state.unlockedSkills.contains(skill)) return false;
+    final updated = List<String>.from(state.unlockedSkills)..add(skill);
+    await storageService.saveOrvState(state.copyWith(coins: state.coins - item.coinCost, unlockedSkills: updated));
+    return true;
+  }
+
+  Future<bool> toggleEquipExclusiveSkill(String skill) async {
+    final state = storageService.loadOrvState();
+    if (!state.unlockedExclusiveSkills.contains(skill)) return false;
+    final equipped = List<String>.from(state.equippedExclusiveSkills);
+    if (equipped.contains(skill)) {
+      equipped.remove(skill);
+    } else {
+      equipped.add(skill);
+    }
+    await storageService.saveOrvState(state.copyWith(equippedExclusiveSkills: equipped));
+    return true;
+  }
+
+  Future<bool> unlockExclusiveSkillWithCoins(String skill) async {
+    final item = allExclusiveSkillsWithTiers.firstWhere(
+      (s) => s.name == skill,
+      orElse: () => OrvCanonItem(id: skill, name: skill, type: CanonItemType.exclusiveSkill, grade: CanonGrade.narrative, coinCost: 3000),
+    );
+    if (!item.isPurchasable || item.grade == CanonGrade.transcendent) return false;
+    final state = storageService.loadOrvState();
+    if (state.coins < item.coinCost || state.unlockedExclusiveSkills.contains(skill)) return false;
+    final updated = List<String>.from(state.unlockedExclusiveSkills)..add(skill);
+    await storageService.saveOrvState(state.copyWith(coins: state.coins - item.coinCost, unlockedExclusiveSkills: updated));
+    return true;
+  }
+
+  Future<bool> toggleEquipStigma(String stigma) async {
+    final state = storageService.loadOrvState();
+    if (!state.unlockedStigmas.contains(stigma)) return false;
+    final equipped = List<String>.from(state.equippedStigmas);
+    if (equipped.contains(stigma)) {
+      equipped.remove(stigma);
+    } else {
+      equipped.add(stigma);
+    }
+    await storageService.saveOrvState(state.copyWith(equippedStigmas: equipped));
+    return true;
+  }
+
+  Future<bool> unlockStigmaWithCoins(String stigma) async {
+    final item = allStigmasWithTiers.firstWhere(
+      (s) => s.name == stigma,
+      orElse: () => OrvCanonItem(id: stigma, name: stigma, type: CanonItemType.stigma, grade: CanonGrade.narrative, coinCost: 3000),
+    );
+    if (!item.isPurchasable || item.grade == CanonGrade.transcendent) return false;
+    final state = storageService.loadOrvState();
+    if (state.coins < item.coinCost || state.unlockedStigmas.contains(stigma)) return false;
+    final updated = List<String>.from(state.unlockedStigmas)..add(stigma);
+    await storageService.saveOrvState(state.copyWith(coins: state.coins - item.coinCost, unlockedStigmas: updated));
+    return true;
+  }
+
+  /// Scales Skill/Stigma level (Lv. 1–10) automatically with total reading progress.
+  int getSkillOrStigmaLevel() {
+    final state = storageService.loadOrvState();
+    final totalWords = storageService.getTotalLibraryWordsRead() + state.manualPastWords;
+    if (totalWords >= 2000000) return 10;
+    if (totalWords >= 1000000) return 9;
+    if (totalWords >= 600000) return 8;
+    if (totalWords >= 350000) return 7;
+    if (totalWords >= 200000) return 6;
+    if (totalWords >= 100000) return 5;
+    if (totalWords >= 50000) return 4;
+    if (totalWords >= 20000) return 3;
+    if (totalWords >= 5000) return 2;
+    return 1;
+  }
+
+  /// Generates a unique Star Stream Overall Evaluation from the user's chosen build and reading stats.
+  String generateOverallEvaluation(OrvState state) {
+    final totalWords = storageService.getTotalLibraryWordsRead() + state.manualPastWords;
+    final scenariosCleared = state.completedScenarioIds.length;
+    final hasSponsor = state.sponsor.isNotEmpty;
+    final backing = hasSponsor
+        ? 'backed by the constellation [${state.sponsor}]'
+        : (state.constellationModifier.isNotEmpty
+            ? 'walking independently as [${state.constellationModifier}]'
+            : 'an unaligned incarnation without a Sponsor');
+
+    final attr = state.equippedExclusiveAttribute.isNotEmpty
+        ? state.equippedExclusiveAttribute
+        : (state.equippedAttribute.isNotEmpty ? state.equippedAttribute : 'Unawakened Potential');
+
+    final fableCount = state.acquiredFables.length + state.acquiredGreatFables.length;
+    final skillCount = state.equippedSkills.length + state.equippedExclusiveSkills.length + state.equippedStigmas.length;
+
+    String tierRemark;
+    if (state.equippedGreatFable.isNotEmpty && scenariosCleared >= 15) {
+      tierRemark = 'A transcendent narrative force capable of shaking the Star Stream.';
+    } else if (fableCount >= 5 || totalWords >= 250000) {
+      tierRemark = 'A seasoned story-forger whose probability resonates across the scenarios.';
+    } else if (skillCount >= 2 || scenariosCleared >= 3) {
+      tierRemark = 'A promising incarnation steadily carving a path through the early scenarios.';
+    } else {
+      tierRemark = 'A newly awakened reader standing at the threshold of the Star Stream.';
+    }
+
+    return '${state.incarnationName} is $backing, embodying [$attr]. '
+        'With $skillCount active skills/stigmas and $fableCount recorded fables across $scenariosCleared cleared scenarios, '
+        '$tierRemark';
+  }
+
+  /// One-time migration: refunds all previously unlocked items back into coins so users can repurchase under the 80% reduced pricing.
+  Future<void> runV008CoinRefundMigration() async {
+    final state = storageService.loadOrvState();
+    if (state.hasMigratedV008Refund) return;
+
+    int refund = 0;
+    for (final name in state.unlockedModifiers) {
+      final item = allModifiersWithTiers.where((m) => m.name == name).firstOrNull;
+      if (item != null && item.isPurchasable) refund += item.coinCost * 5;
+    }
+    for (final name in state.unlockedAttributes) {
+      final item = allAttributesWithTiers.where((a) => a.name == name).firstOrNull;
+      if (item != null && item.isPurchasable) refund += item.coinCost * 5;
+    }
+    for (final name in state.acquiredFables) {
+      final item = allFablesWithTiers.where((f) => f.name == name).firstOrNull;
+      if (item != null && item.isPurchasable) refund += item.coinCost * 5;
+    }
+    for (final name in state.acquiredGreatFables) {
+      final item = allGreatFablesWithTiers.where((gf) => gf.name == name).firstOrNull;
+      if (item != null && item.isPurchasable) refund += item.coinCost * 5;
+    }
+
+    final updated = state.copyWith(
+      coins: state.coins + refund,
+      unlockedModifiers: const [],
+      constellationModifier: '',
+      unlockedAttributes: const [],
+      equippedAttribute: '',
+      acquiredFables: const [],
+      equippedFable: '',
+      acquiredGreatFables: const [],
+      equippedGreatFable: '',
+      hasMigratedV008Refund: true,
+    );
+    await storageService.saveOrvState(updated);
   }
 }

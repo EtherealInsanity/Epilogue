@@ -37,9 +37,14 @@ extension CanonGradeExtension on CanonGrade {
 
 enum CanonItemType {
   modifier,
+  sponsor,
+  attribute,
+  exclusiveAttribute,
+  skill,
+  exclusiveSkill,
+  stigma,
   fable,
   greatFable,
-  attribute,
 }
 
 class OrvCanonItem {
@@ -51,6 +56,7 @@ class OrvCanonItem {
   final bool isPurchasable;
   final String? unlockScenarioId;
   final String? description;
+  final String? sponsorId;
 
   const OrvCanonItem({
     required this.id,
@@ -61,6 +67,7 @@ class OrvCanonItem {
     this.isPurchasable = true,
     this.unlockScenarioId,
     this.description,
+    this.sponsorId,
   });
 
   Map<String, dynamic> toMap() {
