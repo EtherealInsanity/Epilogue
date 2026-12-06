@@ -70,7 +70,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
           children: [
             Icon(Icons.badge, color: EpilogueTheme.cyanAccent),
             const SizedBox(width: 10),
-            const Text('Set Incarnation Name'),
+            Text('Set Incarnation Name'),
           ],
         ),
         content: Column(
@@ -85,7 +85,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
             TextField(
               controller: ctrl,
               autofocus: true,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 labelText: 'Incarnation Name',
                 hintText: 'e.g. Kim Dokja, Dusk, Yoo Joonghyuk',
               ),
@@ -95,7 +95,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('CANCEL'),
+            child: Text('CANCEL'),
           ),
           FilledButton(
             onPressed: () async {
@@ -106,7 +106,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
               }
               if (ctx.mounted) Navigator.pop(ctx);
             },
-            child: const Text('SAVE'),
+            child: Text('SAVE'),
           ),
         ],
       ),
@@ -166,12 +166,12 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('CANCEL'),
+            child: Text('CANCEL'),
           ),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: EpilogueTheme.starGold),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('RESTORE (🪙 10K)', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+            child: Text('RESTORE (🪙 10K)', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -185,7 +185,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: const Text('[The constellation \'Demon-like Judge of Fire\' rejoices at your dedication. Your reading streak has been restored!]'),
+              content: Text('[The constellation \'Demon-like Judge of Fire\' rejoices at your dedication. Your reading streak has been restored!]'),
               backgroundColor: EpilogueTheme.accent,
             ),
           );
@@ -299,7 +299,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                   'Upload from Device Storage',
                   style: TextStyle(fontWeight: FontWeight.bold, color: EpilogueTheme.textPrimary),
                 ),
-                subtitle: const Text('Pick any PNG, JPG, or WEBP image'),
+                subtitle: Text('Pick any PNG, JPG, or WEBP image'),
                 onTap: () {
                   Navigator.pop(ctx);
                   _pickCustomAvatar();
@@ -567,8 +567,8 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                                                     }
                                                   }
                                                 : null,
-                                            icon: const Icon(Icons.lock_open, size: 14),
-                                            label: Text('${item.coinCost} 🪙', style: const TextStyle(fontSize: 11)),
+                                            icon: Icon(Icons.lock_open, size: 14),
+                                            label: Text('${item.coinCost} 🪙', style: TextStyle(fontSize: 11)),
                                           ),
                           );
                         },
@@ -735,8 +735,8 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                                                     }
                                                   }
                                                 : null,
-                                            icon: const Icon(Icons.lock_open, size: 14),
-                                            label: Text('${item.coinCost} 🪙', style: const TextStyle(fontSize: 11)),
+                                            icon: Icon(Icons.lock_open, size: 14),
+                                            label: Text('${item.coinCost} 🪙', style: TextStyle(fontSize: 11)),
                                           ),
                           );
                         },
@@ -769,7 +769,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
               minChildSize: 0.5,
               expand: false,
               builder: (context, scrollController) {
-                final liveState = _storageService.loadOrvState();
+                final liveState = widget.storageService.loadOrvState();
                 return Column(
                   children: [
                     const SizedBox(height: 12),
@@ -786,7 +786,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                       padding: const EdgeInsets.symmetric(horizontal: 20),
                       child: Row(
                         children: [
-                          const Icon(Icons.workspace_premium, color: EpilogueTheme.starGold),
+                          Icon(Icons.workspace_premium, color: EpilogueTheme.starGold),
                           const SizedBox(width: 10),
                           const Expanded(
                             child: Text(
@@ -800,7 +800,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                           ),
                           Text(
                             '${liveState.coins} 🪙',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.bold,
                               color: EpilogueTheme.starGold,
@@ -809,8 +809,8 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                         ],
                       ),
                     ),
-                    const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 6),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
                       child: Text(
                         'Equip your active Great Fable or unlock Giant Stories from the Star Stream.',
                         style: TextStyle(color: EpilogueTheme.textMuted, fontSize: 12),
@@ -883,10 +883,10 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                               ],
                             ),
                             subtitle: item.description != null
-                                ? Text(item.description!, style: const TextStyle(color: Colors.white54, fontSize: 11))
+                                ? Text(item.description!, style: TextStyle(color: Colors.white54, fontSize: 11))
                                 : null,
                             trailing: isEquipped
-                                ? const Text('EQUIPPED', style: TextStyle(color: EpilogueTheme.starGold, fontSize: 11, fontWeight: FontWeight.bold))
+                                ? Text('EQUIPPED', style: TextStyle(color: EpilogueTheme.starGold, fontSize: 11, fontWeight: FontWeight.bold))
                                 : isAcquired
                                     ? TextButton(
                                         onPressed: () async {
@@ -894,7 +894,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                                           setModalState(() {});
                                           setState(() {});
                                         },
-                                        child: const Text('EQUIP', style: TextStyle(color: EpilogueTheme.starGold)),
+                                        child: Text('EQUIP', style: TextStyle(color: EpilogueTheme.starGold)),
                                       )
                                     : isTranscendent
                                         ? const Tooltip(
@@ -917,8 +917,8 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                                                     }
                                                   }
                                                 : null,
-                                            icon: const Icon(Icons.lock_open, size: 13),
-                                            label: Text('${item.coinCost} 🪙', style: const TextStyle(fontSize: 11)),
+                                            icon: Icon(Icons.lock_open, size: 13),
+                                            label: Text('${item.coinCost} 🪙', style: TextStyle(fontSize: 11)),
                                           ),
                           );
                         },
@@ -1085,8 +1085,8 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                                                     }
                                                   }
                                                 : null,
-                                            icon: const Icon(Icons.lock_open, size: 14),
-                                            label: Text('${item.coinCost} 🪙', style: const TextStyle(fontSize: 11)),
+                                            icon: Icon(Icons.lock_open, size: 14),
+                                            label: Text('${item.coinCost} 🪙', style: TextStyle(fontSize: 11)),
                                           ),
                           );
                         },
@@ -1158,7 +1158,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
     return Scaffold(
       backgroundColor: EpilogueTheme.background,
       appBar: AppBar(
-        title: const Text('Attribute Window'),
+        title: Text('Attribute Window'),
       ),
       body: ListView(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -1188,7 +1188,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                               color: EpilogueTheme.accent,
                               shape: BoxShape.circle,
                             ),
-                            child: const Icon(Icons.camera_alt, size: 12, color: Colors.white),
+                            child: Icon(Icons.camera_alt, size: 12, color: Colors.white),
                           ),
                         ),
                       ],
@@ -1224,7 +1224,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                                 minimumSize: const Size(40, 24),
                                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                               ),
-                              child: const Text('Avatar', style: TextStyle(fontSize: 11)),
+                              child: Text('Avatar', style: TextStyle(fontSize: 11)),
                             ),
                           ],
                         ),
@@ -1333,7 +1333,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                 FilledButton(
                   onPressed: _openRetrocognition,
                   style: FilledButton.styleFrom(backgroundColor: EpilogueTheme.starGold),
-                  child: const Text('LAUNCH', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 11)),
+                  child: Text('LAUNCH', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 11)),
                 ),
               ],
             ),
@@ -1369,8 +1369,8 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                           if (widget.storageService.isStreakBroken()) ...[
                             FilledButton.icon(
                               onPressed: () => _restoreStreak(state),
-                              icon: const Icon(Icons.restore, size: 13, color: Colors.black),
-                              label: const Text('RESTORE (🪙 10K)', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: Colors.black)),
+                              icon: Icon(Icons.restore, size: 13, color: Colors.black),
+                              label: Text('RESTORE (🪙 10K)', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: Colors.black)),
                               style: FilledButton.styleFrom(
                                 backgroundColor: EpilogueTheme.starGold,
                                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -1381,8 +1381,8 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                           ],
                           TextButton.icon(
                             onPressed: _openManualImportDialog,
-                            icon: const Icon(Icons.edit, size: 14),
-                            label: const Text('MANUAL IMPORT', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
+                            icon: Icon(Icons.edit, size: 14),
+                            label: Text('MANUAL IMPORT', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
                           ),
                         ],
                       ),
@@ -1640,8 +1640,8 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                 ),
                 TextButton.icon(
                   onPressed: onOpenStore,
-                  icon: const Icon(Icons.storefront, size: 14),
-                  label: const Text('ALL & STORE', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
+                  icon: Icon(Icons.storefront, size: 14),
+                  label: Text('ALL & STORE', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
                 ),
               ],
             ),
@@ -1668,14 +1668,14 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                   child: TextField(
                     controller: searchController,
                     onChanged: onSearchChanged,
-                    style: const TextStyle(fontSize: 12),
+                    style: TextStyle(fontSize: 12),
                     decoration: InputDecoration(
                       hintText: searchHint,
                       hintStyle: TextStyle(fontSize: 12, color: EpilogueTheme.textMuted),
                       prefixIcon: Icon(Icons.search, size: 16, color: EpilogueTheme.textSecondary),
                       suffixIcon: searchQuery.isNotEmpty
                           ? IconButton(
-                              icon: const Icon(Icons.clear, size: 14),
+                              icon: Icon(Icons.clear, size: 14),
                               padding: EdgeInsets.zero,
                               onPressed: () {
                                 searchController.clear();
@@ -1819,14 +1819,14 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
       decoration: BoxDecoration(
         color: const Color(0xFF0A0F1A),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: EpilogueTheme.scenarioBlue.withValues(alpha: 0.6)),
+        border: Border.all(color: EpilogueTheme.cyanAccent.withValues(alpha: 0.6)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             asciiText,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: 'monospace',
               fontSize: 11.5,
               color: Color(0xFFB8E2FF),
@@ -1839,7 +1839,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
             runSpacing: 8,
             children: [
               ActionChip(
-                label: Text(state.sponsor.isNotEmpty ? 'Sponsor: ${state.sponsor}' : 'Choose Sponsor', style: const TextStyle(fontSize: 11)),
+                label: Text(state.sponsor.isNotEmpty ? 'Sponsor: ${state.sponsor}' : 'Choose Sponsor', style: TextStyle(fontSize: 11)),
                 onPressed: () => _showSponsorSelectorSheet(state),
               ),
             ],
@@ -1887,8 +1887,8 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                 final isSelected = state.sponsor == targetName;
                 return ListTile(
                   leading: Icon(isSelected ? Icons.check_circle : Icons.auto_awesome, color: isSelected ? EpilogueTheme.starGold : Colors.white54),
-                  title: Text(item.name, style: const TextStyle(color: Colors.white, fontSize: 14)),
-                  subtitle: item.description != null ? Text(item.description!, style: const TextStyle(color: Colors.white54, fontSize: 11)) : null,
+                  title: Text(item.name, style: TextStyle(color: Colors.white, fontSize: 14)),
+                  subtitle: item.description != null ? Text(item.description!, style: TextStyle(color: Colors.white54, fontSize: 11)) : null,
                   onTap: () async {
                     await _orvService.setSponsor(targetName);
                     if (context.mounted) Navigator.pop(context);

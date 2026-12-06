@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../config/reader_config.dart';
 import '../models/orv_state.dart';
+import '../services/epub_parser_service.dart';
 import '../services/storage_service.dart';
 import '../services/update_checker_service.dart';
 import '../services/url_launcher_service.dart';
@@ -267,15 +268,23 @@ class _MainShellScreenState extends State<MainShellScreen> {
     }
   }
 
-  void _openContinueReading() {
+  Future<void> _openContinueReading() async {
     final books = widget.storageService.loadBooks();
     if (books.isEmpty) return;
-    books.sort((a, b) => (b.lastReadAt ?? DateTime(1970)).compareTo(a.lastReadAt ?? DateTime(1970)));
-    final recent = books.firstWhere((b) => b.lastReadAt != null, orElse: () => books.first);
+    books.sort((a, b) => (b.lastReadTimestamp ?? 0).compareTo(a.lastReadTimestamp ?? 0));
+    final recent = books.firstWhere((b) => b.lastReadTimestamp != null, orElse: () => books.first);
+    final chapters = await EpubParserService.loadInitialChapterWindow(
+      recent.filePath,
+      initialChapterIndex: recent.lastReadChapterIndex,
+    );
+    if (!mounted || chapters.isEmpty) return;
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => ModernReaderScreen(
           book: recent,
+          chapters: chapters,
+          initialChapterIndex: recent.lastReadChapterIndex,
+          config: widget.storageService.loadConfig(),
           storageService: widget.storageService,
         ),
       ),
@@ -294,7 +303,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
       );
     }
     final books = widget.storageService.loadBooks();
-    final hasRecentBook = books.any((b) => b.lastReadAt != null) || books.isNotEmpty;
+    final hasRecentBook = books.any((b) => b.lastReadTimestamp != null) || books.isNotEmpty;
 
     final screens = <Widget>[
       LibraryScreen(

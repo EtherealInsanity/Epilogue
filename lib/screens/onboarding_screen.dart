@@ -99,16 +99,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
               child: Row(
                 children: [
-                  const Icon(Icons.auto_awesome, color: EpilogueTheme.starGold),
+                  Icon(Icons.auto_awesome, color: EpilogueTheme.starGold),
                   const SizedBox(width: 10),
-                  const Text(
+                  Text(
                     'STAR STREAM SETUP',
                     style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, letterSpacing: 1.2),
                   ),
                   const Spacer(),
                   Text(
                     'Step ${_currentPage + 1} / 4',
-                    style: const TextStyle(color: EpilogueTheme.textMuted, fontSize: 12),
+                    style: TextStyle(color: EpilogueTheme.textMuted, fontSize: 12),
                   ),
                 ],
               ),
@@ -136,7 +136,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         duration: const Duration(milliseconds: 250),
                         curve: Curves.easeOut,
                       ),
-                      child: const Text('Back', style: TextStyle(color: EpilogueTheme.textMuted)),
+                      child: Text('Back', style: TextStyle(color: EpilogueTheme.textMuted)),
                     ),
                   const Spacer(),
                   ElevatedButton(
@@ -163,9 +163,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('1. Grant Permissions', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
+          Text('1. Grant Permissions', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
           const SizedBox(height: 12),
-          const Text(
+          Text(
             'Epilogue needs storage access to scan your EPUB library, save reading progress, and import/export backups.',
             style: TextStyle(color: EpilogueTheme.textSecondary, fontSize: 14),
           ),
@@ -190,22 +190,22 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('2. New or Existing User?', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
+          Text('2. New or Existing User?', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
           const SizedBox(height: 12),
           RadioListTile<bool>(
             value: false,
             groupValue: _isExistingUser,
             activeColor: EpilogueTheme.starGold,
-            title: const Text('I am a New User', style: TextStyle(color: Colors.white)),
-            subtitle: const Text('Guide me through setting up my Incarnation and Library.', style: TextStyle(color: EpilogueTheme.textMuted, fontSize: 12)),
+            title: Text('I am a New User', style: TextStyle(color: Colors.white)),
+            subtitle: Text('Guide me through setting up my Incarnation and Library.', style: TextStyle(color: EpilogueTheme.textMuted, fontSize: 12)),
             onChanged: (v) => setState(() => _isExistingUser = v ?? false),
           ),
           RadioListTile<bool>(
             value: true,
             groupValue: _isExistingUser,
             activeColor: EpilogueTheme.starGold,
-            title: const Text('I am an Existing User (Migrate / Backup)', style: TextStyle(color: Colors.white)),
-            subtitle: const Text('Follow the steps below so all your books and progress are backed up.', style: TextStyle(color: EpilogueTheme.textMuted, fontSize: 12)),
+            title: Text('I am an Existing User (Migrate / Backup)', style: TextStyle(color: Colors.white)),
+            subtitle: Text('Follow the steps below so all your books and progress are backed up.', style: TextStyle(color: EpilogueTheme.textMuted, fontSize: 12)),
             onChanged: (v) => setState(() => _isExistingUser = v ?? true),
           ),
           if (_isExistingUser) ...[
@@ -217,7 +217,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: EpilogueTheme.starGold.withValues(alpha: 0.4)),
               ),
-              child: const Column(
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text('Backup & Migration Steps:', style: TextStyle(color: EpilogueTheme.starGold, fontWeight: FontWeight.bold)),
@@ -240,12 +240,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('3. Starting Incarnation Setup', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
+          Text('3. Starting Incarnation Setup', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
           const SizedBox(height: 12),
           TextField(
             controller: _nameController,
-            style: const TextStyle(color: Colors.white),
-            decoration: const InputDecoration(
+            style: TextStyle(color: Colors.white),
+            decoration: InputDecoration(
               labelText: 'Incarnation Name',
               labelStyle: TextStyle(color: EpilogueTheme.textMuted),
               enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: Colors.white24)),
@@ -253,11 +253,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
           ),
           const SizedBox(height: 16),
-          const Text('Starting Sponsor (or Independent)', style: TextStyle(color: EpilogueTheme.starGold, fontWeight: FontWeight.bold)),
+          Text('Starting Sponsor (or Independent)', style: TextStyle(color: EpilogueTheme.starGold, fontWeight: FontWeight.bold)),
           DropdownButtonFormField<String>(
             value: _selectedSponsor,
             dropdownColor: EpilogueTheme.surface,
-            style: const TextStyle(color: Colors.white),
+            style: TextStyle(color: Colors.white),
             items: [
               const DropdownMenuItem(value: '', child: Text('Independent (No Sponsor — allows Modifiers)')),
               ...OrvService.allSponsorsWithTiers.map((s) => DropdownMenuItem(value: s.name, child: Text(s.name))),
@@ -265,11 +265,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             onChanged: (v) => setState(() => _selectedSponsor = v ?? ''),
           ),
           const SizedBox(height: 16),
-          const Text('Starting Attribute', style: TextStyle(color: EpilogueTheme.starGold, fontWeight: FontWeight.bold)),
+          Text('Starting Attribute', style: TextStyle(color: EpilogueTheme.starGold, fontWeight: FontWeight.bold)),
           DropdownButtonFormField<String>(
             value: _selectedAttribute,
             dropdownColor: EpilogueTheme.surface,
-            style: const TextStyle(color: Colors.white),
+            style: TextStyle(color: Colors.white),
             items: const [
               DropdownMenuItem(value: 'Reader', child: Text('Reader')),
               DropdownMenuItem(value: 'Writer', child: Text('Writer')),
@@ -279,11 +279,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             onChanged: (v) => setState(() => _selectedAttribute = v ?? 'Reader'),
           ),
           const SizedBox(height: 16),
-          const Text('Starting Skill', style: TextStyle(color: EpilogueTheme.starGold, fontWeight: FontWeight.bold)),
+          Text('Starting Skill', style: TextStyle(color: EpilogueTheme.starGold, fontWeight: FontWeight.bold)),
           DropdownButtonFormField<String>(
             value: _selectedSkill,
             dropdownColor: EpilogueTheme.surface,
-            style: const TextStyle(color: Colors.white),
+            style: TextStyle(color: Colors.white),
             items: OrvService.allSkillsWithTiers
                 .take(5)
                 .map((s) => DropdownMenuItem(value: s.name, child: Text(s.name)))
@@ -296,7 +296,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Widget _buildTourStep() {
-    return const Padding(
+    return Padding(
       padding: EdgeInsets.all(24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

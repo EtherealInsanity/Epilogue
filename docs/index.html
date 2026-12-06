@@ -3,97 +3,172 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Epilogue (독자의 에필로그)</title>
-  <meta name="description" content="An open-source, distraction-free EPUB & web novel reader and authoring studio for Android, Linux, and Windows.">
+  <title>Epilogue (독자의 에필로그) — Distraction-Free EPUB Reader</title>
+  <meta name="description" content="An open-source, distraction-free EPUB & web novel reader and authoring studio for Android, Linux, and Windows. Zero ads, zero tracking.">
+  <meta property="og:title" content="Epilogue (독자의 에필로그) — Distraction-Free EPUB Reader">
+  <meta property="og:description" content="An open-source, distraction-free EPUB & web novel reader and authoring studio for Android, Linux, and Windows.">
+  <meta property="og:image" content="assets/images/orvlogo.png">
+  <meta property="og:type" content="website">
   <link rel="icon" type="image/png" href="assets/images/orvlogo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Merriweather:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="wrap">
-    <header class="top-bar">
-      <div class="brand">
-        <img src="assets/images/orvlogo.png" alt="Epilogue Logo" class="logo">
-        <span>EPILOGUE <small>(독자의 에필로그)</small></span>
-      </div>
-      <nav class="top-nav">
-        <a href="#features">features</a>
-        <a href="#themes">themes</a>
-        <a href="#download">download</a>
-        <button id="theme-toggle" type="button" aria-label="Toggle site theme">[light/dark]</button>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <img src="assets/images/orvlogo.png" alt="Epilogue Logo" class="brand-logo">
+        <div>
+          <span class="brand-title">Epilogue</span>
+          <span class="brand-sub">독자의 에필로그</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#themes">Themes</a>
+        <a href="#download">Download</a>
       </nav>
-    </header>
 
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle site theme" title="Toggle light/dark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <a href="https://discord.gg/dBSRDDrNUV" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Discord</a>
+        <a href="https://github.com/EtherealInsanity/Epilogue" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
     <section class="hero">
-      <pre class="ascii-banner" aria-hidden="true">
-+--------------------------------------------------+
-|  EPILOGUE :: DISTRACTION-FREE EPUB SANCTUARY     |
-|  Android · Linux · Windows · MIT Open Source     |
-+--------------------------------------------------+</pre>
-      <p class="lead">
-        A fast, offline-first EPUB &amp; web novel reader built for 500+ chapter epics.
-        Zero ads, zero tracking, no login walls.
-      </p>
-      <p class="cta-row">
-        <a href="#download" class="link-btn">[ Download Latest ]</a>
-        <a href="https://github.com/EtherealInsanity/Epilogue" target="_blank" rel="noopener noreferrer">[ GitHub ]</a>
-        <a href="https://discord.gg/dBSRDDrNUV" target="_blank" rel="noopener noreferrer">[ Discord ]</a>
-      </p>
-    </section>
-
-    <section id="features" class="block">
-      <h2>// FEATURES</h2>
-      <ul class="ascii-list">
-        <li><strong>Reader:</strong> Continuous Scroll or Page-Turn, dynamic text budgeting, embedded EPUB CSS, pinch-to-zoom images, optional CRT scanline shader.</li>
-        <li><strong>Epilogue Studio:</strong> Optional EPUB 3.3 / 2 authoring suite with Visual, Markdown, and XHTML editing, templates, and 1-click auto-repair.</li>
-        <li><strong>Star Stream:</strong> Earn Coins, clear 150+ Scenarios, unlock 234 Constellation Modifiers &amp; 45 Fables, plus Retrocognition for existing EPUBs.</li>
-        <li><strong>Archives:</strong> Color-code passages with 5 constellation palettes, attach notes, and search highlights.</li>
-        <li><strong>Library &amp; Sync:</strong> 2:3 poster grid, custom shelves, WebDAV &amp; Google Drive backup, and in-app GitHub Releases updater.</li>
-      </ul>
-    </section>
-
-    <section id="themes" class="block">
-      <h2>// READING THEMES</h2>
-      <div class="theme-pills" role="tablist" aria-label="Reading theme preview">
-        <button class="pill active" data-reader-theme="paper" type="button">[Paper Light]</button>
-        <button class="pill" data-reader-theme="sepia" type="button">[Sepia Warm]</button>
-        <button class="pill" data-reader-theme="slate" type="button">[Slate Gray]</button>
-        <button class="pill" data-reader-theme="oled" type="button">[OLED Dark]</button>
-        <button class="pill" data-reader-theme="fourth-wall" type="button">[The Fourth Wall]</button>
-      </div>
-
-      <div id="reader-preview" class="reader-box" data-reader-theme="paper">
-        <div class="reader-meta">--- Chapter 1: Three Ways to Survive ---</div>
-        <p class="reader-text">
-          &ldquo;There are three ways to survive in a ruined world. I have forgotten a few of them now.
-          However, one thing is certain: you who are currently reading these words will survive.&rdquo;
+      <div class="container hero-inner">
+        <p class="eyebrow">Open Source · Android · Linux · Windows</p>
+        <h1>A quiet sanctuary for 500+ chapter epics.</h1>
+        <p class="hero-lead">
+          Epilogue is a fast, offline-first EPUB &amp; web novel reader and authoring studio.
+          Zero ads, zero trackers, and no login walls.
         </p>
-        <div class="reader-meta">--- Page 1 / 551 (18%) ---</div>
+        <div class="hero-cta">
+          <a href="#download" class="btn btn-primary">Download Latest</a>
+          <a href="https://github.com/EtherealInsanity/Epilogue" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View Source</a>
+        </div>
       </div>
     </section>
 
-    <section id="download" class="block">
-      <h2>// DOWNLOAD</h2>
-      <p>Pre-built binaries are published on <a href="https://github.com/EtherealInsanity/Epilogue/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>:</p>
-      <ul class="ascii-list">
-        <li><strong>Android:</strong> <code>arm64-v8a</code> (recommended), <code>universal</code>, <code>armeabi-v7a</code>, <code>x86_64</code> APKs.</li>
-        <li><strong>Linux (x86_64):</strong> Native GTK3 bundle (<code>.tar.gz</code> / <code>.zip</code>).</li>
-        <li><strong>Windows (x64):</strong> Native Win32 bundle (<code>.zip</code>).</li>
-      </ul>
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Built for long-form reading</h2>
+          <p>Everything you need to read, organize, and even author massive books without clutter.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <h3>Distraction-Free Reader</h3>
+            <p>Continuous Scroll or Page-Turn modes, dynamic viewport text budgeting, embedded EPUB CSS, pinch-to-zoom images, and an optional CRT scanline shader.</p>
+          </article>
+
+          <article class="card">
+            <h3>Epilogue Studio</h3>
+            <p>Optional built-in EPUB 3.3 / 2 authoring suite with Visual, Markdown, and XHTML editing, genre templates, drag-and-drop chapters, and 1-click auto-repair.</p>
+          </article>
+
+          <article class="card">
+            <h3>Star Stream Progression</h3>
+            <p>Earn Coins, clear 150+ Scenarios, and unlock 234 Constellation Modifiers &amp; 45 Fables as you read. Includes Retrocognition to back-credit existing EPUBs.</p>
+          </article>
+
+          <article class="card">
+            <h3>Quotes &amp; Archives</h3>
+            <p>Color-code passages with 5 constellation palettes, attach personal notes, and search your entire highlight history in the Archives.</p>
+          </article>
+
+          <article class="card">
+            <h3>Library &amp; Cloud Sync</h3>
+            <p>2:3 poster grid, custom shelves, an in-app file explorer, WebDAV &amp; Google Drive backup, and an in-app GitHub Releases updater.</p>
+          </article>
+
+          <article class="card">
+            <h3>100% Private &amp; Offline</h3>
+            <p>Your books and reading stats stay on your device. No telemetry, no accounts required, and MIT-licensed open source.</p>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <footer class="foot">
-      <span>Epilogue (독자의 에필로그) · MIT</span>
-      <span>
-        <a href="https://github.com/EtherealInsanity/Epilogue/releases" target="_blank" rel="noopener noreferrer">Releases</a> ·
-        <a href="https://github.com/EtherealInsanity/Epilogue/blob/main/PRIVACY_POLICY.md" target="_blank" rel="noopener noreferrer">Privacy</a> ·
-        <a href="https://discord.gg/dBSRDDrNUV" target="_blank" rel="noopener noreferrer">Discord</a> ·
-        <a href="https://github.com/EtherealInsanity/Epilogue" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </span>
-    </footer>
+    <section id="themes" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Five reading themes</h2>
+          <p>Click a theme below to preview how pages look inside Epilogue.</p>
+        </div>
+
+        <div class="theme-switcher" role="tablist" aria-label="Reading theme preview">
+          <button class="pill active" data-reader-theme="paper" type="button">Paper Light</button>
+          <button class="pill" data-reader-theme="sepia" type="button">Sepia Warm</button>
+          <button class="pill" data-reader-theme="slate" type="button">Slate Gray</button>
+          <button class="pill" data-reader-theme="oled" type="button">OLED Dark</button>
+          <button class="pill" data-reader-theme="fourth-wall" type="button">The Fourth Wall</button>
+        </div>
+
+        <div id="reader-preview" class="reader-preview" data-reader-theme="paper">
+          <div class="reader-meta">Chapter 1 · Three Ways to Survive</div>
+          <p class="reader-text">
+            &ldquo;There are three ways to survive in a ruined world. I have forgotten a few of them now.
+            However, one thing is certain: you who are currently reading these words will survive.&rdquo;
+          </p>
+          <div class="reader-footer">Page 1 of 551 · 18%</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Download Epilogue</h2>
+          <p>Pre-built binaries are published on GitHub Releases.</p>
+        </div>
+
+        <div class="download-grid">
+          <div class="card">
+            <h3>Android</h3>
+            <p><code>arm64-v8a</code> (recommended), <code>universal</code>, <code>armeabi-v7a</code>, and <code>x86_64</code> APKs.</p>
+            <a href="https://github.com/EtherealInsanity/Epilogue/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Get APK</a>
+          </div>
+
+          <div class="card">
+            <h3>Linux (x86_64)</h3>
+            <p>Native GTK3 bundle packaged as <code>.tar.gz</code> / <code>.zip</code>.</p>
+            <a href="https://github.com/EtherealInsanity/Epilogue/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Get Linux Build</a>
+          </div>
+
+          <div class="card">
+            <h3>Windows (x64)</h3>
+            <p>Native Win32 desktop bundle packaged as <code>.zip</code>.</p>
+            <a href="https://github.com/EtherealInsanity/Epilogue/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Get Windows Build</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Epilogue (독자의 에필로그) · MIT License</span>
+      <div class="footer-links">
+        <a href="https://github.com/EtherealInsanity/Epilogue/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/EtherealInsanity/Epilogue/blob/main/PRIVACY_POLICY.md" target="_blank" rel="noopener noreferrer">Privacy</a>
+        <a href="https://discord.gg/dBSRDDrNUV" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a href="https://github.com/EtherealInsanity/Epilogue" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
 
   <script src="app.js"></script>
 </body>

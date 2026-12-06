@@ -884,7 +884,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
             aspectRatio: 2 / 3,
             child: Container(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(14),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.09),
@@ -892,8 +892,6 @@ class _LibraryScreenState extends State<LibraryScreen> {
                     offset: const Offset(0, 4),
                   ),
                 ],
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(14),
                 border: Border.all(
                   color: Color.lerp(
                     Colors.white,
