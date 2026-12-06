@@ -289,6 +289,5 @@ jobs:
           name: Epilogue ${{ needs.bump-version.outputs.tag }}
           draft: false
           prerelease: false
-          body_path: RELEASE_NOTES.md
           generate_release_notes: true
           files: release-assets/*
