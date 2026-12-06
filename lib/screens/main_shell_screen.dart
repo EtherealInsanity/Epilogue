@@ -346,23 +346,12 @@ class _MainShellScreenState extends State<MainShellScreen> {
               Positioned(
                 top: MediaQuery.of(context).padding.top + 8,
                 right: 16,
-                child: ClipOval(
-                  child: BackdropFilter(
-                    filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
-                    child: Material(
-                      color: EpilogueTheme.surface.withValues(alpha: 0.78),
-                      shape: CircleBorder(
-                        side: BorderSide(color: EpilogueTheme.border.withValues(alpha: 0.7)),
-                      ),
-                      child: InkWell(
-                        onTap: _openStatusWindow,
-                        customBorder: const CircleBorder(),
-                        child: Padding(
-                          padding: const EdgeInsets.all(6),
-                          child: _buildAvatarIcon(orvState, true),
-                        ),
-                      ),
-                    ),
+                child: Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    onTap: _openStatusWindow,
+                    customBorder: const CircleBorder(),
+                    child: _buildAvatarIcon(orvState, true),
                   ),
                 ),
               ),
