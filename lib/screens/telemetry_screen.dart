@@ -33,14 +33,14 @@ class TelemetryScreen extends StatelessWidget {
       final d = now.subtract(Duration(days: 6 - i));
       final key = '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
       final rec = dailyRecords[key];
-      final mins = rec != null ? (rec.readingSeconds / 60).round() : 0;
+      final mins = rec != null ? (rec.totalSeconds / 60).round() : 0;
       const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
       return _DayBar(label: weekdays[d.weekday - 1], minutes: mins);
     });
     final maxMins = last7Days.fold<int>(1, (m, e) => e.minutes > m ? e.minutes : m);
 
     final sortedBooks = List.of(books)
-      ..sort((a, b) => b.readingSeconds.compareTo(a.readingSeconds));
+      ..sort((a, b) => b.totalSecondsSpentReading.compareTo(a.totalSecondsSpentReading));
 
     return Scaffold(
       backgroundColor: EpilogueTheme.background,
@@ -135,8 +135,8 @@ class TelemetryScreen extends StatelessWidget {
             )
           else
             ...sortedBooks.map((book) {
-              final mins = (book.readingSeconds / 60).round();
-              final hrs = (book.readingSeconds / 3600).toStringAsFixed(1);
+              final mins = (book.totalSecondsSpentReading / 60).round();
+              final hrs = (book.totalSecondsSpentReading / 3600).toStringAsFixed(1);
               final timeLabel = mins >= 60 ? '${hrs}h' : '${mins}m';
               final pct = book.lastReadProgressPercent.clamp(0.0, 100.0);
               return Card(

@@ -788,7 +788,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                         children: [
                           Icon(Icons.workspace_premium, color: EpilogueTheme.starGold),
                           const SizedBox(width: 10),
-                          const Expanded(
+                          Expanded(
                             child: Text(
                               'Great Fables',
                               style: TextStyle(
@@ -816,7 +816,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                         style: TextStyle(color: EpilogueTheme.textMuted, fontSize: 12),
                       ),
                     ),
-                    const Divider(color: EpilogueTheme.border),
+                    Divider(color: EpilogueTheme.border),
                     Expanded(
                       child: ListView.builder(
                         controller: scrollController,
