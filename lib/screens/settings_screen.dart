@@ -1223,6 +1223,17 @@ class _DisplaySettingsPageState extends State<_DisplaySettingsPage> {
                     activeThumbColor: EpilogueTheme.accent,
                     onChanged: (val) => _update(_config.copyWith(showReadingHeaderFooter: val)),
                   ),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text('Book Cover Tiles View', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: EpilogueTheme.textPrimary)),
+                    subtitle: Text('Display books as cover tiles instead of a list in Archives', style: TextStyle(fontSize: 11, color: EpilogueTheme.textSecondary)),
+                    value: widget.storageService.isGridView(),
+                    activeThumbColor: EpilogueTheme.accent,
+                    onChanged: (val) async {
+                      await widget.storageService.setGridView(val);
+                      setState(() {});
+                    },
+                  ),
                 ],
               ),
             ),

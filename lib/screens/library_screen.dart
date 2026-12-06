@@ -12,7 +12,6 @@ import '../widgets/bottom_sheet_book_detail.dart';
 import '../widgets/dialog_edit_metadata.dart';
 import 'in_app_file_explorer_screen.dart';
 import 'modern_reader_screen.dart';
-import 'retrocognition_screen.dart';
 
 enum BookSortOrder {
   lastRead,
@@ -47,7 +46,6 @@ class _LibraryScreenState extends State<LibraryScreen> {
   BookSortOrder _sortOrder = BookSortOrder.lastRead;
 
   bool _isLoading = false;
-  bool _isGridView = true;
   bool _isBackfilling = false;
   String _searchQuery = '';
   final _searchController = TextEditingController();
@@ -57,7 +55,6 @@ class _LibraryScreenState extends State<LibraryScreen> {
   void initState() {
     super.initState();
     _explorerService = FileExplorerService(widget.storageService);
-    _isGridView = widget.storageService.isGridView();
     _loadBooksAndShelves();
     _autoSyncOnStartup();
   }
@@ -489,16 +486,6 @@ class _LibraryScreenState extends State<LibraryScreen> {
     _loadBooksAndShelves();
   }
 
-  void _openRetrocognition() async {
-    await Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => RetrocognitionScreen(storageService: widget.storageService),
-      ),
-    );
-    _loadBooksAndShelves();
-  }
-
   Widget _buildCoverThumbnail(BookInfo book, {required double width, required double height, double borderRadius = 8}) {
     final hasCover = book.coverImagePath != null && File(book.coverImagePath!).existsSync();
     return ClipRRect(
@@ -600,22 +587,6 @@ class _LibraryScreenState extends State<LibraryScreen> {
           ),
         ),
         actions: [
-          IconButton(
-            tooltip: 'Retrocognition (Sync Past Progress)',
-            icon: Icon(Icons.history_edu, color: EpilogueTheme.starGold),
-            onPressed: _openRetrocognition,
-          ),
-          IconButton(
-            tooltip: _isGridView ? 'Switch to List View' : 'Switch to Grid View',
-            icon: Icon(
-              _isGridView ? Icons.view_list_rounded : Icons.grid_view_rounded,
-              color: EpilogueTheme.textPrimary,
-            ),
-            onPressed: () {
-              setState(() => _isGridView = !_isGridView);
-              widget.storageService.setGridView(_isGridView);
-            },
-          ),
           IconButton(
             tooltip: 'Browse Files',
             icon: Icon(Icons.add_circle_outline, size: 26, color: EpilogueTheme.textPrimary),
@@ -798,7 +769,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                         ),
                       ),
                     )
-                  else if (_isGridView)
+                  else if (widget.storageService.isGridView())
                     GridView.builder(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
