@@ -514,4 +514,24 @@ class _ScenarioScreenState extends State<ScenarioScreen> with SingleTickerProvid
       ),
     );
   }
+  double _getScenarioProgress(Scenario s) {
+    final state = widget.storageService.loadOrvState();
+    final books = widget.storageService.loadBooks();
+    if (s.unit == 'chapters') {
+      return books.fold<int>(0, (sum, b) => sum + b.lastReadChapterIndex).toDouble();
+    } else if (s.unit == 'words') {
+      return (widget.storageService.getTotalLibraryWordsRead() + state.manualPastWords).toDouble();
+    } else if (s.unit == 'seconds') {
+      return (widget.storageService.getTotalLibraryReadingSeconds() + state.manualPastSeconds).toDouble();
+    } else if (s.unit == 'completed books') {
+      return (books.where((b) =>
+          b.totalChapters > 0 &&
+          b.lastReadChapterIndex >= b.totalChapters - 1 &&
+          b.lastReadProgressPercent > 95.0).length + state.manualPastVolumes).toDouble();
+    } else if (s.unit == 'streak_days') {
+      return widget.storageService.getCurrentStreakDays().toDouble();
+    }
+    return 0.0;
+  }
+
 }
