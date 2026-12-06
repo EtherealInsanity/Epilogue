@@ -177,9 +177,75 @@ jobs:
           path: dist/*
           if-no-files-found: error
 
+  build-apk:
+    name: Build Android APKs
+    needs: bump-version
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.bump-version.outputs.tag }}
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Setup Android Keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "::warning::ANDROID_KEYSTORE_BASE64 is not set; release APKs will use the debug keystore."
+            exit 0
+          fi
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > android/app/upload-keystore.jks
+          KEY_ALIAS="${ANDROID_KEY_ALIAS:-upload}"
+          STORE_PASS="${ANDROID_KEYSTORE_PASSWORD}"
+          KEY_PASS="${ANDROID_KEY_PASSWORD:-$STORE_PASS}"
+          {
+            echo "storePassword=$STORE_PASS"
+            echo "keyPassword=$KEY_PASS"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "storeFile=upload-keystore.jks"
+          } > android/key.properties
+
+      - name: Install Dependencies
+        run: flutter pub get
+
+      - name: Build Universal & Split APKs
+        run: |
+          TAG="${{ needs.bump-version.outputs.tag }}"
+          mkdir -p dist
+          flutter build apk --release --android-skip-build-dependency-validation
+          cp build/app/outputs/flutter-apk/app-release.apk "dist/Epilogue-${TAG}-android-universal.apk"
+          flutter build apk --release --split-per-abi --android-skip-build-dependency-validation
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            if [ -f "build/app/outputs/flutter-apk/app-${abi}-release.apk" ]; then
+              cp "build/app/outputs/flutter-apk/app-${abi}-release.apk" "dist/Epilogue-${TAG}-android-${abi}.apk"
+            fi
+          done
+
+      - name: Upload Android APKs Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-apks
+          path: dist/*
+
   publish-release:
     name: Publish GitHub Release
-    needs: [build-linux, build-windows]
+    needs: [bump-version, build-linux, build-windows, build-apk]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
