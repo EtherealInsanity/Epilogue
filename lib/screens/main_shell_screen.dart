@@ -418,7 +418,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                                 currentIndex: safeIndex,
                                 icon: Icons.bar_chart_outlined,
                                 selectedIcon: Icons.bar_chart,
-                                label: 'Stats',
+                                label: 'History',
                               ),
                             ],
                           ),

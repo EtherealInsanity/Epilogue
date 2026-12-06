@@ -48,7 +48,7 @@ class TelemetryScreen extends StatelessWidget {
         backgroundColor: EpilogueTheme.surface,
         elevation: 0,
         title: Text(
-          'Reading Telemetry',
+          'Reading History',
           style: TextStyle(color: EpilogueTheme.textPrimary, fontWeight: FontWeight.bold),
         ),
       ),
