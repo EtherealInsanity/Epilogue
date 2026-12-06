@@ -145,16 +145,16 @@ jobs:
       - name: Install Dependencies
         run: flutter pub get
 
-      - name: Build Universal & Split APKs
+      - name: Build Universal & Split Debug APKs
         run: |
-          TAG="${{ needs.bump-version.outputs.tag }}"
+          TAG="${{ github.ref_name }}"
           mkdir -p dist
-          flutter build apk --release --android-skip-build-dependency-validation
-          cp build/app/outputs/flutter-apk/app-release.apk "dist/Epilogue-${TAG}-android-universal.apk"
-          flutter build apk --release --split-per-abi --android-skip-build-dependency-validation
+          flutter build apk --debug --android-skip-build-dependency-validation
+          cp build/app/outputs/flutter-apk/app-debug.apk "dist/Epilogue-${TAG}-android-universal-debug.apk"
+          flutter build apk --debug --split-per-abi --android-skip-build-dependency-validation
           for abi in arm64-v8a armeabi-v7a x86_64; do
-            if [ -f "build/app/outputs/flutter-apk/app-${abi}-release.apk" ]; then
-              cp "build/app/outputs/flutter-apk/app-${abi}-release.apk" "dist/Epilogue-${TAG}-android-${abi}.apk"
+            if [ -f "build/app/outputs/flutter-apk/app-${abi}-debug.apk" ]; then
+              cp "build/app/outputs/flutter-apk/app-${abi}-debug.apk" "dist/Epilogue-${TAG}-android-${abi}-debug.apk"
             fi
           done
 
