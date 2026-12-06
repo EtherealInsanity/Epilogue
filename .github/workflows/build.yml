@@ -142,28 +142,6 @@ jobs:
           channel: 'stable'
           cache: true
 
-      - name: Setup Android Keystore
-        env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: |
-          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
-            echo "::warning::ANDROID_KEYSTORE_BASE64 is not set; release APKs will use the debug keystore."
-            exit 0
-          fi
-          printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > android/app/upload-keystore.jks
-          KEY_ALIAS="${ANDROID_KEY_ALIAS:-upload}"
-          STORE_PASS="${ANDROID_KEYSTORE_PASSWORD}"
-          KEY_PASS="${ANDROID_KEY_PASSWORD:-$STORE_PASS}"
-          {
-            echo "storePassword=$STORE_PASS"
-            echo "keyPassword=$KEY_PASS"
-            echo "keyAlias=$KEY_ALIAS"
-            echo "storeFile=upload-keystore.jks"
-          } > android/key.properties
-
       - name: Install Dependencies
         run: flutter pub get
 
