@@ -9,6 +9,8 @@ class OrvState {
   final List<String> completedScenarioIds;
   final List<String> acquiredFables;
   final String equippedFable;
+  final List<String> acquiredGreatFables;
+  final String equippedGreatFable;
   final String equippedAttribute;
   final List<String> unlockedAttributes;
   final String? customAvatarPath;
@@ -28,6 +30,8 @@ class OrvState {
     this.completedScenarioIds = const [],
     this.acquiredFables = const [],
     this.equippedFable = '',
+    this.acquiredGreatFables = const [],
+    this.equippedGreatFable = '',
     this.equippedAttribute = '',
     this.unlockedAttributes = const [],
     this.customAvatarPath,
@@ -46,6 +50,8 @@ class OrvState {
     List<String>? completedScenarioIds,
     List<String>? acquiredFables,
     String? equippedFable,
+    List<String>? acquiredGreatFables,
+    String? equippedGreatFable,
     String? equippedAttribute,
     List<String>? unlockedAttributes,
     String? customAvatarPath,
@@ -63,6 +69,8 @@ class OrvState {
       completedScenarioIds: completedScenarioIds ?? this.completedScenarioIds,
       acquiredFables: acquiredFables ?? this.acquiredFables,
       equippedFable: equippedFable ?? this.equippedFable,
+      acquiredGreatFables: acquiredGreatFables ?? this.acquiredGreatFables,
+      equippedGreatFable: equippedGreatFable ?? this.equippedGreatFable,
       equippedAttribute: equippedAttribute ?? this.equippedAttribute,
       unlockedAttributes: unlockedAttributes ?? this.unlockedAttributes,
       customAvatarPath: customAvatarPath ?? this.customAvatarPath,
@@ -83,6 +91,8 @@ class OrvState {
       'completedScenarioIds': completedScenarioIds,
       'acquiredFables': acquiredFables,
       'equippedFable': equippedFable,
+      'acquiredGreatFables': acquiredGreatFables,
+      'equippedGreatFable': equippedGreatFable,
       'equippedAttribute': equippedAttribute,
       'unlockedAttributes': unlockedAttributes,
       'customAvatarPath': customAvatarPath,
@@ -103,6 +113,8 @@ class OrvState {
       completedScenarioIds: List<String>.from(map['completedScenarioIds'] ?? []),
       acquiredFables: List<String>.from(map['acquiredFables'] ?? []),
       equippedFable: map['equippedFable'] as String? ?? '',
+      acquiredGreatFables: List<String>.from(map['acquiredGreatFables'] ?? []),
+      equippedGreatFable: map['equippedGreatFable'] as String? ?? '',
       equippedAttribute: map['equippedAttribute'] as String? ?? '',
       unlockedAttributes: List<String>.from(map['unlockedAttributes'] ?? []),
       customAvatarPath: map['customAvatarPath'] as String?,

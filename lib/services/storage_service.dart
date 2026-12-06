@@ -607,6 +607,8 @@ class StorageService {
           unlockedAttributes: const [],
           acquiredFables: const [],
           equippedFable: '',
+          acquiredGreatFables: const [],
+          equippedGreatFable: '',
           equippedAttribute: '',
         );
         saveOrvState(sanitized);
@@ -632,6 +634,8 @@ class StorageService {
       completedScenarioIds: const [],
       acquiredFables: const [],
       equippedFable: '',
+      acquiredGreatFables: const [],
+      equippedGreatFable: '',
       equippedAttribute: '',
       unlockedAttributes: const [],
       customAvatarPath: current.customAvatarPath,

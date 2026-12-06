@@ -24,10 +24,24 @@ class ChangelogScreen extends StatelessWidget {
 
   static const List<ChangelogItem> changelogs = [
     ChangelogItem(
+      version: '0.0.7',
+      date: 'December 2026',
+      title: "The Plagiarist's Page - 7",
+      isLatest: true,
+      features: [
+        'ORV Canon Expansion: Added canon Constellation Modifiers, Incarnation Attributes, Fables, and Great Fables.',
+        'Separate Great Fables: Split Fables and Great Fables into independent categories with separate equipping and rank-scaled pricing.',
+        'Scenario Reward Alignment: Updated Main, Sub, and Hidden Scenario rewards and unlock links to match canon items.',
+      ],
+      fixes: [
+        'Renamed "Fables & Giant Stories" to "Fables" and added a dedicated "Great Fables" manager.',
+      ],
+    ),
+    ChangelogItem(
       version: '0.0.6',
       date: 'December 2026',
       title: "The Plagiarist's Page - 6",
-      isLatest: true,
+      isLatest: false,
       features: [
         'Automatic Update Notifier: Checks for new releases on startup with a 24-hour cooldown and version-skip support.',
         'In-App Android APK Updater: Download and install new Android releases directly from the update dialog.',

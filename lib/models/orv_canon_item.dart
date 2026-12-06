@@ -38,6 +38,7 @@ extension CanonGradeExtension on CanonGrade {
 enum CanonItemType {
   modifier,
   fable,
+  greatFable,
   attribute,
 }
 

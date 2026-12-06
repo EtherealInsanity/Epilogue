@@ -26,12 +26,15 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
   late OrvService _orvService;
 
   bool _fablesCollapsed = true;
+  bool _greatFablesCollapsed = true;
   bool _attributesCollapsed = true;
   bool _modifiersCollapsed = true;
   String _fablesSearch = '';
+  String _greatFablesSearch = '';
   String _attributesSearch = '';
   String _modifiersSearch = '';
   final TextEditingController _fablesSearchCtrl = TextEditingController();
+  final TextEditingController _greatFablesSearchCtrl = TextEditingController();
   final TextEditingController _attributesSearchCtrl = TextEditingController();
   final TextEditingController _modifiersSearchCtrl = TextEditingController();
 
@@ -44,6 +47,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
   @override
   void dispose() {
     _fablesSearchCtrl.dispose();
+    _greatFablesSearchCtrl.dispose();
     _attributesSearchCtrl.dispose();
     _modifiersSearchCtrl.dispose();
     super.dispose();
@@ -581,7 +585,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                'Fables & Giant Stories',
+                                'Fables',
                                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: EpilogueTheme.textPrimary),
                               ),
                               Container(
@@ -693,6 +697,188 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                                                   }
                                                 : null,
                                             icon: const Icon(Icons.lock_open, size: 14),
+                                            label: Text('${item.coinCost} 🪙', style: const TextStyle(fontSize: 11)),
+                                          ),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                );
+              },
+            );
+          },
+        );
+      },
+    );
+  }
+
+  void _showGreatFablesManagerSheet(OrvState state) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: EpilogueTheme.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setModalState) {
+            return DraggableScrollableSheet(
+              initialChildSize: 0.75,
+              maxChildSize: 0.9,
+              minChildSize: 0.5,
+              expand: false,
+              builder: (context, scrollController) {
+                final liveState = _storageService.loadOrvState();
+                return Column(
+                  children: [
+                    const SizedBox(height: 12),
+                    Container(
+                      width: 40,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: Colors.grey[700],
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.workspace_premium, color: EpilogueTheme.starGold),
+                          const SizedBox(width: 10),
+                          const Expanded(
+                            child: Text(
+                              'Great Fables',
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                          Text(
+                            '${liveState.coins} 🪙',
+                            style: const TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                              color: EpilogueTheme.starGold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 6),
+                      child: Text(
+                        'Equip your active Great Fable or unlock Giant Stories from the Star Stream.',
+                        style: TextStyle(color: EpilogueTheme.textMuted, fontSize: 12),
+                      ),
+                    ),
+                    const Divider(color: Colors.white12),
+                    Expanded(
+                      child: ListView.builder(
+                        controller: scrollController,
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                        itemCount: OrvService.allGreatFablesWithTiers.length,
+                        itemBuilder: (context, index) {
+                          final item = OrvService.allGreatFablesWithTiers[index];
+                          final isEquipped = liveState.equippedGreatFable == item.name;
+                          final isAcquired = liveState.acquiredGreatFables.contains(item.name);
+                          final isTranscendent = item.grade == CanonGrade.transcendent || !item.isPurchasable;
+
+                          Color gradeColor;
+                          switch (item.grade) {
+                            case CanonGrade.general:
+                              gradeColor = Colors.grey[400]!;
+                              break;
+                            case CanonGrade.narrative:
+                              gradeColor = Colors.blue[300]!;
+                              break;
+                            case CanonGrade.myth:
+                              gradeColor = EpilogueTheme.starGold;
+                              break;
+                            case CanonGrade.transcendent:
+                              gradeColor = const Color(0xFFFF4081);
+                              break;
+                          }
+
+                          return ListTile(
+                            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                            leading: Icon(
+                              isEquipped
+                                  ? Icons.check_circle
+                                  : (isAcquired ? Icons.workspace_premium : Icons.lock_outline),
+                              color: isEquipped
+                                  ? EpilogueTheme.starGold
+                                  : (isAcquired ? gradeColor : Colors.grey),
+                            ),
+                            title: Row(
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    item.name,
+                                    style: TextStyle(
+                                      color: isAcquired ? Colors.white : Colors.white70,
+                                      fontWeight: isEquipped ? FontWeight.bold : FontWeight.normal,
+                                      fontSize: 14,
+                                    ),
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                  decoration: BoxDecoration(
+                                    color: gradeColor.withValues(alpha: 0.15),
+                                    borderRadius: BorderRadius.circular(4),
+                                    border: Border.all(color: gradeColor.withValues(alpha: 0.4), width: 0.5),
+                                  ),
+                                  child: Text(
+                                    item.grade.shortLabel,
+                                    style: TextStyle(color: gradeColor, fontSize: 10, fontWeight: FontWeight.w600),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            subtitle: item.description != null
+                                ? Text(item.description!, style: const TextStyle(color: Colors.white54, fontSize: 11))
+                                : null,
+                            trailing: isEquipped
+                                ? const Text('EQUIPPED', style: TextStyle(color: EpilogueTheme.starGold, fontSize: 11, fontWeight: FontWeight.bold))
+                                : isAcquired
+                                    ? TextButton(
+                                        onPressed: () async {
+                                          await _orvService.equipGreatFable(item.name);
+                                          setModalState(() {});
+                                          setState(() {});
+                                        },
+                                        child: const Text('EQUIP', style: TextStyle(color: EpilogueTheme.starGold)),
+                                      )
+                                    : isTranscendent
+                                        ? const Tooltip(
+                                            message: 'Unlocked via High-Rank Scenarios',
+                                            child: Text('SCENARIO', style: TextStyle(color: Color(0xFFFF4081), fontSize: 10, fontWeight: FontWeight.bold)),
+                                          )
+                                        : ElevatedButton.icon(
+                                            style: ElevatedButton.styleFrom(
+                                              backgroundColor: EpilogueTheme.starGold.withValues(alpha: 0.2),
+                                              foregroundColor: EpilogueTheme.starGold,
+                                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                              minimumSize: Size.zero,
+                                            ),
+                                            onPressed: liveState.coins >= item.coinCost
+                                                ? () async {
+                                                    final success = await _orvService.unlockGreatFableWithCoins(item.name);
+                                                    if (success) {
+                                                      setModalState(() {});
+                                                      setState(() {});
+                                                    }
+                                                  }
+                                                : null,
+                                            icon: const Icon(Icons.lock_open, size: 13),
                                             label: Text('${item.coinCost} 🪙', style: const TextStyle(fontSize: 11)),
                                           ),
                           );
@@ -1077,6 +1263,17 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
+                        const SizedBox(height: 2),
+                        Text(
+                          'Great Fable: ${state.equippedGreatFable.isNotEmpty ? '[ ${state.equippedGreatFable} ]' : 'None'}',
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w500,
+                            color: state.equippedGreatFable.isNotEmpty ? EpilogueTheme.starGold : EpilogueTheme.textMuted,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ],
                     ),
                   ),
@@ -1273,7 +1470,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
 
           // Acquired Fables Collapsible Card
           _buildCollapsibleOwnedSection(
-            title: 'ACQUIRED FABLES & STORIES',
+            title: 'ACQUIRED FABLES',
             count: state.acquiredFables.length,
             activeItem: state.equippedFable,
             activeLabel: 'Active Fable',
@@ -1290,6 +1487,28 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
             chipIcon: Icons.auto_awesome,
             emptyMessage: 'No Fables acquired yet. Clear Scenarios in the Scenarios tab to begin forging your story.',
             searchHint: 'Search acquired fables...',
+          ),
+          const SizedBox(height: 14),
+
+          // Acquired Great Fables Collapsible Card
+          _buildCollapsibleOwnedSection(
+            title: 'ACQUIRED GREAT FABLES',
+            count: state.acquiredGreatFables.length,
+            activeItem: state.equippedGreatFable,
+            activeLabel: 'Active Great Fable',
+            activeColor: EpilogueTheme.starGold,
+            isCollapsed: _greatFablesCollapsed,
+            onToggleCollapse: () => setState(() => _greatFablesCollapsed = !_greatFablesCollapsed),
+            onOpenStore: () => _showGreatFablesManagerSheet(state),
+            searchController: _greatFablesSearchCtrl,
+            searchQuery: _greatFablesSearch,
+            onSearchChanged: (q) => setState(() => _greatFablesSearch = q),
+            items: state.acquiredGreatFables,
+            isSelected: (gf) => gf == state.equippedGreatFable,
+            onSelect: (gf) => _orvService.equipGreatFable(gf),
+            chipIcon: Icons.workspace_premium,
+            emptyMessage: 'No Great Fables acquired yet. Clear high-rank Scenarios or unlock them in the Star Stream.',
+            searchHint: 'Search acquired great fables...',
           ),
           const SizedBox(height: 20),
         ],

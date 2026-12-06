@@ -228,6 +228,7 @@ class DataSyncService {
           final mergedCoins = currentOrv.coins > importedOrv.coins ? currentOrv.coins : importedOrv.coins;
           final mergedScenarios = {...currentOrv.completedScenarioIds, ...importedOrv.completedScenarioIds}.toList();
           final mergedFables = {...currentOrv.acquiredFables, ...importedOrv.acquiredFables}.toList();
+          final mergedGreatFables = {...currentOrv.acquiredGreatFables, ...importedOrv.acquiredGreatFables}.toList();
           final mergedModifiers = {...currentOrv.unlockedModifiers, ...importedOrv.unlockedModifiers}.toList();
           final mergedAttributes = {...currentOrv.unlockedAttributes, ...importedOrv.unlockedAttributes}.toList();
 
@@ -235,6 +236,7 @@ class DataSyncService {
             coins: mergedCoins,
             completedScenarioIds: mergedScenarios,
             acquiredFables: mergedFables,
+            acquiredGreatFables: mergedGreatFables,
             unlockedModifiers: mergedModifiers,
             unlockedAttributes: mergedAttributes,
           );
