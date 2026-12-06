@@ -1367,6 +1367,7 @@ class _AttributeWindowScreenState extends State<AttributeWindowScreen> {
               MaterialPageRoute(
                 builder: (_) => SettingsScreen(
                   storageService: widget.storageService,
+                  initialConfig: widget.storageService.loadConfig(),
                 ),
               ),
             ),
